@@ -262,3 +262,4 @@ main{padding:64px 0 120px}
   .rv:hover .rv__img img,.box:hover .chev,.dest:hover .dest__img img,.dest:hover .dest__go,
   .pkg__cta:hover .ic,.btn-line:hover .ic{transform:none}
 }
+.logo__img{display:block;height:28px;width:auto}

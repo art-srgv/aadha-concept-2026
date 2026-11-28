@@ -279,3 +279,4 @@ img{display:block;width:100%;height:100%;object-fit:cover}
   .dst:hover > img,.st:hover .st__img img,.ex:hover .ex__img img{transform:none}
   .go:hover .go__arrow .ic,.more:hover .ic,.rv:hover .rv__go .ic,.dst:hover .rv__go .ic{transform:none}
 }
+.logo__img{display:block;height:28px;width:auto}
