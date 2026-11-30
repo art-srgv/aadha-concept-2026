@@ -4,45 +4,658 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aadha · Home · Four looks</title>
+<title>Aadha · Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<style>
-  :root{--canvas:#F2F2F2;--surface:#fff;--line:#E4E4E4;--ink:#141414;--ink-2:#4A4A4A;--ink-3:#5E5E5E}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-font-smoothing:antialiased}
-  body{font-family:Figtree,system-ui,sans-serif;font-size:16px;line-height:25px;font-weight:450;color:var(--ink);background:var(--canvas)}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1240px;margin:0 auto;padding:64px 40px 72px}
-  .kicker{font-size:14px;color:var(--ink-3)}
-  h1{margin-top:10px;font-size:40px;line-height:46px;font-weight:600;letter-spacing:-.026em}
-  .lead{margin-top:14px;max-width:780px;font-size:19px;line-height:29px;color:var(--ink-3);text-wrap:pretty}
-  .lead b{color:var(--ink);font-weight:600}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
-  .c{display:flex;flex-direction:column;padding:8px 8px 22px;border-radius:20px;background:var(--surface);transition:box-shadow .2s cubic-bezier(.23,1,.32,1)}
-  .c:hover{box-shadow:0 16px 34px -24px rgba(20,20,20,.38)}
-  .c:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .c img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
-  .c h2{margin:16px 14px 0;font-size:21px;line-height:28px;font-weight:600;letter-spacing:-.012em}
-  .c p{margin:6px 14px 0;color:var(--ink-2)}
-  .c small{display:block;margin:10px 14px 0;font-size:14px;line-height:20px;color:var(--ink-3)}
-  .foot{margin-top:40px;font-size:14px;color:var(--ink-3)}
-  @media (max-width:900px){.grid{grid-template-columns:1fr}.wrap{padding:36px 18px 56px}h1{font-size:32px;line-height:38px}}
-</style>
+<link rel="stylesheet" href="home.css?v=3">
 </head>
 <body>
-<main class="wrap">
-  <p class="kicker">Aadha agent portal · Home</p>
-  <h1>Four looks for Home</h1>
-  <p class="lead"><b>The same page as today: the same sections, data and order.</b> The search leads, the reminders stay small and keep their photos, and every section is drawn in each look's own style. Open each one, then pick the look that feels most like Aadha; the next screens follow it.</p>
-  <div class="grid">
-    <a class="c" href="1.html"><img src="img/1.jpg" alt="Look 1, Folder, first screen"><h2>1. Folder</h2><p>The search is a white folder on a grey desk: the active tab grows out of the card and Search fills its right end. Ticket-style reminders and result-style cards.</p><small>From your Propel and Axis references</small></a>
-    <a class="c" href="2.html"><img src="img/2.jpg" alt="Look 2, Lagoon, first screen"><h2>2. Lagoon</h2><p>A painted lagoon behind the greeting and the search, then a calm white page with soft grey cards. The search is one white panel of field tiles with the lime Search tile.</p><small>Soft painted background, generous corners</small></a>
-    <a class="c" href="3.html"><img src="img/3.jpg" alt="Look 3, Sheet, first screen"><h2>3. Sheet</h2><p>One white sheet on a grey canvas. The search reads as a sentence you edit word by word, and photos lead the page.</p><small>Editorial travel style</small></a>
-    <a class="c" href="4.html"><img src="img/4.jpg" alt="Look 4, Lines, first screen"><h2>4. Lines</h2><p>Pure white and fine lines, nothing filled. Outlined search fields with the dates in one box, and the reminders as one tidy list.</p><small>From your Serenity and Shakuro references</small></a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
+    <nav class="nav" aria-label="Main">
+      <a class="on" href="#" aria-current="page">Home</a><a href="#">Stays</a><a href="#">Transfers</a><a href="#">Experiences</a><a href="#">Packages</a><a href="#">Quotations</a><a href="#">Bookings</a>
+    </nav>
+    <div class="top__right">
+      <a class="iconbtn" href="#" aria-label="Messages, 4 unread"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-mail"/></svg><span class="count">4</span></a>
+      <a class="me" href="#"><span class="me__txt"><b>Vanilla Icecream</b><small>Aadha Test Agency</small></span><span class="ava">V</span></a>
+    </div>
   </div>
-  <p class="foot">Concept by Brimmo, November 2026</p>
+</header>
+
+<a class="qtab" href="#" aria-label="Open quotation"><span class="qtab__n" hidden></span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=3#i-file"/></svg><span class="qtab__l">Quotation</span></a>
+
+<main class="wrap">
+
+    <section class="intro" aria-labelledby="hello" data-photo>
+    <svg class="wash" data-paint viewBox="0 0 1600 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+      <defs>
+                <filter id="w-paint" x="-20%" y="-40%" width="140%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.022" numOctaves="4" seed="9" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
+                <filter id="w-brush" x="-10%" y="-200%" width="120%" height="500%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.07" numOctaves="3" seed="21" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="1.6"/>
+        </filter>
+                <filter id="w-strokes" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.09" numOctaves="3" seed="3"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.35"/>
+        </filter>
+                <filter id="w-dry" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0016 0.11" numOctaves="3" seed="5"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 .24  0 0 0 0 .73  0 0 0 0 .81  0 0 0 3.2 -1.75"/>
+        </filter>
+                <filter id="w-sand" x="-10%" y="-30%" width="120%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.05" numOctaves="3" seed="13" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="2.2"/>
+        </filter>
+        <filter id="w-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 .10  0 0 0 0 .12  0 0 0 0 .15  0 0 0 .12 0"/>
+        </filter>
+                <linearGradient id="w-ground" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D5F1F6"/><stop offset=".45" stop-color="#D5F1F6"/>
+          <stop offset=".62" stop-color="#E8F2F9"/><stop offset="1" stop-color="#F0F6FA"/>
+        </linearGradient>
+        <linearGradient id="w-left" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/><stop offset=".58" stop-color="#000"/>
+        </linearGradient>
+        <mask id="w-leftmask"><rect width="1600" height="640" fill="url(#w-left)"/></mask>
+      </defs>
+      <rect width="1600" height="640" fill="url(#w-ground)"/>
+            <g filter="url(#w-paint)">
+        <ellipse cx="1300" cy="120" rx="420" ry="140" fill="#DCEAF4" opacity=".9"/>
+        <ellipse cx="1260" cy="330" rx="460" ry="110" fill="#E8F2F9" opacity=".9"/>
+        <ellipse cx="260" cy="110" rx="520" ry="120" fill="#9ADFE7" opacity=".9"/>
+        <ellipse cx="600" cy="40" rx="340" ry="90" fill="#78D6DB" opacity=".8"/>
+        <ellipse cx="740" cy="170" rx="230" ry="60" fill="#9CD3F1" opacity=".6"/>
+        <ellipse cx="140" cy="235" rx="380" ry="70" fill="#5ECAD6" opacity=".7"/>
+        <ellipse cx="460" cy="300" rx="500" ry="60" fill="#B9E8F0" opacity=".85"/>
+      </g>
+            <g filter="url(#w-brush)">
+        <ellipse cx="520" cy="92" rx="380" ry="8" fill="#5ECAD6" opacity=".45"/>
+        <ellipse cx="300" cy="182" rx="420" ry="10" fill="#3DBACE" opacity=".35"/>
+        <ellipse cx="700" cy="250" rx="240" ry="6" fill="#9ADFE7" opacity=".7"/>
+        <ellipse cx="180" cy="330" rx="300" ry="9" fill="#78D6DB" opacity=".55"/>
+        <ellipse cx="1250" cy="62" rx="300" ry="7" fill="#DAE7F0" opacity=".9"/>
+        <ellipse cx="1320" cy="230" rx="240" ry="6" fill="#DAE7F0" opacity=".8"/>
+                <ellipse cx="1170" cy="48" rx="330" ry="7" fill="#CDDEE4" opacity=".9"/>
+        <ellipse cx="1400" cy="100" rx="250" ry="6" fill="#D4E4EA" opacity=".9"/>
+        <ellipse cx="1090" cy="126" rx="210" ry="5" fill="#CDDEE4" opacity=".75"/>
+        <ellipse cx="1330" cy="146" rx="180" ry="4" fill="#DDEBEF" opacity=".9"/>
+      </g>
+            <g filter="url(#w-sand)">
+        <ellipse cx="40" cy="300" rx="130" ry="85" fill="#F1DFC0" opacity=".95"/>
+        <ellipse cx="360" cy="208" rx="500" ry="11" fill="#F1DFC0"/>
+        <ellipse cx="300" cy="198" rx="430" ry="3" fill="#E8D6BC" opacity=".9"/>
+        <ellipse cx="420" cy="215" rx="360" ry="4" fill="#F7EEDA" opacity=".9"/>
+        <ellipse cx="70" cy="250" rx="90" ry="3" fill="#E8D6BC" opacity=".8"/>
+      </g>
+      <rect width="1600" height="640" filter="url(#w-dry)" mask="url(#w-leftmask)" opacity=".5"/>
+      <rect width="1600" height="640" filter="url(#w-strokes)" opacity=".4"/>
+      <rect width="1600" height="640" filter="url(#w-grain)"/>
+    </svg>
+
+    <h1 id="hello" class="lede">Good evening, Vanilla</h1>
+
+    <form class="search" role="search" onsubmit="return false">
+      <div class="search__tabs" role="tablist" aria-label="What to search for">
+        <button class="on" id="t-stays" type="button" role="tab" aria-selected="true" aria-controls="sp"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-bed"/></svg>Stays</button>
+        <button id="t-transfers" type="button" role="tab" aria-selected="false" aria-controls="sp" tabindex="-1"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-boat"/></svg>Transfers</button>
+        <button id="t-exp" type="button" role="tab" aria-selected="false" aria-controls="sp" tabindex="-1"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-compass"/></svg>Experiences</button>
+      </div>
+      <p class="search__note">Rates agreed with each hotel, priced for your customer.</p>
+      <div class="search__grid" id="sp" role="tabpanel" aria-labelledby="t-stays">
+        <button class="f" type="button"><span class="f__l"><span>Destination, property or experience</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-pin"/></svg></span><span class="f__v">Anywhere</span><span class="f__h">All contracted destinations</span></button>
+        <button class="f" type="button"><span class="f__l"><span>Check-in</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-calendar"/></svg></span><span class="f__v">17 Dec '26</span><span class="f__h">Thursday</span></button>
+        <button class="f" type="button"><span class="f__l"><span>Check-out</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-calendar"/></svg></span><span class="f__v">20 Dec '26</span><span class="f__h">Sunday · <strong>3 nights</strong></span></button>
+        <button class="f" type="button"><span class="f__l"><span>Rooms &amp; guests</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-users"/></svg></span><span class="f__v">1 room · 2 adults</span><span class="f__h">No children</span></button>
+        <button class="f" type="button"><span class="f__l"><span>Guest nationality</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-globe"/></svg></span><span class="f__v">India</span><span class="f__h">Passport of the lead guest</span></button>
+      </div>
+      <button class="go" type="submit"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=3#i-search"/></svg>Search</button>
+    </form>
+  </section>
+
+    <section class="sec" aria-labelledby="s-needs">
+    <div class="sec__head">
+      <h2 id="s-needs" class="say">Needs you</h2>
+      <div class="sec__side">
+        <p class="owed">Overdue to Aadha <b>$4,632</b></p>
+        <a class="more" href="#" data-total="5" aria-label="See all 5 items that need you">See all (5)<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="dues" data-sort="days-overdue:desc, amount:desc" data-limit="3">
+      <article class="due">
+        <div class="due__head">
+          <span class="due__img"><img src="https://images.unsplash.com/photo-1697898109604-e06e88b15271?w=128&h=128&q=75&auto=format&fit=crop" alt="" width="64" height="64"></span>
+          <div class="due__who">
+            <a class="due__t" href="#">QA TR-C Arena Vadoo</a>
+            <p class="due__meta">Arena Beach Hotel · T-P9EU69</p>
+          </div>
+        </div>
+        <div class="due__pay">
+          <div class="due__sum">
+            <p class="due__amt"><span class="vh">Pay Aadha </span>$4,133</p>
+            <p class="due__late"><b>14 days overdue</b><time datetime="2026-11-13" title="13 Nov 2026">since 13 Nov</time></p>
+          </div>
+          <div class="due__act">
+            <button class="qbtn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-download"/></svg>Proforma</button>
+            <button class="qbtn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-upload"/></svg>Upload slip</button>
+          </div>
+        </div>
+      </article>
+      <article class="due">
+        <div class="due__head">
+          <span class="due__img"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=128&h=128&q=75&auto=format&fit=crop" alt="" width="64" height="64"></span>
+          <div class="due__who">
+            <a class="due__t" href="#">QA TR-B Mumbai House</a>
+            <p class="due__meta">Hotel Mumbai House near Airport · T-79TVUA</p>
+          </div>
+        </div>
+        <div class="due__pay">
+          <div class="due__sum">
+            <p class="due__amt"><span class="vh">Pay Aadha </span>$97</p>
+            <p class="due__late"><b>14 days overdue</b><time datetime="2026-11-13" title="13 Nov 2026">since 13 Nov</time></p>
+          </div>
+          <div class="due__act">
+            <button class="qbtn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-download"/></svg>Proforma</button>
+            <button class="qbtn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-upload"/></svg>Upload slip</button>
+          </div>
+        </div>
+      </article>
+      <article class="due">
+        <div class="due__head">
+          <span class="due__img"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=128&h=128&q=75&auto=format&fit=crop" alt="" width="64" height="64"></span>
+          <div class="due__who">
+            <a class="due__t" href="#">Ramesh Nair</a>
+            <p class="due__meta">Arena Beach Hotel · T-9N8KKY</p>
+          </div>
+        </div>
+        <div class="due__pay">
+          <div class="due__sum">
+            <p class="due__amt"><span class="vh">Pay Aadha </span>$402</p>
+            <p class="due__late"><b>13 days overdue</b><time datetime="2026-11-14" title="14 Nov 2026">since 14 Nov</time></p>
+          </div>
+          <div class="due__act">
+            <button class="qbtn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-download"/></svg>Proforma</button>
+            <button class="qbtn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-upload"/></svg>Upload slip</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+    <section class="sec" aria-labelledby="s-recent">
+    <div class="sec__head">
+      <h2 id="s-recent" class="say">Recently viewed</h2>
+      <div class="sec__side"><button class="more more--quiet" type="button">Clear</button></div>
+    </div>
+    <div class="rvs">
+      <article class="rv" data-photo>
+        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&h=800&q=75&auto=format&fit=crop" alt="" width="600" height="800">
+        <span class="rv__go" aria-hidden="true"><svg class="ic ic-16"><use href="shared/icons.svg?v=3#i-upright"/></svg></span>
+        <p class="rv__type">Hotel, 3-star</p>
+        <h3 class="rv__t"><a href="#">Hotel Midtown</a></h3>
+        <p class="rv__pl">Andheri West, Mumbai</p>
+        <p class="rv__when">17-20 Dec, 3 nights, 2 adults</p>
+        <div class="rv__price">
+          <p><b><span class="vh">Customer pays </span>$156</b><span>whole stay</span></p>
+          <p class="rv__mg"><b>$15</b><span>Your margin</span></p>
+        </div>
+      </article>
+      <article class="rv rv--up" data-photo>
+        <img src="https://images.unsplash.com/photo-1791297577203-e9757653f661?w=600&h=800&q=75&auto=format&fit=crop" alt="" width="600" height="800">
+        <span class="rv__go" aria-hidden="true"><svg class="ic ic-16"><use href="shared/icons.svg?v=3#i-upright"/></svg></span>
+        <p class="rv__type">Experience</p>
+        <h3 class="rv__t"><a href="#">Dolphin Sunset Cruise</a></h3>
+        <p class="rv__pl">Arena Beach Hotel, Maafushi Island</p>
+        <p class="rv__when">17 Dec, 2 adults</p>
+        <div class="rv__price">
+          <p><b><span class="vh">Customer pays </span>$55</b><span>for your party</span></p>
+          <p class="rv__mg"><b>$3</b><span>Your margin</span></p>
+        </div>
+      </article>
+      <article class="rv" data-photo>
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&h=800&q=75&auto=format&fit=crop" alt="" width="600" height="800">
+        <span class="rv__go" aria-hidden="true"><svg class="ic ic-16"><use href="shared/icons.svg?v=3#i-upright"/></svg></span>
+        <p class="rv__type">Hotel, 3-star</p>
+        <h3 class="rv__t"><a href="#">Hotel Mumbai House near Airport</a></h3>
+        <p class="rv__pl">Andheri East, Mumbai</p>
+        <p class="rv__when">17-20 Dec, 3 nights, 2 adults</p>
+        <div class="rv__price">
+          <p><b><span class="vh">Customer pays </span>$180</b><span>whole stay</span></p>
+          <p class="rv__mg"><b>$15</b><span>Your margin</span></p>
+        </div>
+      </article>
+      <article class="rv" data-photo>
+        <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=600&h=800&q=75&auto=format&fit=crop&crop=focalpoint&fp-x=0.68&fp-y=0.45" alt="" width="600" height="800">
+        <span class="rv__go" aria-hidden="true"><svg class="ic ic-16"><use href="shared/icons.svg?v=3#i-upright"/></svg></span>
+        <p class="rv__type">Experience</p>
+        <h3 class="rv__t"><a href="#">Half Day Trip Adventure Trip</a></h3>
+        <p class="rv__pl">Arena Beach Hotel, Maafushi Island</p>
+        <p class="rv__when">20 Nov, 2 adults</p>
+        <div class="rv__price">
+          <p><b><span class="vh">Customer pays </span>$67</b><span>for your party</span></p>
+          <p class="rv__mg"><b>$3</b><span>Your margin</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+    <section class="sec" aria-labelledby="s-dest">
+    <div class="sec__head">
+      <h2 id="s-dest" class="say">Destinations</h2>
+      <div class="sec__side"><a class="more" href="#">See all destinations<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-arrow"/></svg></a></div>
+    </div>
+    <div class="dsts">
+      <a class="dst" href="#" data-photo>
+        <img src="https://images.unsplash.com/photo-1574226780565-388f10f8121e?w=600&h=700&q=75&auto=format&fit=crop" alt="" loading="lazy">
+        <span class="dst__txt"><b class="dst__t">Maafushi Island</b><span class="dst__m">Maldives · 2 stays</span></span>
+      </a>
+      <a class="dst" href="#" data-photo>
+        <img src="https://images.unsplash.com/photo-1595658658481-d53d3f999875?w=600&h=700&q=75&auto=format&fit=crop" alt="" loading="lazy">
+        <span class="dst__txt"><b class="dst__t">Mumbai</b><span class="dst__m">India · 2 stays</span></span>
+      </a>
+      <a class="dst" href="#" data-photo>
+        <img src="https://images.unsplash.com/photo-1527401850656-0f34108fdb30?w=600&h=700&q=75&auto=format&fit=crop" alt="" loading="lazy">
+        <span class="dst__txt"><b class="dst__t">Azure Pearl Island</b><span class="dst__m">Maldives · 1 stay</span></span>
+      </a>
+      <a class="dst" href="#" data-photo>
+        <img src="https://images.unsplash.com/photo-1537162998323-3d3675e0e87c?w=600&h=700&q=75&auto=format&fit=crop" alt="" loading="lazy">
+        <span class="dst__txt"><b class="dst__t">Coral Crown Island</b><span class="dst__m">Maldives · 1 stay</span></span>
+      </a>
+    </div>
+  </section>
+
+    <section class="sec">
+    <div class="sec__head">
+      <h2 id="s-trips" class="say">Ready-made trips</h2>
+      <div class="sec__side sec__side--ctl">
+        <div class="sl">
+          <p class="sl__n" aria-hidden="true"><span data-sl-cur>1</span> / 3</p>
+          <button class="rbtn" type="button" data-sl-prev aria-controls="trips" aria-label="Previous package" aria-disabled="true" tabindex="-1"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-left"/></svg></button>
+          <button class="rbtn" type="button" data-sl-next aria-controls="trips" aria-label="Next package"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-right"/></svg></button>
+        </div>
+        <a class="more" href="#">See all packages<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="vh" aria-live="polite" data-sl-live></p>
+    <div class="trips" id="trips" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Ready-made trips">
+      <article class="trip" role="group" aria-roledescription="slide" aria-label="1 of 3">
+        <span class="trip__img"><img src="https://images.unsplash.com/photo-1758717152007-6a2eb7299409?w=720&h=640&q=75&auto=format&fit=crop" alt="" loading="lazy"></span>
+        <div class="trip__body">
+          <h3 class="trip__t"><a href="#">Maafushi &amp; Vadoo Twin-Island Escape</a><span>, 6 nights</span></h3>
+          <p class="trip__txt">Three nights on lively Maafushi, then three all-inclusive nights in an over-water villa at adults-only Adaaran Prestige Vadoo.</p>
+          <ul class="plan">
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-pin"/></svg><span><b>3N Arena Beach Hotel</b>, then <b>3N Adaaran Prestige Vadoo</b></span></li>
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-bed"/></svg><span>Premium Double Room with Balcony and Seaview, Bed&nbsp;&amp;&nbsp;Breakfast. Then Sunset Overwater Villa with Plunge&nbsp;Pool&nbsp;and&nbsp;Jacuzzi, All&nbsp;Inclusive</span></li>
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-boat"/></svg><span>Return shared speedboat, then private speedboat</span></li>
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-waves"/></svg><span>Shark Bay Snorkeling</span></li>
+          </ul>
+        </div>
+        <div class="trip__price">
+          <div class="trip__sum">
+            <p class="trip__k">Customer pays, per person</p>
+            <p class="trip__amt">$2,868</p>
+            <p class="trip__mg"><span>Your margin</span><b>$134</b></p>
+          </div>
+          <a class="cta" href="#">Price for my dates<span class="vh">: Maafushi &amp; Vadoo Twin-Island Escape</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="trip" role="group" aria-roledescription="slide" aria-label="2 of 3">
+        <span class="trip__img"><img src="https://images.unsplash.com/photo-1601999705946-fbf42c3c6c66?w=720&h=640&q=75&auto=format&fit=crop" alt="" loading="lazy"></span>
+        <div class="trip__body">
+          <h3 class="trip__t"><a href="#">Coral Crown &amp; Moonsand Island Hop</a><span>, 6 nights</span></h3>
+          <p class="trip__txt">Three nights in a beach villa at Coral Crown Island Retreat, then three in a water villa at Moonsand Atoll Sanctuary.</p>
+          <ul class="plan">
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-pin"/></svg><span><b>3N Coral Crown Island Retreat</b>, then <b>3N Moonsand Atoll Sanctuary</b></span></li>
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-bed"/></svg><span>Beach Villa with Pool, Half&nbsp;Board. Then Water Villa, Full&nbsp;Board</span></li>
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-boat"/></svg><span>Return seaplane, speedboat between the islands</span></li>
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-waves"/></svg><span>Sandbank Picnic Escape</span></li>
+          </ul>
+        </div>
+        <div class="trip__price">
+          <div class="trip__sum">
+            <p class="trip__k">Customer pays, per person</p>
+            <p class="trip__amt">$3,690</p>
+            <p class="trip__mg"><span>Your margin</span><b>$162</b></p>
+          </div>
+          <a class="cta" href="#">Price for my dates<span class="vh">: Coral Crown &amp; Moonsand Island Hop</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="trip" role="group" aria-roledescription="slide" aria-label="3 of 3">
+        <span class="trip__img"><img src="https://images.unsplash.com/photo-1574226780565-388f10f8121e?w=720&h=640&q=75&auto=format&fit=crop" alt="" loading="lazy"></span>
+        <div class="trip__body">
+          <h3 class="trip__t"><a href="#">Mumbai Stopover &amp; Maafushi Beach Week</a><span>, 7 nights</span></h3>
+          <p class="trip__txt">Two nights near the airport in Mumbai, then five on Maafushi with a dolphin cruise and a local island day.</p>
+          <ul class="plan">
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-pin"/></svg><span><b>2N Hotel Mumbai House near Airport</b>, then <b>5N Arena Beach Hotel</b></span></li>
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-bed"/></svg><span>Deluxe Double Room, Bed&nbsp;&amp;&nbsp;Breakfast</span></li>
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-boat"/></svg><span>Airport pick-up in Mumbai, shared speedboat from Malé</span></li>
+            <li><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-waves"/></svg><span>Dolphin Sunset Cruise and Local Island Visit</span></li>
+          </ul>
+        </div>
+        <div class="trip__price">
+          <div class="trip__sum">
+            <p class="trip__k">Customer pays, per person</p>
+            <p class="trip__amt">$1,240</p>
+            <p class="trip__mg"><span>Your margin</span><b>$58</b></p>
+          </div>
+          <a class="cta" href="#">Price for my dates<span class="vh">: Mumbai Stopover &amp; Maafushi Beach Week</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+    <section class="sec" aria-labelledby="s-stays">
+    <div class="sec__head">
+      <h2 id="s-stays" class="say">Top stays. <span>Whole-stay prices for 17-20 Dec, 1 room, 2 adults.</span></h2>
+      <div class="sec__side"><a class="more" href="#">See all stays<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-arrow"/></svg></a></div>
+    </div>
+    <div class="stays">
+      <a class="stay" href="#">
+        <span class="stay__img"><img src="https://images.unsplash.com/photo-1697898109604-e06e88b15271?w=560&q=75&auto=format&fit=crop" alt="" loading="lazy"></span>
+        <span class="stay__body">
+          <b class="stay__t">Adaaran Prestige Vadoo</b>
+          <span class="stay__m">5-star · Vadoo Island</span>
+          <span class="stay__pay"><b class="amt"><span class="vh">Customer pays for the whole stay </span>$4,047</b><span class="mg"><span>Your margin</span> $15</span></span>
+        </span>
+      </a>
+      <a class="stay" href="#">
+        <span class="stay__img"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=560&q=75&auto=format&fit=crop" alt="" loading="lazy"></span>
+        <span class="stay__body">
+          <b class="stay__t">Azure Pearl Private Island</b>
+          <span class="stay__m">5-star · Azure Pearl Island</span>
+          <span class="stay__pay"><b class="amt"><span class="vh">Customer pays for the whole stay </span>$3,681</b><span class="mg"><span>Your margin</span> $15</span></span>
+        </span>
+      </a>
+      <a class="stay" href="#">
+        <span class="stay__img"><img src="https://images.unsplash.com/photo-1553512313-64af79fdfe9c?w=560&q=75&auto=format&fit=crop" alt="" loading="lazy"></span>
+        <span class="stay__body">
+          <b class="stay__t">Coral Crown Island Retreat</b>
+          <span class="stay__m">5-star · Coral Crown Island</span>
+          <span class="stay__pay"><b class="amt"><span class="vh">Customer pays for the whole stay </span>$3,846</b><span class="mg"><span>Your margin</span> $15</span></span>
+        </span>
+      </a>
+      <a class="stay" href="#">
+        <span class="stay__img"><img src="https://images.unsplash.com/photo-1601999705946-fbf42c3c6c66?w=560&q=75&auto=format&fit=crop" alt="" loading="lazy"></span>
+        <span class="stay__body">
+          <b class="stay__t">Moonsand Atoll Sanctuary</b>
+          <span class="stay__m">5-star · Moonsand Island</span>
+          <span class="stay__pay"><b class="amt"><span class="vh">Customer pays for the whole stay </span>$2,856</b><span class="mg"><span>Your margin</span> $15</span></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+    <section class="sec" aria-labelledby="s-exp">
+    <div class="sec__head">
+      <h2 id="s-exp" class="say">Experiences worth adding</h2>
+      <div class="sec__side"><a class="more" href="#">See all experiences<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-arrow"/></svg></a></div>
+    </div>
+    <div class="exs">
+      <article class="ex" data-xp="dolphin" data-price="55" data-margin="3" data-thumb="https://images.unsplash.com/photo-1791297577203-e9757653f661?w=176&h=176&q=75&auto=format&fit=crop">
+        <div class="ex__img">
+          <img src="https://images.unsplash.com/photo-1791297577203-e9757653f661?w=750&h=938&q=75&auto=format&fit=crop" alt="" width="750" height="938" loading="lazy">
+          <button class="add" type="button" aria-haspopup="dialog" aria-controls="xp-panel" aria-label="Add Dolphin Sunset Cruise to the quotation"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-plus"/></svg></button>
+        </div>
+        <p class="ex__m">Dolphin cruise · 17:00</p>
+        <h3 class="ex__t"><a href="#">Dolphin Sunset Cruise</a></h3>
+        <p class="ex__op">Arena Beach Hotel</p>
+        <div class="ex__p">
+          <p><b><span class="vh">Customer pays </span>$55</b><span>for two</span></p>
+          <p class="ex__mg"><b>$3</b><span>Your margin</span></p>
+        </div>
+      </article>
+      <article class="ex" data-xp="snorkel" data-price="67" data-margin="3" data-thumb="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=176&h=176&q=75&auto=format&fit=crop&crop=focalpoint&fp-x=0.68&fp-y=0.45">
+        <div class="ex__img">
+          <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=600&h=750&q=75&auto=format&fit=crop&crop=focalpoint&fp-x=0.68&fp-y=0.45" alt="" width="600" height="750" loading="lazy">
+          <button class="add" type="button" aria-haspopup="dialog" aria-controls="xp-panel" aria-label="Add Half Day Trip Adventure Trip to the quotation"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-plus"/></svg></button>
+        </div>
+        <p class="ex__m">Snorkelling · 09:00</p>
+        <h3 class="ex__t"><a href="#">Half Day Trip Adventure Trip</a></h3>
+        <p class="ex__op">Arena Beach Hotel</p>
+        <div class="ex__p">
+          <p><b><span class="vh">Customer pays </span>$67</b><span>for two</span></p>
+          <p class="ex__mg"><b>$3</b><span>Your margin</span></p>
+        </div>
+      </article>
+      <article class="ex" data-xp="island" data-price="78" data-margin="4" data-thumb="https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=176&h=176&q=75&auto=format&fit=crop">
+        <div class="ex__img">
+          <img src="https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=600&h=750&q=75&auto=format&fit=crop" alt="" width="600" height="750" loading="lazy">
+          <button class="add" type="button" aria-haspopup="dialog" aria-controls="xp-panel" aria-label="Add Local Island Visit: Guraidhoo and Fulidhoo to the quotation"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-plus"/></svg></button>
+        </div>
+        <p class="ex__m">Local island visit · 09:00</p>
+        <h3 class="ex__t"><a href="#">Local Island Visit: Guraidhoo and Fulidhoo</a></h3>
+        <p class="ex__op">Arena Beach Hotel</p>
+        <div class="ex__p">
+          <p><b><span class="vh">Customer pays </span>$78</b><span>for two</span></p>
+          <p class="ex__mg"><b>$4</b><span>Your margin</span></p>
+        </div>
+      </article>
+      <article class="ex" data-xp="sandbank" data-price="99" data-margin="5" data-thumb="https://images.unsplash.com/photo-1540202404-d0c7fe46a087?w=176&h=176&q=75&auto=format&fit=crop">
+        <div class="ex__img">
+          <img src="https://images.unsplash.com/photo-1540202404-d0c7fe46a087?w=600&h=750&q=75&auto=format&fit=crop" alt="" width="600" height="750" loading="lazy">
+          <button class="add" type="button" aria-haspopup="dialog" aria-controls="xp-panel" aria-label="Add Sandbank Picnic Escape to the quotation"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-plus"/></svg></button>
+        </div>
+        <p class="ex__m">Sandbank trip · 14:00</p>
+        <h3 class="ex__t"><a href="#">Sandbank Picnic Escape</a></h3>
+        <p class="ex__op">Arena Beach Hotel</p>
+        <div class="ex__p">
+          <p><b><span class="vh">Customer pays </span>$99</b><span>for two</span></p>
+          <p class="ex__mg"><b>$5</b><span>Your margin</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+    <section class="sec" aria-labelledby="s-help">
+    <div class="help">
+      <div class="help__side">
+        <div class="help__head">
+          <h2 id="s-help" class="say">Questions agents ask</h2>
+          <a class="more help__more" href="#">How pricing &amp; bookings work, in full<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-arrow"/></svg></a>
+        </div>
+        <div class="mgr">
+          <div class="mgr__who">
+            <span class="ava" aria-hidden="true">AR</span>
+            <div class="mgr__txt">
+              <p class="mgr__k">Still stuck? Your account manager</p>
+              <p class="mgr__n">Adhuham Rasheed</p>
+              <a class="mgr__e" href="mailto:adhuham@aadhatravels.com">adhuham@aadhatravels.com</a>
+              <p class="mgr__hrs"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-clock"/></svg>Every day, 09:00 to 18:00 Maldives time</p>
+            </div>
+          </div>
+          <div class="mgr__act">
+            <a class="cta" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-message"/></svg>WhatsApp Adhuham</a>
+            <a class="cta cta--soft" href="mailto:adhuham@aadhatravels.com"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-mail"/></svg>Email</a>
+          </div>
+        </div>
+      </div>
+      <div class="faq">
+        <details name="faq" open>
+          <summary>How are the prices I see worked out?<span class="pm" aria-hidden="true"><svg class="ic i-p"><use href="shared/icons.svg?v=3#i-plus"/></svg><svg class="ic i-m"><use href="shared/icons.svg?v=3#i-minus"/></svg></span></summary>
+          <p>Prices come from Aadha's contracts with each hotel and operator. The customer price adds your margin on top, which you can change for a whole quotation or for a single line.</p>
+        </details>
+        <details name="faq"><summary>Will my customer ever see what I pay?<span class="pm" aria-hidden="true"><svg class="ic i-p"><use href="shared/icons.svg?v=3#i-plus"/></svg><svg class="ic i-m"><use href="shared/icons.svg?v=3#i-minus"/></svg></span></summary></details>
+        <details name="faq"><summary>How long do I have once my customer says yes?<span class="pm" aria-hidden="true"><svg class="ic i-p"><use href="shared/icons.svg?v=3#i-plus"/></svg><svg class="ic i-m"><use href="shared/icons.svg?v=3#i-minus"/></svg></span></summary></details>
+        <details name="faq"><summary>When is a booking confirmed?<span class="pm" aria-hidden="true"><svg class="ic i-p"><use href="shared/icons.svg?v=3#i-plus"/></svg><svg class="ic i-m"><use href="shared/icons.svg?v=3#i-minus"/></svg></span></summary></details>
+        <details name="faq"><summary>What happens if a supplier declines?<span class="pm" aria-hidden="true"><svg class="ic i-p"><use href="shared/icons.svg?v=3#i-plus"/></svg><svg class="ic i-m"><use href="shared/icons.svg?v=3#i-minus"/></svg></span></summary></details>
+        <details name="faq"><summary>When do I pay?<span class="pm" aria-hidden="true"><svg class="ic i-p"><use href="shared/icons.svg?v=3#i-plus"/></svg><svg class="ic i-m"><use href="shared/icons.svg?v=3#i-minus"/></svg></span></summary></details>
+        <details name="faq"><summary>Can a trip split across destinations?<span class="pm" aria-hidden="true"><svg class="ic i-p"><use href="shared/icons.svg?v=3#i-plus"/></svg><svg class="ic i-m"><use href="shared/icons.svg?v=3#i-minus"/></svg></span></summary></details>
+      </div>
+    </div>
+  </section>
 </main>
+
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <a class="logo" href="#" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
+      <p class="foot__about">Contracted stays, transfers and experiences in the Maldives and India.</p>
+      <p class="foot__hrs"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=3#i-clock"/></svg><span>Every day, 09:00 to 18:00 Maldives&nbsp;time</span></p>
+    </div>
+    <nav class="foot__col" aria-labelledby="f-book">
+      <h2 class="foot__t" id="f-book">Book</h2>
+      <ul class="foot__links">
+        <li><a href="#">Stays</a></li>
+        <li><a href="#">Transfers</a></li>
+        <li><a href="#">Experiences</a></li>
+        <li><a href="#">Packages</a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="f-work">
+      <h2 class="foot__t" id="f-work">Your work</h2>
+      <ul class="foot__links">
+        <li><a href="#">Quotations</a></li>
+        <li><a href="#">Bookings</a></li>
+        <li><a href="#">Payments due</a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="f-help">
+      <h2 class="foot__t" id="f-help">Help</h2>
+      <ul class="foot__links">
+        <li><a href="#">How pricing &amp; bookings work</a></li>
+        <li><a href="#s-help">Questions agents ask</a></li>
+        <li><a href="#">WhatsApp Adhuham</a></li>
+        <li><a href="mailto:adhuham@aadhatravels.com">adhuham@aadhatravels.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="foot__base" data-photo>
+    <svg class="foot__paint" data-paint viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+                <filter id="f-paint" x="-20%" y="-40%" width="140%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.022" numOctaves="4" seed="17" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <filter id="f-brush" x="-10%" y="-200%" width="120%" height="500%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.07" numOctaves="3" seed="29" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="1.6"/>
+        </filter>
+        <filter id="f-strokes" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.09" numOctaves="3" seed="11"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.35"/>
+        </filter>
+        <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 .10  0 0 0 0 .12  0 0 0 0 .15  0 0 0 .12 0"/>
+        </filter>
+                <linearGradient id="f-ground" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D5F1F6"/><stop offset=".3" stop-color="#D5F1F6"/><stop offset=".6" stop-color="#E8F2F9"/><stop offset="1" stop-color="#F0F6FA"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="220" fill="url(#f-ground)"/>
+            <g filter="url(#f-paint)">
+        <ellipse cx="240" cy="186" rx="560" ry="72" fill="#9ADFE7" opacity=".6"/>
+        <ellipse cx="700" cy="214" rx="460" ry="52" fill="#B9E8F0" opacity=".9"/>
+        <ellipse cx="560" cy="140" rx="360" ry="40" fill="#D5F1F6" opacity=".9"/>
+        <ellipse cx="1270" cy="180" rx="500" ry="74" fill="#DCEAF4" opacity=".95"/>
+      </g>
+            <g filter="url(#f-brush)">
+        <ellipse cx="380" cy="150" rx="430" ry="7" fill="#9ADFE7" opacity=".5"/>
+        <ellipse cx="200" cy="204" rx="330" ry="8" fill="#9ADFE7" opacity=".55"/>
+        <ellipse cx="760" cy="178" rx="300" ry="6" fill="#B9E8F0" opacity=".8"/>
+        <ellipse cx="1000" cy="208" rx="230" ry="5" fill="#D4E4EA" opacity=".9"/>
+        <ellipse cx="1180" cy="142" rx="340" ry="6" fill="#CDDEE4" opacity=".9"/>
+        <ellipse cx="1410" cy="196" rx="260" ry="6" fill="#DAE7F0" opacity=".9"/>
+      </g>
+      <rect width="1600" height="220" filter="url(#f-strokes)" opacity=".4"/>
+      <rect width="1600" height="220" filter="url(#f-grain)"/>
+    </svg>
+    <div class="wrap">
+      <div class="foot__row">
+        <p class="foot__c">© 2026 Aadha Travel Links</p>
+        <ul class="foot__legal">
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="askai" type="button" aria-label="Ask AI"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-spark"/></svg><span class="askai__l" aria-hidden="true">Ask AI</span></button>
+
+<div class="scrim" data-close aria-hidden="true"></div>
+<section class="panel" id="xp-panel" role="dialog" aria-modal="true" aria-labelledby="xp-name" aria-describedby="xp-meta">
+  <div class="panel__head">
+    <span class="panel__img"><img data-p="img" src="https://images.unsplash.com/photo-1791297577203-e9757653f661?w=176&h=176&q=75&auto=format&fit=crop" alt="" width="88" height="88"></span>
+    <div class="panel__who">
+      <p class="panel__m" id="xp-meta" data-p="meta">Dolphin cruise · 17:00</p>
+      <h2 class="panel__t" id="xp-name" data-p="name">Dolphin Sunset Cruise</h2>
+      <p class="panel__op" data-p="op">Arena Beach Hotel</p>
+    </div>
+    <button class="xbtn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=3#i-close"/></svg></button>
+  </div>
+  <div class="panel__body">
+    <div class="tile">
+      <p class="tile__l" id="xp-day">Day</p>
+      <div class="days" role="radiogroup" aria-labelledby="xp-day">
+        <div class="day"><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-describedby="xp-in"><span>Thu</span><b>17 Dec</b></button><span class="day__cap" id="xp-in">Check-in</span></div>
+        <div class="day"><button type="button" role="radio" aria-checked="true" tabindex="0"><span>Fri</span><b>18 Dec</b></button></div>
+        <div class="day"><button type="button" role="radio" aria-checked="false" tabindex="-1"><span>Sat</span><b>19 Dec</b></button></div>
+        <div class="day"><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-describedby="xp-out"><span>Sun</span><b>20 Dec</b></button><span class="day__cap" id="xp-out">Check-out</span></div>
+      </div>
+    </div>
+    <div class="tile">
+      <p class="tile__l">Who goes</p>
+      <div class="who">
+        <p class="who__l" id="xp-adults">Adults</p>
+        <div class="step" role="group" aria-labelledby="xp-adults">
+          <button class="sbtn" type="button" data-step="-1" aria-label="One adult fewer" aria-describedby="xp-count"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-minus"/></svg></button>
+          <span class="step__n" id="xp-count"><span data-p="count">2</span><span class="vh" data-p="countl"> adults</span></span>
+          <button class="sbtn" type="button" data-step="1" aria-label="One adult more" aria-describedby="xp-count" aria-disabled="true" tabindex="-1"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-plus"/></svg></button>
+        </div>
+      </div>
+      <p class="tile__h">From your search: 1 room, 2 adults</p>
+    </div>
+    <div class="tile" aria-live="polite" aria-atomic="true">
+      <p class="tile__k" data-p="for">Customer pays for 2 adults</p>
+      <p class="tile__amt" data-p="amt">$55</p>
+      <p class="tile__mg"><span>Your margin</span><b data-p="mg">$3</b></p>
+    </div>
+  </div>
+  <div class="panel__foot">
+    <button class="tbtn" type="button" data-remove hidden>Remove</button>
+    <button class="cta" type="button" data-add><svg class="ic ic-18" aria-hidden="true"><use data-p="addic" href="shared/icons.svg?v=3#i-plus"/></svg><span data-p="add">Add to quotation</span></button>
+  </div>
+</section>
+<p class="vh" id="live" aria-live="polite"></p>
+
+<script>
+(() => {
+  const top = document.querySelector('.top');
+  const mark = document.createElement('div');
+  mark.setAttribute('aria-hidden', 'true');
+  mark.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:4px;pointer-events:none';
+  document.body.prepend(mark);
+  new IntersectionObserver(([e]) => top.classList.toggle('is-stuck', !e.isIntersecting)).observe(mark);
+})();
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.search__tabs [role="tab"]')), panel=document.getElementById('sp');
+  function select(t,focus){
+    tabs.forEach(function(b){var on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+    panel.setAttribute('aria-labelledby',t.id); if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+      if(n===undefined)return; e.preventDefault(); select(tabs[(n+tabs.length)%tabs.length],true);
+    });
+  });
+})();
+</script>
+<script src="home.js?v=4"></script>
 </body>
 </html>
