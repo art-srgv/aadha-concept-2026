@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aadha · Stays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="stays.css?v=4">
+</head>
+<body class="sr">
+
+<header class="top is-stuck">
+  <div class="wrap top__in">
+    <a class="logo" href="index.html" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a class="on" href="stays.html" aria-current="page">Stays</a><a href="#">Transfers</a><a href="#">Experiences</a><a href="#">Packages</a><a href="#">Quotations</a><a href="#">Bookings</a>
+    </nav>
+    <div class="top__right">
+      <a class="iconbtn" href="#" aria-label="Messages, 4 unread"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-mail"/></svg><span class="count">4</span></a>
+      <a class="me" href="#"><span class="me__txt"><b>Vanilla Icecream</b><small>Aadha Test Agency</small></span><span class="ava">V</span></a>
+    </div>
+  </div>
+</header>
+
+<a class="qtab" href="#" aria-label="Open quotation"><span class="qtab__n" hidden></span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-file"/></svg><span class="qtab__l">Quotation</span></a>
+
+<main class="wrap sr-main">
+
+  <nav class="sr-crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-right"/></svg><span aria-current="page">Stays</span></li>
+    </ol>
+  </nav>
+
+    <div class="sr-top">
+    <form class="search" role="search" action="stays.html">
+      <div class="search__tabs" role="tablist" aria-label="What to search for">
+        <button class="on" id="t-stays" type="button" role="tab" aria-selected="true" aria-controls="sp"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-bed"/></svg>Stays</button>
+        <button id="t-transfers" type="button" role="tab" aria-selected="false" aria-controls="sp" tabindex="-1"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-boat"/></svg>Transfers</button>
+        <button id="t-exp" type="button" role="tab" aria-selected="false" aria-controls="sp" tabindex="-1"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-compass"/></svg>Experiences</button>
+      </div>
+      <p class="search__note">Rates agreed with each hotel, priced for your customer.</p>
+      <div class="search__grid" id="sp" role="tabpanel" aria-labelledby="t-stays">
+        <button class="f" type="button" id="f-where" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-where"><span class="f__l"><span>Destination, property or experience</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-pin"/></svg></span><span class="f__v" data-v>Anywhere</span><span class="f__h" data-h>All contracted destinations</span></button>
+        <button class="f" type="button"><span class="f__l"><span>Check-in</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-calendar"/></svg></span><span class="f__v">1 Jan '27</span><span class="f__h">Friday</span></button>
+        <button class="f" type="button"><span class="f__l"><span>Check-out</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-calendar"/></svg></span><span class="f__v">4 Jan '27</span><span class="f__h">Monday · <strong>3 nights</strong></span></button>
+        <button class="f" type="button" id="f-guests" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-guests"><span class="f__l"><span>Rooms &amp; guests</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg></span><span class="f__v" data-v>1 room · 2 adults</span><span class="f__h" data-h>No children</span></button>
+        <button class="f" type="button" id="f-nat" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-nat"><span class="f__l"><span>Guest nationality</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-globe"/></svg></span><span class="f__v" data-v>India</span><span class="f__h">Passport of the lead guest</span></button>
+      </div>
+      <button class="go" type="submit"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-search"/></svg>Search</button>
+    </form>
+
+        <div class="sr-pop sr-pop--where" id="pop-where" role="dialog" aria-label="Destination, property or experience" hidden>
+      <label class="sr-qbox"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-search"/></svg><span class="vh">Destination, property or experience</span><input type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="where-list" placeholder="Whale shark, jet ski, a property…" autocomplete="off" spellcheck="false" data-wq></label>
+      <div class="sr-split">
+        <div class="sr-split__txt">
+          <p class="sr-split__t" id="split-t">Split stay</p>
+          <p class="sr-split__h" id="split-h">Divide the nights across more than one destination</p>
+        </div>
+        <button class="sr-switch" type="button" role="switch" aria-checked="false" aria-labelledby="split-t" aria-describedby="split-h" data-split></button>
+      </div>
+      <div class="sr-lb" id="where-list" role="listbox" aria-label="Destinations, stays and experiences" data-wlist></div>
+    </div>
+
+        <div class="sr-pop sr-pop--guests" id="pop-guests" role="dialog" aria-label="Rooms and guests" hidden>
+      <div class="sr-gtile">
+      <div class="sr-gl">
+        <div class="sr-gl__txt"><p class="sr-gl__t" id="gr-t">Rooms</p><p class="sr-gl__h">How many rooms the party needs</p></div>
+        <div class="sr-step" role="group" aria-labelledby="gr-t">
+          <button class="sr-sbtn" type="button" data-g="rooms" data-d="-1" aria-label="One room fewer" aria-describedby="gr-n"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-minus"/></svg></button>
+          <span class="sr-step__n" id="gr-n"><span data-gv="rooms">1</span><span class="vh" data-gl="rooms"> room</span></span>
+          <button class="sr-sbtn" type="button" data-g="rooms" data-d="1" aria-label="One room more" aria-describedby="gr-n"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="sr-gl">
+        <div class="sr-gl__txt"><p class="sr-gl__t" id="ga-t">Adults</p><p class="sr-gl__h">The whole party, 18 and over</p></div>
+        <div class="sr-step" role="group" aria-labelledby="ga-t">
+          <button class="sr-sbtn" type="button" data-g="adults" data-d="-1" aria-label="One adult fewer" aria-describedby="ga-n"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-minus"/></svg></button>
+          <span class="sr-step__n" id="ga-n"><span data-gv="adults">2</span><span class="vh" data-gl="adults"> adults</span></span>
+          <button class="sr-sbtn" type="button" data-g="adults" data-d="1" aria-label="One adult more" aria-describedby="ga-n"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="sr-gl">
+        <div class="sr-gl__txt"><p class="sr-gl__t" id="gc-t">Children</p><p class="sr-gl__h">0 to 17, the whole party</p></div>
+        <div class="sr-step" role="group" aria-labelledby="gc-t">
+          <button class="sr-sbtn" type="button" data-g="children" data-d="-1" aria-label="One child fewer" aria-describedby="gc-n"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-minus"/></svg></button>
+          <span class="sr-step__n" id="gc-n"><span data-gv="children">0</span><span class="vh" data-gl="children"> children</span></span>
+          <button class="sr-sbtn" type="button" data-g="children" data-d="1" aria-label="One child more" aria-describedby="gc-n"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plus"/></svg></button>
+        </div>
+      </div>
+      </div>
+      <div class="sr-gtile sr-occ">
+        <p class="sr-gl__t" id="go-t">Occasion</p>
+        <p class="sr-gl__h" id="go-h">Prices honeymoon and anniversary offers, and gala dinners</p>
+        <div class="sr-occ__chips" role="radiogroup" aria-labelledby="go-t" aria-describedby="go-h">
+          <label class="sr-tog"><input type="radio" name="occ" value="" checked><span>No occasion</span></label>
+          <label class="sr-tog"><input type="radio" name="occ" value="Honeymoon"><span>Honeymoon</span></label>
+          <label class="sr-tog"><input type="radio" name="occ" value="Birthday"><span>Birthday</span></label>
+          <label class="sr-tog"><input type="radio" name="occ" value="Anniversary"><span>Anniversary</span></label>
+          <label class="sr-tog"><input type="radio" name="occ" value="Silver &amp; Gold Anniversary"><span>Silver &amp; Gold Anniversary</span></label>
+        </div>
+      </div>
+      <div class="sr-pop__foot"><button class="sr-btn sr-btn--ink" type="button" data-done>Done</button></div>
+    </div>
+
+        <div class="sr-pop sr-pop--nat" id="pop-nat" role="dialog" aria-label="Guest nationality" hidden>
+      <label class="sr-qbox"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-search"/></svg><span class="vh">Find a country</span><input type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="nat-list" placeholder="Find a country" autocomplete="off" spellcheck="false" data-nq></label>
+      <div class="sr-lb" id="nat-list" role="listbox" aria-label="Countries" data-nlist></div>
+    </div>
+
+        <section class="sr-adding" aria-labelledby="add-t" data-adding hidden>
+      <div class="sr-adding__txt">
+        <p class="sr-adding__k">Adding a hotel</p>
+        <p class="sr-adding__t" id="add-t">Pick a hotel for Fri 1 to Mon 4 Jan, 3 nights, 1 room, 2 adults</p>
+        <p class="sr-adding__p">Q-F4YN6Y-1, Mr &amp; Mrs Patel. Arena Beach Hotel ends Fri 1 Jan once you add a hotel here. Until then nothing on the quotation changes.</p>
+      </div>
+      <div class="sr-adding__act">
+        <a class="sr-btn sr-btn--white" href="#">Back to the quotation</a>
+        <button class="sr-btn sr-btn--ghost" type="button" data-stop>Stop adding</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="sr-res" aria-labelledby="sr-title">
+    <div class="sr-head">
+      <div class="sr-head__txt">
+        <h1 class="sr-title" id="sr-title" data-title>7 stays in all destinations</h1>
+        <p class="sr-sub">Prices for 3 nights, 1 room, 2 adults, guests from India. Customer price first, your margin under it.</p>
+      </div>
+      <nav class="sr-kinds" aria-label="Results by kind">
+        <a href="stays.html" aria-current="page">Stays<span data-kind="stays">7</span></a>
+        <a href="#">Transfers<span data-kind="transfers">10</span></a>
+        <a href="#">Experiences<span data-kind="experiences">12</span></a>
+      </nav>
+    </div>
+
+        <p class="sr-note" data-quote-note hidden><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-alert"/></svg><span>You are searching 1 Jan, but Q-F4YN6Y-1 was planned for 18 Mar. That is fine for a split itinerary, just checking it is deliberate.</span></p>
+
+    <div class="sr-cols">
+
+            <a class="sr-skip" href="#sort-b" data-skip>Skip to results</a>
+
+            <section class="sr-filters" aria-labelledby="fl-t" data-filters>
+        <div class="sr-fhead">
+          <h2 class="sr-fh" id="fl-t">Filters</h2>
+          <button class="sr-link" type="button" data-clear hidden>Clear all</button>
+        </div>
+        <p class="sr-fnone">Filters come back once the search finds stays.</p>
+
+        <div class="sr-fg" role="group" aria-labelledby="fg-dest">
+          <h3 class="sr-fgt" id="fg-dest">Destination</h3>
+          <label class="sr-opt"><input type="checkbox" name="dest" value="azure" data-chip="Azure Horizon Island"><span class="sr-opt__l">Azure Horizon Island</span><span class="sr-opt__n">1<span class="vh"> stay</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="dest" value="coral" data-chip="Coral Lagoon Island"><span class="sr-opt__l">Coral Lagoon Island</span><span class="sr-opt__n">1<span class="vh"> stay</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="dest" value="kanifushi" data-chip="Kanifushi"><span class="sr-opt__l">Kanifushi</span><span class="sr-opt__n">1<span class="vh"> stay</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="dest" value="maafushi" data-chip="Maafushi"><span class="sr-opt__l">Maafushi</span><span class="sr-opt__n">2<span class="vh"> stays</span></span></label>
+          <p class="sr-fsub" id="fg-mumbai">Mumbai</p>
+          <div class="sr-indent" role="group" aria-labelledby="fg-mumbai">
+            <label class="sr-opt"><input type="checkbox" name="dest" value="andheri-east" data-chip="Andheri East"><span class="sr-opt__l">Andheri East</span><span class="sr-opt__n">1<span class="vh"> stay</span></span></label>
+            <label class="sr-opt"><input type="checkbox" name="dest" value="andheri-west" data-chip="Andheri West"><span class="sr-opt__l">Andheri West</span><span class="sr-opt__n">1<span class="vh"> stay</span></span></label>
+          </div>
+        </div>
+
+        <div class="sr-fg" role="group" aria-labelledby="fg-fac" data-fac>
+          <h3 class="sr-fgt" id="fg-fac">Facilities</h3>
+          <label class="sr-find"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-search"/></svg><span class="vh">Find a facility</span><input type="text" placeholder="Find a facility" autocomplete="off" spellcheck="false" data-find></label>
+          <div class="sr-opts" id="fac-list">
+            <label class="sr-opt"><input type="checkbox" name="fac" value="outdoor-pool" data-chip="Outdoor swimming pool"><span class="sr-opt__l">Outdoor swimming pool</span><span class="sr-opt__n">6<span class="vh"> stays</span></span></label>
+            <label class="sr-opt"><input type="checkbox" name="fac" value="rooftop-pool" data-chip="Rooftop infinity pool"><span class="sr-opt__l">Rooftop infinity pool</span><span class="sr-opt__n">2<span class="vh"> stays</span></span></label>
+            <label class="sr-opt"><input type="checkbox" name="fac" value="indoor-pool" data-chip="Indoor swimming pool" disabled><span class="sr-opt__l">Indoor swimming pool</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+            <label class="sr-opt"><input type="checkbox" name="fac" value="kids-pool" data-chip="Children's pool"><span class="sr-opt__l">Children's pool</span><span class="sr-opt__n">1<span class="vh"> stay</span></span></label>
+            <label class="sr-opt"><input type="checkbox" name="fac" value="beachfront" data-chip="Beachfront"><span class="sr-opt__l">Beachfront</span><span class="sr-opt__n">6<span class="vh"> stays</span></span></label>
+            <label class="sr-opt"><input type="checkbox" name="fac" value="private-beach" data-chip="Private beach area"><span class="sr-opt__l">Private beach area</span><span class="sr-opt__n">2<span class="vh"> stays</span></span></label>
+            <label class="sr-opt"><input type="checkbox" name="fac" value="bikini-beach" data-chip="Bikini beach nearby"><span class="sr-opt__l">Bikini beach nearby</span><span class="sr-opt__n">2<span class="vh"> stays</span></span></label>
+            <label class="sr-opt"><input type="checkbox" name="fac" value="house-reef" data-chip="House reef"><span class="sr-opt__l">House reef</span><span class="sr-opt__n">3<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="dive" data-chip="Dive centre"><span class="sr-opt__l">Dive centre</span><span class="sr-opt__n">4<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="snorkel" data-chip="Snorkelling"><span class="sr-opt__l">Snorkelling</span><span class="sr-opt__n">5<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="water-sports" data-chip="Water sports centre"><span class="sr-opt__l">Water sports centre</span><span class="sr-opt__n">5<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="spa" data-chip="Spa"><span class="sr-opt__l">Spa</span><span class="sr-opt__n">6<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="fitness" data-chip="Fitness centre"><span class="sr-opt__l">Fitness centre</span><span class="sr-opt__n">5<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="tennis" data-chip="Tennis court"><span class="sr-opt__l">Tennis court</span><span class="sr-opt__n">1<span class="vh"> stay</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="golf" data-chip="Golf nearby" disabled><span class="sr-opt__l">Golf nearby</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="bar" data-chip="Bar"><span class="sr-opt__l">Bar</span><span class="sr-opt__n">6<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="veg-restaurant" data-chip="Vegetarian restaurant"><span class="sr-opt__l">Vegetarian restaurant</span><span class="sr-opt__n">1<span class="vh"> stay</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="halal-food" data-chip="Halal food"><span class="sr-opt__l">Halal food</span><span class="sr-opt__n">5<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="kids-club" data-chip="Kids' club"><span class="sr-opt__l">Kids' club</span><span class="sr-opt__n">3<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="babysitting" data-chip="Babysitting"><span class="sr-opt__l">Babysitting</span><span class="sr-opt__n">3<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="family-rooms" data-chip="Family rooms"><span class="sr-opt__l">Family rooms</span><span class="sr-opt__n">3<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="airport-transfer" data-chip="Airport transfer"><span class="sr-opt__l">Airport transfer</span><span class="sr-opt__n">7<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="wifi" data-chip="Free WiFi"><span class="sr-opt__l">Free WiFi</span><span class="sr-opt__n">7<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="butler" data-chip="Butler service"><span class="sr-opt__l">Butler service</span><span class="sr-opt__n">2<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="wedding" data-chip="Wedding services"><span class="sr-opt__l">Wedding services</span><span class="sr-opt__n">3<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="meeting" data-chip="Meeting / event rooms"><span class="sr-opt__l">Meeting / event rooms</span><span class="sr-opt__n">2<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="lift" data-chip="Lift"><span class="sr-opt__l">Lift</span><span class="sr-opt__n">4<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="wheelchair" data-chip="Wheelchair accessible" disabled><span class="sr-opt__l">Wheelchair accessible</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+            <label class="sr-opt" data-more hidden><input type="checkbox" name="fac" value="private-pool" data-chip="Private pool (some villas)"><span class="sr-opt__l">Private pool (some villas)</span><span class="sr-opt__n">3<span class="vh"> stays</span></span></label>
+          </div>
+          <p class="sr-none" role="status" data-none></p>
+          <button class="sr-more" type="button" aria-expanded="false" aria-controls="fac-list" data-showall><span data-showall-l>Show all 29</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></button>
+        </div>
+
+        <div class="sr-fg" role="group" aria-labelledby="fg-via">
+          <h3 class="sr-fgt" id="fg-via">Getting there</h3>
+          <label class="sr-opt"><input type="checkbox" name="via" value="speedboat" data-chip="Speedboat"><span class="sr-opt__l">Speedboat</span><span class="sr-opt__n">2<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="via" value="seaplane" data-chip="Seaplane"><span class="sr-opt__l">Seaplane</span><span class="sr-opt__n">2<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="via" value="flight-boat" data-chip="Domestic flight + boat"><span class="sr-opt__l">Domestic flight + boat</span><span class="sr-opt__n">1<span class="vh"> stay</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="via" value="car" data-chip="Car" disabled><span class="sr-opt__l">Car</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="via" value="hour" data-chip="Up to 1 hour from the airport"><span class="sr-opt__l">Up to 1 hour from the airport</span><span class="sr-opt__n">5<span class="vh"> stays</span></span></label>
+        </div>
+
+        <div class="sr-fg" role="group" aria-labelledby="fg-villa">
+          <h3 class="sr-fgt" id="fg-villa">Villa or room type</h3>
+          <label class="sr-opt"><input type="checkbox" name="villa" value="beach" disabled><span class="sr-opt__l">Beach</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="villa" value="overwater" disabled><span class="sr-opt__l">Overwater</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="villa" value="private-pool" disabled><span class="sr-opt__l">Private pool</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="villa" value="garden" disabled><span class="sr-opt__l">Garden</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="villa" value="standard" disabled><span class="sr-opt__l">Standard</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+        </div>
+
+        <div class="sr-fg" role="group" aria-labelledby="fg-meal">
+          <h3 class="sr-fgt" id="fg-meal">Meal plan</h3>
+          <div class="sr-tchips sr-tchips--3">
+            <label class="sr-tog"><input type="checkbox" name="meal" value="RO" data-chip="RO"><span>RO</span><span class="vh">, room only</span></label>
+            <label class="sr-tog"><input type="checkbox" name="meal" value="BB" data-chip="BB"><span>BB</span><span class="vh">, bed and breakfast</span></label>
+            <label class="sr-tog"><input type="checkbox" name="meal" value="HB" data-chip="HB"><span>HB</span><span class="vh">, half board</span></label>
+            <label class="sr-tog"><input type="checkbox" name="meal" value="FB" data-chip="FB"><span>FB</span><span class="vh">, full board</span></label>
+            <label class="sr-tog"><input type="checkbox" name="meal" value="AI" data-chip="AI"><span>AI</span><span class="vh">, all inclusive</span></label>
+            <label class="sr-tog"><input type="checkbox" name="meal" value="PAI" data-chip="PAI"><span>PAI</span><span class="vh">, premium all inclusive</span></label>
+          </div>
+        </div>
+
+        <div class="sr-fg" role="group" aria-labelledby="fg-food">
+          <h3 class="sr-fgt" id="fg-food">Food</h3>
+          <label class="sr-opt"><input type="checkbox" name="food" value="halal" data-chip="Halal"><span class="sr-opt__l">Halal</span><span class="sr-opt__n">7<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="food" value="vegetarian" data-chip="Vegetarian"><span class="sr-opt__l">Vegetarian</span><span class="sr-opt__n">7<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="food" value="vegan" data-chip="Vegan"><span class="sr-opt__l">Vegan</span><span class="sr-opt__n">6<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="food" value="jain" data-chip="Jain meals"><span class="sr-opt__l">Jain meals</span><span class="sr-opt__n">6<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="food" value="indian" data-chip="Indian cuisine"><span class="sr-opt__l">Indian cuisine</span><span class="sr-opt__n">6<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="food" value="gluten-free" data-chip="Gluten-free"><span class="sr-opt__l">Gluten-free</span><span class="sr-opt__n">7<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="food" value="kosher" data-chip="Kosher" disabled><span class="sr-opt__l">Kosher</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+        </div>
+
+        <div class="sr-fg" role="group" aria-labelledby="fg-who">
+          <h3 class="sr-fgt" id="fg-who">Who it suits</h3>
+          <label class="sr-opt"><input type="checkbox" name="who" value="adults-only" data-chip="Adults only" disabled><span class="sr-opt__l">Adults only</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="who" value="families" data-chip="Families with children"><span class="sr-opt__l">Families with children</span><span class="sr-opt__n">7<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="who" value="honeymoon" data-chip="Honeymoon perks"><span class="sr-opt__l">Honeymoon perks</span><span class="sr-opt__n">6<span class="vh"> stays</span></span></label>
+        </div>
+
+        <div class="sr-fg" role="group" aria-labelledby="fg-book">
+          <h3 class="sr-fgt" id="fg-book">Booking</h3>
+          <label class="sr-opt"><input type="checkbox" name="book" value="offer" data-chip="With an offer"><span class="sr-opt__l">With an offer</span><span class="sr-opt__n">2<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="book" value="free" data-chip="Free cancellation"><span class="sr-opt__l">Free cancellation</span><span class="sr-opt__n">4<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="book" value="now" data-chip="Bookable now"><span class="sr-opt__l">Bookable now</span><span class="sr-opt__n">4<span class="vh"> stays</span></span></label>
+          <label class="sr-opt"><input type="checkbox" name="book" value="featured" data-chip="Featured by Aadha" disabled><span class="sr-opt__l">Featured by Aadha</span><span class="sr-opt__n">0<span class="vh"> stays</span></span></label>
+        </div>
+
+        <div class="sr-fg" role="group" aria-labelledby="fg-price">
+          <h3 class="sr-fgt" id="fg-price">Customer price, whole stay</h3>
+          <label class="sr-pin"><span class="sr-pin__l">Up to</span><span class="sr-pin__c" aria-hidden="true">$</span><input type="text" inputmode="numeric" placeholder="Any" autocomplete="off" aria-label="Customer price for the whole stay, up to, in dollars" data-max></label>
+        </div>
+
+        <div class="sr-fg sr-fg--last" role="group" aria-labelledby="fg-stars">
+          <h3 class="sr-fgt" id="fg-stars">Star category</h3>
+          <div class="sr-tchips sr-tchips--4" role="radiogroup" aria-labelledby="fg-stars">
+            <label class="sr-tog"><input type="radio" name="stars" value="0" checked><span>Any</span></label>
+            <label class="sr-tog"><input type="radio" name="stars" value="3" data-chip="3+ stars"><span class="sr-tog__v">3<svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg>+<span class="vh"> stars</span></span><span class="sr-tog__n"><span class="vh">, </span>7</span></label>
+            <label class="sr-tog"><input type="radio" name="stars" value="4" data-chip="4+ stars"><span class="sr-tog__v">4<svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg>+<span class="vh"> stars</span></span><span class="sr-tog__n"><span class="vh">, </span>7</span></label>
+            <label class="sr-tog"><input type="radio" name="stars" value="5" data-chip="5 stars"><span class="sr-tog__v">5<svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><span class="vh"> stars</span></span><span class="sr-tog__n"><span class="vh">, </span>5</span></label>
+          </div>
+        </div>
+      </section>
+
+            <div class="sr-col">
+        <h2 class="vh" id="res-h">Results</h2>
+                <div class="sr-sent" aria-hidden="true" data-sent></div>
+        <div class="sr-tool" data-tool>
+          <div class="sr-sortw">
+            <span class="vh" id="sort-l">Sort by</span>
+            <button class="sr-sel" type="button" id="sort-b" aria-haspopup="listbox" aria-expanded="false" aria-controls="pop-sort" aria-labelledby="sort-l sort-v"><span id="sort-v">Lowest price</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></button>
+            <div class="sr-pop sr-pop--sort" id="pop-sort" hidden>
+              <ul class="sr-sortl" role="listbox" aria-labelledby="sort-l" tabindex="-1" data-sortl>
+                <li role="option" id="so-price" aria-selected="true" data-sort="price"><span>Lowest price</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
+                <li role="option" id="so-saving" aria-selected="false" data-sort="saving"><span>Biggest saving</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
+                <li role="option" id="so-airport" aria-selected="false" data-sort="airport"><span>Nearest to the airport</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
+                <li role="option" id="so-stars" aria-selected="false" data-sort="stars"><span>Star rating</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
+              </ul>
+            </div>
+          </div>
+          <label class="sr-sbox"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-search"/></svg><span class="vh">Search by name</span><input type="search" placeholder="Search by name" autocomplete="off" spellcheck="false" data-name><button class="sr-sbox__x" type="button" aria-label="Clear the name" data-name-x hidden><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-close"/></svg></button></label>
+          <div class="sr-view" role="group" aria-label="View">
+            <button type="button" aria-pressed="true" aria-label="Cards" data-view="cards"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-grid"/></svg></button>
+            <button type="button" aria-pressed="false" aria-label="Compact rows" data-view="rows"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-list"/></svg></button>
+          </div>
+          <div class="sr-tool__end">
+            <div class="sr-tray" data-tray hidden>
+              <span class="sr-avas" data-avas></span>
+              <span class="vh" id="tray-l" data-tray-l></span>
+              <button class="sr-btn sr-btn--ink" type="button" aria-haspopup="dialog" aria-controls="cmp" aria-describedby="tray-l" data-open-cmp><span>Compare (<span data-pn>0</span>)</span></button>
+              <button class="sr-link" type="button" data-pclear>Clear<span class="vh"> the hotels picked to compare</span></button>
+            </div>
+            <button class="sr-btn sr-jump" type="button" data-jump hidden><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-arrow"/></svg><span data-jump-l>Show 7 stays</span></button>
+          </div>
+        </div>
+
+        <div class="sr-meta">
+          <div class="sr-fchips" data-chips hidden></div>
+          <p class="sr-count" role="status" data-count>Showing 1-7 of 7</p>
+        </div>
+
+                <ol class="sr-list" aria-labelledby="sr-title" data-list>
+
+          <li class="sr-card" data-id="sandbar" data-dest="maafushi" data-stars="4" data-price="411" data-save="0" data-air="35" data-meal="BB HB" data-book="free now">
+            <a class="sr-photo" href="#" data-photo><img src="img/stays/sandbar.jpg" alt="Sandbar House Maafushi" width="960" height="540"><span class="sr-badge"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-image"/></svg>19 photos</span></a>
+            <div class="sr-body">
+              <h3 class="sr-name"><span data-name>Sandbar House Maafushi</span><span class="sr-stars" role="img" aria-label="4-star" data-n="4"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg></span></h3>
+              <p class="sr-place"><span>Maafushi, Kaafu Atoll<span class="vh">,</span></span><span class="sr-via"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-boat"/></svg>Speedboat 35 min</span></p>
+              <ul class="sr-facts" aria-label="Meal plans and booking">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-meal"/></svg>BB, HB</li>
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg>Free cancellation until 18 Dec</li>
+              </ul>
+              <ul class="sr-facts" aria-label="Who it suits">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Families with children, honeymoon perks</li>
+              </ul>
+              <p class="sr-food"><span>Food:&nbsp;<span>Halal</span>, <span>Vegetarian</span></span> <span>On&nbsp;request:&nbsp;<span>Vegan</span>, <span>Jain meals</span>, <span>Indian cuisine</span>, <span>Gluten-free</span></span></p>
+            </div>
+            <div class="sr-price">
+              <div class="sr-ptop"><button class="sr-ctog" type="button" aria-pressed="false" data-pick><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plus"/></svg><span data-pick-l>Compare</span><span class="vh"> Sandbar House Maafushi</span></button></div>
+              <div class="sr-pblk">
+                <p class="sr-amt">$411</p>
+                <p class="sr-per">Customer price · 3 nights</p>
+                <p class="mg"><span>Your margin</span> $15</p>
+              </div>
+              <div class="sr-act">
+                <a class="cta" href="#">Choose a room<span class="vh">: Sandbar House Maafushi</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-arrow"/></svg></a>
+                <a class="sr-btn" href="#">View hotel profile<span class="vh">: Sandbar House Maafushi</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="sr-card" data-id="arena" data-dest="maafushi" data-stars="4" data-price="438" data-save="0" data-air="35" data-meal="BB HB FB" data-book="free">
+            <a class="sr-photo" href="#" data-photo><img src="img/stays/arena.jpg" alt="Arena Beach Hotel" width="960" height="540"><span class="sr-badge"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-image"/></svg>31 photos</span></a>
+            <div class="sr-body">
+              <h3 class="sr-name"><span data-name>Arena Beach Hotel</span><span class="sr-stars" role="img" aria-label="4-star" data-n="4"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg></span></h3>
+              <p class="sr-place"><span>Maafushi, Kaafu Atoll<span class="vh">,</span></span><span class="sr-via"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-boat"/></svg>Speedboat 35 min</span></p>
+              <ul class="sr-facts" aria-label="Meal plans and booking">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-meal"/></svg>BB, HB, FB</li>
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-clock"/></svg>Booking on request</li>
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg>Free cancellation until 11 Dec</li>
+              </ul>
+              <ul class="sr-facts" aria-label="Who it suits">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Families with children, honeymoon perks</li>
+              </ul>
+              <p class="sr-food"><span>Food:&nbsp;<span>Halal</span></span> <span>On&nbsp;request:&nbsp;<span>Vegetarian</span>, <span>Vegan</span>, <span>Jain meals</span>, <span>Indian cuisine</span>, <span>Gluten-free</span></span></p>
+            </div>
+            <div class="sr-price">
+              <div class="sr-ptop"><button class="sr-ctog" type="button" aria-pressed="false" data-pick><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plus"/></svg><span data-pick-l>Compare</span><span class="vh"> Arena Beach Hotel</span></button></div>
+              <div class="sr-pblk">
+                <p class="sr-amt">$438</p>
+                <p class="sr-per">Customer price · 3 nights</p>
+                <p class="mg"><span>Your margin</span> $15</p>
+              </div>
+              <div class="sr-act">
+                <a class="cta" href="#">Choose a room<span class="vh">: Arena Beach Hotel</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-arrow"/></svg></a>
+                <a class="sr-btn" href="#">View hotel profile<span class="vh">: Arena Beach Hotel</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="sr-card" data-id="juhu" data-dest="andheri-west" data-stars="5" data-price="530" data-save="215" data-meal="BB HB" data-book="offer free now">
+            <a class="sr-photo" href="#" data-photo><img src="img/stays/juhu.jpg" alt="Juhu Shores Hotel &amp; Spa" width="960" height="540" loading="lazy"><span class="sr-badge"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-image"/></svg>27 photos</span></a>
+            <div class="sr-body">
+              <h3 class="sr-name"><span data-name>Juhu Shores Hotel &amp; Spa</span><span class="sr-stars" role="img" aria-label="5-star" data-n="5"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg></span></h3>
+              <p class="sr-place"><span>Andheri West, Mumbai</span></p>
+              <ul class="sr-facts" aria-label="Meal plans and booking">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-meal"/></svg>BB, HB</li>
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg>Free cancellation until 23 Dec</li>
+              </ul>
+              <ul class="sr-facts" aria-label="Who it suits">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Families with children, honeymoon perks</li>
+              </ul>
+              <p class="sr-food"><span>Food:&nbsp;<span>Halal</span>, <span>Vegetarian</span>, <span>Vegan</span>, <span>Jain meals</span>, <span>Indian cuisine</span></span> <span>On&nbsp;request:&nbsp;<span>Gluten-free</span></span></p>
+              <div class="sr-offer"><span class="sr-save">Save $215</span><p>Weekend Escape: Stay 3 Pay 2</p></div>
+            </div>
+            <div class="sr-price">
+              <div class="sr-ptop"><button class="sr-ctog" type="button" aria-pressed="false" data-pick><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plus"/></svg><span data-pick-l>Compare</span><span class="vh"> Juhu Shores Hotel &amp; Spa</span></button></div>
+              <div class="sr-pblk">
+                <p class="sr-was">Was <s>$745</s></p>
+                <p class="sr-amt">$530</p>
+                <p class="sr-per">Customer price · 3 nights</p>
+                <p class="mg"><span>Your margin</span> $10</p>
+              </div>
+              <div class="sr-act">
+                <a class="cta" href="#">Choose a room<span class="vh">: Juhu Shores Hotel &amp; Spa</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-arrow"/></svg></a>
+                <a class="sr-btn" href="#">View hotel profile<span class="vh">: Juhu Shores Hotel &amp; Spa</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="sr-card" data-id="sahar" data-dest="andheri-east" data-stars="5" data-price="542" data-save="93" data-meal="BB HB" data-book="offer free now">
+            <a class="sr-photo" href="#" data-photo><img src="img/stays/sahar.jpg" alt="The Sahar Grand Mumbai" width="960" height="540" loading="lazy"><span class="sr-badge"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-image"/></svg>29 photos</span></a>
+            <div class="sr-body">
+              <h3 class="sr-name"><span data-name>The Sahar Grand Mumbai</span><span class="sr-stars" role="img" aria-label="5-star" data-n="5"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg></span></h3>
+              <p class="sr-place"><span>Andheri East, Mumbai</span></p>
+              <ul class="sr-facts" aria-label="Meal plans and booking">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-meal"/></svg>BB, HB</li>
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg>Free cancellation until 23 Dec</li>
+              </ul>
+              <ul class="sr-facts" aria-label="Who it suits">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Families with children, honeymoon perks</li>
+              </ul>
+              <p class="sr-food"><span>Food:&nbsp;<span>Halal</span>, <span>Vegetarian</span>, <span>Jain meals</span>, <span>Indian cuisine</span></span> <span>On&nbsp;request:&nbsp;<span>Vegan</span>, <span>Gluten-free</span></span></p>
+              <div class="sr-offer"><span class="sr-save">Save $93</span><p>Advance Purchase 15% (book 30+ days ahead)</p></div>
+            </div>
+            <div class="sr-price">
+              <div class="sr-ptop"><button class="sr-ctog" type="button" aria-pressed="false" data-pick><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plus"/></svg><span data-pick-l>Compare</span><span class="vh"> The Sahar Grand Mumbai</span></button></div>
+              <div class="sr-pblk">
+                <p class="sr-was">Was <s>$635</s></p>
+                <p class="sr-amt">$542</p>
+                <p class="sr-per">Customer price · 3 nights</p>
+                <p class="mg"><span>Your margin</span> $15</p>
+              </div>
+              <div class="sr-act">
+                <a class="cta" href="#">Choose a room<span class="vh">: The Sahar Grand Mumbai</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-arrow"/></svg></a>
+                <a class="sr-btn" href="#">View hotel profile<span class="vh">: The Sahar Grand Mumbai</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="sr-card" data-id="kanifushi" data-dest="kanifushi" data-stars="5" data-price="4737" data-save="0" data-air="35" data-meal="PAI" data-book="now">
+            <a class="sr-photo" href="#" data-photo><img src="img/stays/kanifushi.jpg" alt="Atmosphere Kanifushi Maldives" width="960" height="540" loading="lazy"><span class="sr-badge"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-image"/></svg>104 photos</span></a>
+            <div class="sr-body">
+              <h3 class="sr-name"><span data-name>Atmosphere Kanifushi Maldives</span><span class="sr-stars" role="img" aria-label="5-star" data-n="5"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg></span></h3>
+              <p class="sr-place"><span>Kanifushi, Lhaviyani Atoll<span class="vh">,</span></span><span class="sr-via"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plane"/></svg>Seaplane 35 min</span></p>
+              <ul class="sr-facts" aria-label="Meal plans and booking">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-meal"/></svg>PAI</li>
+              </ul>
+              <ul class="sr-facts" aria-label="Who it suits">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Families with children, honeymoon perks</li>
+              </ul>
+              <p class="sr-food"><span>Food:&nbsp;<span>Halal</span>, <span>Vegetarian</span>, <span>Gluten-free</span></span></p>
+            </div>
+            <div class="sr-price">
+              <div class="sr-ptop"><button class="sr-ctog" type="button" aria-pressed="false" data-pick><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plus"/></svg><span data-pick-l>Compare</span><span class="vh"> Atmosphere Kanifushi Maldives</span></button></div>
+              <div class="sr-pblk">
+                <p class="sr-amt">$4,737</p>
+                <p class="sr-per">Customer price · 3 nights</p>
+                <p class="mg"><span>Your margin</span> $15</p>
+              </div>
+              <div class="sr-act">
+                <a class="cta" href="#">Choose a room<span class="vh">: Atmosphere Kanifushi Maldives</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-arrow"/></svg></a>
+                <a class="sr-btn" href="#">View hotel profile<span class="vh">: Atmosphere Kanifushi Maldives</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="sr-card is-off" data-id="azure" data-dest="azure" data-stars="5" data-air="60">
+            <a class="sr-photo" href="#" data-photo><img src="img/stays/azure.jpg" alt="Azure Horizon Villas" width="960" height="540" loading="lazy"><span class="sr-badge"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-image"/></svg>24 photos</span></a>
+            <div class="sr-body">
+              <h3 class="sr-name"><span data-name>Azure Horizon Villas</span><span class="sr-stars" role="img" aria-label="5-star" data-n="5"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg></span></h3>
+              <p class="sr-place"><span>Azure Horizon Island, Alif Dhaal Atoll<span class="vh">,</span></span><span class="sr-via"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plane"/></svg>Domestic flight + boat 1 h</span></p>
+              <ul class="sr-facts" aria-label="Who it suits">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Families with children</li>
+              </ul>
+              <p class="sr-food"><span>Food:&nbsp;<span>Halal</span>, <span>Vegetarian</span>, <span>Indian cuisine</span></span> <span>On&nbsp;request:&nbsp;<span>Vegan</span>, <span>Jain meals</span>, <span>Gluten-free</span></span></p>
+            </div>
+            <div class="sr-price sr-price--off">
+              <div class="sr-pblk">
+                <p class="sr-off">Unavailable</p>
+                <p class="sr-why">Minimum 5 nights over 20&nbsp;Dec&nbsp;2026&nbsp;to&nbsp;10&nbsp;Jan&nbsp;2027.</p>
+              </div>
+              <div class="sr-act">
+                <a class="sr-btn" href="#">View hotel profile<span class="vh">: Azure Horizon Villas</span></a>
+              </div>
+            </div>
+          </li>
+
+          <li class="sr-card is-off" data-id="coral" data-dest="coral" data-stars="5" data-air="40">
+            <a class="sr-photo" href="#" data-photo><img src="img/stays/coral.jpg" alt="Coral Lagoon Resort &amp; Spa" width="960" height="540" loading="lazy"><span class="sr-badge"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-image"/></svg>54 photos</span></a>
+            <div class="sr-body">
+              <h3 class="sr-name"><span data-name>Coral Lagoon Resort &amp; Spa</span><span class="sr-stars" role="img" aria-label="5-star" data-n="5"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-star"/></svg></span></h3>
+              <p class="sr-place"><span>Coral Lagoon Island, Baa Atoll<span class="vh">,</span></span><span class="sr-via"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-plane"/></svg>Seaplane 40 min</span></p>
+              <ul class="sr-facts" aria-label="Who it suits">
+                <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Families with children, honeymoon perks</li>
+              </ul>
+              <p class="sr-food"><span>Food:&nbsp;<span>Halal</span>, <span>Vegetarian</span>, <span>Vegan</span></span> <span>On&nbsp;request:&nbsp;<span>Jain meals</span>, <span>Indian cuisine</span>, <span>Gluten-free</span></span></p>
+            </div>
+            <div class="sr-price sr-price--off">
+              <div class="sr-pblk">
+                <p class="sr-off">Unavailable</p>
+                <p class="sr-why">Minimum 5 nights over 20&nbsp;Dec&nbsp;2026&nbsp;to&nbsp;10&nbsp;Jan&nbsp;2027.</p>
+              </div>
+              <div class="sr-act">
+                <a class="sr-btn" href="#">View hotel profile<span class="vh">: Coral Lagoon Resort &amp; Spa</span></a>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+                <div class="sr-empty" data-empty hidden>
+          <span class="sr-empty__ic"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-search"/></svg></span>
+          <h3 class="sr-empty__t" data-empty-t>No stays match these filters</h3>
+          <p class="sr-empty__p" data-empty-p>Try clearing a filter, or shift the dates. A contract may not cover this window.</p>
+          <div class="sr-empty__act">
+            <button class="sr-btn" type="button" data-clear>Clear all</button>
+            <a class="sr-btn sr-btn--ink" href="#" data-see-xp hidden>See 1 experience</a>
+            <button class="sr-btn" type="button" data-clear-name hidden>Clear the name</button>
+            <button class="sr-btn" type="button" data-dates hidden>Change the dates</button>
+            <button class="sr-btn" type="button" data-anywhere hidden>Search all destinations</button>
+          </div>
+        </div>
+        <div class="sr-endsent" aria-hidden="true" data-endsent></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <a class="logo" href="index.html" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
+      <p class="foot__about">Contracted stays, transfers and experiences in the Maldives and India.</p>
+      <p class="foot__hrs"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-clock"/></svg><span>Every day, 09:00 to 18:00 Maldives&nbsp;time</span></p>
+    </div>
+    <nav class="foot__col" aria-labelledby="f-book">
+      <h2 class="foot__t" id="f-book">Book</h2>
+      <ul class="foot__links">
+        <li><a href="stays.html">Stays</a></li>
+        <li><a href="#">Transfers</a></li>
+        <li><a href="#">Experiences</a></li>
+        <li><a href="#">Packages</a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="f-work">
+      <h2 class="foot__t" id="f-work">Your work</h2>
+      <ul class="foot__links">
+        <li><a href="#">Quotations</a></li>
+        <li><a href="#">Bookings</a></li>
+        <li><a href="#">Payments due</a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="f-help">
+      <h2 class="foot__t" id="f-help">Help</h2>
+      <ul class="foot__links">
+        <li><a href="#">How pricing &amp; bookings work</a></li>
+        <li><a href="index.html#s-help">Questions agents ask</a></li>
+        <li><a href="#">WhatsApp Adhuham</a></li>
+        <li><a href="mailto:adhuham@aadhatravels.com">adhuham@aadhatravels.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="foot__base" data-photo>
+    <svg class="foot__paint" data-paint viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="f-paint" x="-20%" y="-40%" width="140%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.022" numOctaves="4" seed="17" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <filter id="f-brush" x="-10%" y="-200%" width="120%" height="500%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.07" numOctaves="3" seed="29" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="1.6"/>
+        </filter>
+        <filter id="f-strokes" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.09" numOctaves="3" seed="11"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.35"/>
+        </filter>
+        <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 .10  0 0 0 0 .12  0 0 0 0 .15  0 0 0 .12 0"/>
+        </filter>
+        <linearGradient id="f-ground" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D5F1F6"/><stop offset=".3" stop-color="#D5F1F6"/><stop offset=".6" stop-color="#E8F2F9"/><stop offset="1" stop-color="#F0F6FA"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="220" fill="url(#f-ground)"/>
+      <g filter="url(#f-paint)">
+        <ellipse cx="240" cy="186" rx="560" ry="72" fill="#9ADFE7" opacity=".6"/>
+        <ellipse cx="700" cy="214" rx="460" ry="52" fill="#B9E8F0" opacity=".9"/>
+        <ellipse cx="560" cy="140" rx="360" ry="40" fill="#D5F1F6" opacity=".9"/>
+        <ellipse cx="1270" cy="180" rx="500" ry="74" fill="#DCEAF4" opacity=".95"/>
+      </g>
+      <g filter="url(#f-brush)">
+        <ellipse cx="380" cy="150" rx="430" ry="7" fill="#9ADFE7" opacity=".5"/>
+        <ellipse cx="200" cy="204" rx="330" ry="8" fill="#9ADFE7" opacity=".55"/>
+        <ellipse cx="760" cy="178" rx="300" ry="6" fill="#B9E8F0" opacity=".8"/>
+        <ellipse cx="1000" cy="208" rx="230" ry="5" fill="#D4E4EA" opacity=".9"/>
+        <ellipse cx="1180" cy="142" rx="340" ry="6" fill="#CDDEE4" opacity=".9"/>
+        <ellipse cx="1410" cy="196" rx="260" ry="6" fill="#DAE7F0" opacity=".9"/>
+      </g>
+      <rect width="1600" height="220" filter="url(#f-strokes)" opacity=".4"/>
+      <rect width="1600" height="220" filter="url(#f-grain)"/>
+    </svg>
+    <div class="wrap">
+      <div class="foot__row">
+        <p class="foot__c">© 2026 Aadha Travel Links</p>
+        <ul class="foot__legal">
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="askai" type="button" aria-label="Ask AI"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-spark"/></svg><span class="askai__l" aria-hidden="true">Ask AI</span></button>
+
+<div class="scrim" data-close aria-hidden="true"></div>
+<section class="sr-cmp" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmp-t">
+  <div class="sr-cmp__head">
+    <h2 class="sr-cmp__t" id="cmp-t" tabindex="-1">Compare hotels</h2>
+    <label class="sr-sw"><span>Show only differences</span><input type="checkbox" role="switch" data-diff></label>
+    <button class="xbtn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-close"/></svg></button>
+  </div>
+  <div class="sr-cmp__body" tabindex="0" role="region" aria-label="Hotels side by side" data-cmp-body>
+    <table class="sr-ct" data-ct></table>
+  </div>
+</section>
+<p class="vh" id="live" aria-live="polite"></p>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.search__tabs [role="tab"]')), panel=document.getElementById('sp');
+  function select(t,focus){
+    tabs.forEach(function(b){var on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+    panel.setAttribute('aria-labelledby',t.id); if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+      if(n===undefined)return; e.preventDefault(); select(tabs[(n+tabs.length)%tabs.length],true);
+    });
+  });
+})();
+</script>
+<script src="stays.js?v=5"></script>
+</body>
+</html>
