@@ -151,6 +151,15 @@
     const pager = $('[data-pager]');
     const showing = $('[data-showing]');
     const state = { tab: 'all', q: '', by: 'Anyone', from: undefined, to: undefined, when: 'any', sort: 'needs' };
+    const STATES = /^(needs|created|travelling|when|sort|empty|search=.*)$/;
+    const readHash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return null; } };
+    let applying = false;
+    const leaveHash = only => {
+      if (applying) return;
+      const h = readHash();
+      if (!h || !STATES.test(h) || (only !== undefined && h !== only)) return;
+      history.replaceState(null, '', location.pathname + location.search);
+    };
     const inTab = (r, tab) => tab === 'all' || r.dataset.tabs.split(' ').includes(tab);
     const hitsQ = r => !state.q || fold(`${r.dataset.name} ${r.dataset.refs}`).includes(state.q);
     const WHEN = {
@@ -283,6 +292,7 @@
       segList.scrollTo({ left: Math.max(0, R.left - L.left + segList.scrollLeft - 4), behavior: smooth && !reduced.matches ? 'smooth' : 'auto' });
     };
     const seg = segment(segList, t => {
+      leaveHash();
       state.tab = t.dataset.tab;
       render(true);
       revealTab(true);
@@ -313,15 +323,17 @@
       render(false);
     };
     q.addEventListener('input', () => {
+      leaveHash();
       state.q = fold(q.value.trim());
       qx.hidden = !q.value;
       render(false);
       clearTimeout(typing);
       typing = setTimeout(() => render(true), 500);
     });
-    q.addEventListener('keydown', e => { if (e.key === 'Escape' && q.value) { e.preventDefault(); setQuery(''); } });
-    qx.addEventListener('click', () => { setQuery(''); q.focus(); say('Search cleared'); });
+    q.addEventListener('keydown', e => { if (e.key === 'Escape' && q.value) { e.preventDefault(); leaveHash(); setQuery(''); } });
+    qx.addEventListener('click', () => { leaveHash(); setQuery(''); q.focus(); say('Search cleared'); });
     emptyB.addEventListener('click', () => {
+      leaveHash();
       const act = emptyB.dataset.do;
       if (act === 'search') { setQuery(''); q.focus(); say('Search cleared'); return; }
       const [what, all] = act.split('-');
@@ -352,6 +364,7 @@
       if (!open) return;
       const m = open;
       open = null;
+      leaveHash(m.hash);
       const sh = window.AadhaShell && window.AadhaShell.sheet;
       if (sh && sh.isOpen(m.pop)) sh.close(m.pop, { returnFocus: false });
       if (back) m.btn.focus({ preventScroll: true });
@@ -409,7 +422,7 @@
     const menuOf = key => {
       const pop = $(`[data-menu="${key}"]`);
       const btn = $(`[aria-controls="${pop.id}"]`);
-      const m = { key, pop, btn, value: $('[data-v]', btn) };
+      const m = { key, pop, btn, value: $('[data-v]', btn), hash: key === 'travel' ? 'travelling' : key };
       pop.inert = true;
       pop.addEventListener('focusout', e => {
         const to = e.relatedTarget;
@@ -422,6 +435,7 @@
     const findIn = $('[data-find]', mCreated.pop);
     const nores = $('[data-nores]', mCreated.pop);
     const lbCreated = listbox($('[data-list]', mCreated.pop), findIn, o => {
+      leaveHash();
       state.by = o.dataset.v;
       label(mCreated, o.dataset.v);
       closeMenu(true);
@@ -513,6 +527,7 @@
         from.value = `${day(x).d} ${MON[day(x).m]} ${day(x).y}`;
         to.value = `${day(y).d} ${MON[day(y).m]} ${day(y).y}`;
       }
+      leaveHash();
       state.from = x;
       state.to = y;
       label(mTravel, rangeLabel(x, y));
@@ -553,6 +568,7 @@
       label(mTravel, 'Any dates');
     };
     $('[data-dates-clear]', mTravel.pop).addEventListener('click', () => {
+      leaveHash();
       clearDates();
       from.focus();
       render(true, 'Travel dates cleared');
@@ -563,6 +579,7 @@
     const ulWhen = $('[data-list]', mWhen.pop);
     const whenLabel = o => o.dataset.short || o.dataset.v;
     const lbWhen = listbox(ulWhen, ulWhen, o => {
+      leaveHash();
       state.when = o.dataset.k;
       label(mWhen, whenLabel(o));
       closeMenu(true);
@@ -585,6 +602,7 @@
     const mSort = menuOf('sort');
     const ulSort = $('[data-list]', mSort.pop);
     const lbSort = listbox(ulSort, ulSort, o => {
+      leaveHash();
       state.sort = o.dataset.k;
       label(mSort, o.dataset.v);
       closeMenu(true);
@@ -650,7 +668,6 @@
       queueFit();
     };
     PHONE.addEventListener('change', () => (PHONE.matches ? buildPhone() : teardownPhone()));
-    const STATES = /^(needs|created|travelling|when|sort|empty|search=.*)$/;
     const reset = () => {
       closeMenu(false);
       setQuery('');
@@ -661,22 +678,26 @@
       showAllTab();
       render(false);
     };
-    const readHash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return null; } };
     const applyHash = first => {
       const h = readHash();
       if (!h || !STATES.test(h)) return;
-      if (!first) reset();
-      if (h === 'needs') {
-        seg.select(seg.tabs.find(x => x.dataset.tab === 'needs'), { silent: true });
-        state.tab = 'needs';
-        render(false);
-        revealTab(false);
-      } else if (h === 'created') openCreated();
-      else if (h === 'travelling') openTravel();
-      else if (h === 'when') openWhen(false);
-      else if (h === 'sort') openSort(false);
-      else if (h === 'empty') setQuery('zzz');
-      else if (h.startsWith('search=')) setQuery(h.slice(7));
+      applying = true;
+      try {
+        if (!first) reset();
+        if (h === 'needs') {
+          seg.select(seg.tabs.find(x => x.dataset.tab === 'needs'), { silent: true });
+          state.tab = 'needs';
+          render(false);
+          revealTab(false);
+        } else if (h === 'created') openCreated();
+        else if (h === 'travelling') openTravel();
+        else if (h === 'when') openWhen(false);
+        else if (h === 'sort') openSort(false);
+        else if (h === 'empty') setQuery('zzz');
+        else if (h.startsWith('search=')) setQuery(h.slice(7));
+      } finally {
+        applying = false;
+      }
     };
     addEventListener('hashchange', () => applyHash(false));
     render(false);
@@ -740,11 +761,14 @@
         bulkT.textContent = `${on.length} selected, ${money(sum)}`;
         return { n: on.length, sum };
       };
+      const leaveTicked = () => { if (location.hash === '#ticked') history.replaceState(null, '', location.pathname + location.search); };
       ticks.forEach(t => t.addEventListener('change', () => {
+        leaveTicked();
         const r = update();
         say(r.n ? `${r.n} selected, ${money(r.sum)}` : 'Nothing selected');
       }));
       tickAll.addEventListener('change', () => {
+        leaveTicked();
         const shown = ticks.filter(t => !t.closest('tr').hidden);
         const to = tickAll.checked;
         shown.forEach(t => { t.checked = to; });
@@ -752,12 +776,14 @@
         say(r.n ? `${r.n} selected, ${money(r.sum)}` : 'Nothing selected');
       });
       $('[data-bulk-clear]', aRoot).addEventListener('click', () => {
+        leaveTicked();
         ticks.forEach(t => { t.checked = false; });
         update();
         tickAll.focus();
         say('Nothing selected');
       });
       segment($('[role="tablist"]', aRoot), t => {
+        leaveTicked();
         const k = t.dataset.tab;
         aRows.forEach(r => {
           const on = k === 'all' || r.dataset.tabs.split(' ').includes(k);

@@ -47,6 +47,33 @@
     name: 'Silva 2', ref: 'Q-99D4YM-1', dates: 'Wed 2 to Thu 17 Dec', nights: 15,
     adults: 2, children: 0, rooms: 1, nationality: '', occasion: 'Honeymoon', tripId: '',
   };
+  const FREQUENT = ['India', 'Maldives', 'United Arab Emirates', 'United Kingdom', 'Germany'];
+  const COUNTRIES = ('Afghanistan|Åland Islands|Albania|Algeria|American Samoa|Andorra|Angola|Anguilla|Antarctica|' +
+    'Antigua and Barbuda|Argentina|Armenia|Aruba|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|' +
+    'Belarus|Belgium|Belize|Benin|Bermuda|Bhutan|Bolivia|Bonaire, Sint Eustatius and Saba|Bosnia and Herzegovina|' +
+    'Botswana|Bouvet Island|Brazil|British Indian Ocean Territory|British Virgin Islands|Brunei|Bulgaria|Burkina Faso|' +
+    'Burundi|Cabo Verde|Cambodia|Cameroon|Canada|Cayman Islands|Central African Republic|Chad|Chile|China|' +
+    'Christmas Island|Cocos (Keeling) Islands|Colombia|Comoros|Congo|Cook Islands|Costa Rica|Côte d\'Ivoire|Croatia|' +
+    'Cuba|Curaçao|Cyprus|Czechia|Democratic Republic of the Congo|Denmark|Djibouti|Dominica|Dominican Republic|' +
+    'Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Falkland Islands|Faroe Islands|' +
+    'Fiji|Finland|France|French Guiana|French Polynesia|French Southern Territories|Gabon|Gambia|Georgia|Germany|' +
+    'Ghana|Gibraltar|Greece|Greenland|Grenada|Guadeloupe|Guam|Guatemala|Guernsey|Guinea|Guinea-Bissau|Guyana|Haiti|' +
+    'Heard Island and McDonald Islands|Honduras|Hong Kong|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|' +
+    'Isle of Man|Israel|Italy|Jamaica|Japan|Jersey|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|' +
+    'Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Macao|Madagascar|Malawi|Malaysia|' +
+    'Maldives|Mali|Malta|Marshall Islands|Martinique|Mauritania|Mauritius|Mayotte|Mexico|Micronesia|Moldova|Monaco|' +
+    'Mongolia|Montenegro|Montserrat|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Caledonia|' +
+    'New Zealand|Nicaragua|Niger|Nigeria|Niue|Norfolk Island|North Korea|North Macedonia|Northern Mariana Islands|' +
+    'Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Pitcairn Islands|Poland|' +
+    'Portugal|Puerto Rico|Qatar|Réunion|Romania|Russia|Rwanda|Saint Barthélemy|Saint Helena|Saint Kitts and Nevis|' +
+    'Saint Lucia|Saint Martin|Saint Pierre and Miquelon|Saint Vincent and the Grenadines|Samoa|San Marino|' +
+    'São Tomé and Príncipe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Sint Maarten|Slovakia|' +
+    'Slovenia|Solomon Islands|Somalia|South Africa|South Georgia and the South Sandwich Islands|South Korea|' +
+    'South Sudan|Spain|Sri Lanka|Sudan|Suriname|Svalbard and Jan Mayen|Sweden|Switzerland|Syria|Taiwan|Tajikistan|' +
+    'Tanzania|Thailand|Timor-Leste|Togo|Tokelau|Tonga|Trinidad and Tobago|Tunisia|Türkiye|Turkmenistan|' +
+    'Turks and Caicos Islands|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|' +
+    'United States Minor Outlying Islands|Uruguay|US Virgin Islands|Uzbekistan|Vanuatu|Vatican City|Venezuela|' +
+    'Vietnam|Wallis and Futuna|Western Sahara|Yemen|Zambia|Zimbabwe').split('|').sort((a, b) => a.localeCompare(b, 'en'));
   const MONEY = {
     arena: { a: 1080, c: 1104 }, 'arena-room': { a: 984, c: 1008 }, 'arena-tax': { a: 96, c: 96 },
     coral: { a: 4248, c: 4341 }, 'coral-room': { a: 4080, c: 4173 }, 'coral-tax': { a: 168, c: 168 },
@@ -618,14 +645,29 @@
   });
   const nameIn = $('[data-cname]');
   const nameOut = $('[data-name]');
+  const renderDraftRow = () => {
+    const li = $('[data-draft="silva2"]');
+    if (!li) return;
+    const label = TRIP.name || TRIP.ref;
+    const name = $('.qb-draft__name', li);
+    name.firstChild.textContent = TRIP.name || 'No name yet';
+    name.classList.toggle('is-empty', !TRIP.name);
+    $('[data-open] .vh', li).textContent = ` ${label}`;
+    $('[data-draft-del] .vh', li).textContent = ` the draft ${label}`;
+    $('.qb-draft__ref', li).textContent = [TRIP.tripId, TRIP.ref].filter(Boolean).join(', ');
+    li.dataset.search = [TRIP.name, TRIP.tripId, TRIP.ref].filter(Boolean).join(' ').toLowerCase();
+    li.dataset.label = label;
+  };
   nameIn.addEventListener('input', () => {
     TRIP.name = nameIn.value.trim();
     nameOut.textContent = TRIP.name || 'No name yet';
     nameOut.classList.toggle('is-empty', !TRIP.name);
+    renderDraftRow();
   });
   nameIn.addEventListener('change', markSaved);
   $('[data-tripid]').addEventListener('change', e => {
     TRIP.tripId = e.target.value.trim();
+    renderDraftRow();
     markSaved();
   });
   const whenOut = $('[data-when]');
@@ -663,6 +705,13 @@
     say(plural(TRIP[key], ...WORDS[key]));
   }));
   const nat = $('[data-nat]');
+  const natGroup = (label, names) => {
+    const g = doc.createElement('optgroup');
+    g.label = label;
+    g.append(...names.map(n => new Option(n)));
+    return g;
+  };
+  nat.append(natGroup('Frequent', FREQUENT), natGroup('All countries', COUNTRIES));
   const natHelp = $('[data-nat-help]');
   nat.addEventListener('change', () => {
     TRIP.nationality = nat.value;
@@ -799,7 +848,7 @@
       $('[data-draft-del]', li).focus();
     });
     yes.addEventListener('click', () => {
-      const name = $('.qb-draft__name', li).firstChild.textContent.trim();
+      const name = li.dataset.label || $('.qb-draft__name', li).firstChild.textContent.trim();
       clearTimeout(dsTimer);
       li.remove();
       filterDrafts();
@@ -2196,6 +2245,19 @@
   dBody.addEventListener('scroll', () => dHead.classList.toggle('is-stuck', dBody.scrollTop > 0), { passive: true });
   dscrim.addEventListener('click', () => endOverlay());
   const rv = $('[data-rv]');
+  const RV_FLOW = matchMedia('(max-width: 1120px)');
+  const rvHome = rv.nextElementSibling;
+  const placeRv = () => {
+    if (RV_FLOW.matches) {
+      const bar = $('.qb-pbar', sheet);
+      if (bar) bar.before(rv);
+      else if (rv.parentElement !== sheet || rv.nextElementSibling) sheet.append(rv);
+    } else if (rv.parentElement !== doc.body) {
+      if (rvHome && rvHome.isConnected) rvHome.before(rv); else doc.body.append(rv);
+    }
+  };
+  placeRv();
+  RV_FLOW.addEventListener('change', placeRv);
   const syncRv = () => $$('[data-role]', rv).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === Q.role)));
   rv.addEventListener('click', e => {
     const b = e.target instanceof Element && e.target.closest('[data-role]');
@@ -2699,7 +2761,7 @@
     if (h === null || !has(STATES, h) || h === (Q.overlay || current)) return;
     go(h, { fromHash: true });
   });
-  const MENU = matchMedia('(max-width: 1023px)');
+  const MENU = matchMedia('(max-width: 1120px)');
   const dropMenu = () => {
     if (location.hash !== '#menu' || !MENU.matches) return false;
     syncHash(Q.overlay || current || '');

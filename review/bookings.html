@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=5">
-<link rel="stylesheet" href="bookings.css?v=3">
-<script src="shell.js?v=1" defer></script>
-<script src="bookings.js?v=4" defer onerror="this.onerror=null;var s=document.createElement('script');s.src='bookings.js?v=4&amp;retry=1';document.head.append(s)"></script>
+<link rel="stylesheet" href="home.css?v=7">
+<link rel="stylesheet" href="bookings.css?v=4">
+<script src="shell.js?v=3" defer></script>
+<script src="bookings.js?v=5" defer onerror="this.onerror=null;var s=document.createElement('script');s.src='bookings.js?v=5&amp;retry=1';document.head.append(s)"></script>
 </head>
 <body class="bk" data-bookings>
 
@@ -22,20 +22,20 @@
       <a href="index.html">Home</a><a href="stays.html">Stays</a><a href="#">Transfers</a><a href="#">Experiences</a><a href="#">Packages</a><a href="#">Quotations</a><a class="on" href="bookings.html" aria-current="page">Bookings</a>
     </nav>
     <div class="top__right">
-      <a class="iconbtn" href="#" aria-label="Messages, 4 unread"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-mail"/></svg><span class="count">4</span></a>
+      <a class="iconbtn" href="#" aria-label="Messages, 4 unread"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-mail"/></svg><span class="count">4</span></a>
       <a class="me" href="#"><span class="me__txt"><b>Vanilla Icecream</b><small>Aadha Test Agency</small></span><span class="ava">V</span></a>
     </div>
   </div>
 </header>
 
-<a class="qtab" href="quote.html" aria-label="Open quotation"><span class="qtab__n" hidden></span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-file"/></svg><span class="qtab__l">Quotation</span></a>
+<a class="qtab" href="quote.html" aria-label="Open quotation"><span class="qtab__n" hidden></span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-file"/></svg><span class="qtab__l">Quotation</span></a>
 
 <main class="wrap bk-main">
 
   <nav class="bk-crumbs" aria-label="Breadcrumb">
     <ol>
       <li><a href="index.html">Home</a></li>
-      <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-right"/></svg><span aria-current="page">Bookings</span></li>
+      <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg><span aria-current="page">Bookings</span></li>
     </ol>
   </nav>
 
@@ -44,7 +44,7 @@
       <h1 class="bk-title">Bookings</h1>
       <p class="bk-lede">Trips you have booked, what each supplier has confirmed, and what you owe Aadha.</p>
     </div>
-    <a class="bk-btn bk-btn--lg" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-checkc"/></svg>Quotations to book<span class="bk-num">0</span></a>
+    <a class="bk-btn bk-btn--lg" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-checkc"/></svg>Quotations to book<span class="bk-num">0</span></a>
   </div>
 
     <div class="bk-tabs">
@@ -60,28 +60,28 @@
   </div>
 
     <div class="bk-tool">
-        <div class="bk-search"><label class="bk-search__in"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-search"/></svg><span class="vh">Search bookings</span><input type="search" placeholder="Search customer, trip or quotation reference" autocomplete="off" spellcheck="false" data-q></label><button class="bk-search__x" type="button" aria-label="Clear the search" data-q-x hidden><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-close"/></svg></button></div>
+        <div class="bk-search"><label class="bk-search__in"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg><span class="vh">Search bookings</span><input type="search" placeholder="Search customer, trip or quotation reference" autocomplete="off" spellcheck="false" data-q></label><button class="bk-search__x" type="button" aria-label="Clear the search" data-q-x hidden><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button></div>
 
     <div class="bk-fw">
-      <button class="bk-fbtn" type="button" id="fb-created" aria-haspopup="dialog" aria-expanded="false" aria-controls="m-created"><span class="bk-fbtn__l">Created by</span><span class="bk-fbtn__v" data-v>Anyone</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></button>
+      <button class="bk-fbtn" type="button" id="fb-created" aria-haspopup="dialog" aria-expanded="false" aria-controls="m-created"><span class="bk-fbtn__l">Created by</span><span class="bk-fbtn__v" data-v>Anyone</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></button>
       <div class="bk-menu" id="m-created" role="dialog" aria-label="Created by" data-menu="created" hidden>
-        <label class="bk-find"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-search"/></svg><span class="vh">Find a person</span><input type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="l-created" placeholder="Find a person" autocomplete="off" spellcheck="false" data-find></label>
+        <label class="bk-find"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg><span class="vh">Find a person</span><input type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="l-created" placeholder="Find a person" autocomplete="off" spellcheck="false" data-find></label>
         <ul class="bk-opts" id="l-created" role="listbox" aria-label="Created by" data-list>
-          <li role="option" id="oc-any" aria-selected="true" data-v="Anyone"><span>Anyone</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="oc-haseena" aria-selected="false" data-v="Haseena"><span>Haseena</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="oc-vanilla" aria-selected="false" data-v="Vanilla Icecream"><span>Vanilla Icecream (you)</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="oc-white" aria-selected="false" data-v="White Peach"><span>White Peach</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
+          <li role="option" id="oc-any" aria-selected="true" data-v="Anyone"><span>Anyone</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="oc-haseena" aria-selected="false" data-v="Haseena"><span>Haseena</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="oc-vanilla" aria-selected="false" data-v="Vanilla Icecream"><span>Vanilla Icecream (you)</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="oc-white" aria-selected="false" data-v="White Peach"><span>White Peach</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
         </ul>
         <p class="bk-nores" role="status" data-nores hidden>No one by that name</p>
       </div>
     </div>
 
     <div class="bk-fw">
-      <button class="bk-fbtn" type="button" id="fb-travel" aria-haspopup="dialog" aria-expanded="false" aria-controls="m-travel"><span class="bk-fbtn__l">Travelling</span><span class="bk-fbtn__v" data-v>Any dates</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></button>
+      <button class="bk-fbtn" type="button" id="fb-travel" aria-haspopup="dialog" aria-expanded="false" aria-controls="m-travel"><span class="bk-fbtn__l">Travelling</span><span class="bk-fbtn__v" data-v>Any dates</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></button>
       <div class="bk-menu bk-menu--dates" id="m-travel" role="dialog" aria-label="Travelling between" data-menu="travel" hidden>
                 <div class="bk-dates">
-          <div class="bk-date"><label class="bk-date__l" for="d-from">From</label><div class="bk-date__f"><input id="d-from" type="text" placeholder="Any date" autocomplete="off" spellcheck="false" aria-describedby="date-h" data-from><button class="bk-date__pick" type="button" aria-label="Pick the From date on a calendar" data-pick><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-calendar"/></svg></button><input class="bk-date__native" type="date" tabindex="-1" aria-hidden="true" data-native></div></div>
-          <div class="bk-date"><label class="bk-date__l" for="d-to">To</label><div class="bk-date__f"><input id="d-to" type="text" placeholder="Any date" autocomplete="off" spellcheck="false" aria-describedby="date-h" data-to><button class="bk-date__pick" type="button" aria-label="Pick the To date on a calendar" data-pick><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-calendar"/></svg></button><input class="bk-date__native" type="date" tabindex="-1" aria-hidden="true" data-native></div></div>
+          <div class="bk-date"><label class="bk-date__l" for="d-from">From</label><div class="bk-date__f"><input id="d-from" type="text" placeholder="Any date" autocomplete="off" spellcheck="false" aria-describedby="date-h" data-from><button class="bk-date__pick" type="button" aria-label="Pick the From date on a calendar" data-pick><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></button><input class="bk-date__native" type="date" tabindex="-1" aria-hidden="true" data-native></div></div>
+          <div class="bk-date"><label class="bk-date__l" for="d-to">To</label><div class="bk-date__f"><input id="d-to" type="text" placeholder="Any date" autocomplete="off" spellcheck="false" aria-describedby="date-h" data-to><button class="bk-date__pick" type="button" aria-label="Pick the To date on a calendar" data-pick><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></button><input class="bk-date__native" type="date" tabindex="-1" aria-hidden="true" data-native></div></div>
         </div>
         <p class="vh" id="date-h">A day, month and year, for example 22 Dec 2026</p>
         <p class="bk-date__err" id="date-err" data-date-err hidden>Type a date like 22 Dec 2026</p>
@@ -93,27 +93,27 @@
     </div>
 
     <div class="bk-fw">
-      <button class="bk-fbtn" type="button" id="fb-when" aria-haspopup="listbox" aria-expanded="false" aria-controls="m-when"><span class="bk-fbtn__l">When</span><span class="bk-fbtn__v" data-v>Any time</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></button>
+      <button class="bk-fbtn" type="button" id="fb-when" aria-haspopup="listbox" aria-expanded="false" aria-controls="m-when"><span class="bk-fbtn__l">When</span><span class="bk-fbtn__v" data-v>Any time</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></button>
       <div class="bk-menu bk-menu--when" id="m-when" data-menu="when" hidden>
         <ul class="bk-opts" role="listbox" aria-label="When" tabindex="-1" data-list>
-          <li role="option" id="ow-any" aria-selected="true" data-v="Any time" data-k="any"><span>Any time</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="ow-month" aria-selected="false" data-v="Booked this month" data-k="month"><span>Booked this month</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="ow-next7" aria-selected="false" data-v="Departing in the next 7 days" data-short="Next 7 days" data-k="next7"><span>Departing in the next 7 days</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="ow-in" aria-selected="false" data-v="Checking in" data-k="in"><span>Checking in</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="ow-house" aria-selected="false" data-v="In house" data-k="house"><span>In house</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="ow-out" aria-selected="false" data-v="Checking out" data-k="out"><span>Checking out</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
+          <li role="option" id="ow-any" aria-selected="true" data-v="Any time" data-k="any"><span>Any time</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="ow-month" aria-selected="false" data-v="Booked this month" data-k="month"><span>Booked this month</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="ow-next7" aria-selected="false" data-v="Departing in the next 7 days" data-short="Next 7 days" data-k="next7"><span>Departing in the next 7 days</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="ow-in" aria-selected="false" data-v="Checking in" data-k="in"><span>Checking in</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="ow-house" aria-selected="false" data-v="In house" data-k="house"><span>In house</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="ow-out" aria-selected="false" data-v="Checking out" data-k="out"><span>Checking out</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
         </ul>
       </div>
     </div>
 
     <div class="bk-fw">
-      <button class="bk-fbtn" type="button" id="fb-sort" aria-haspopup="listbox" aria-expanded="false" aria-controls="m-sort"><span class="bk-fbtn__l">Sort</span><span class="bk-fbtn__v" data-v>Needs me first</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></button>
+      <button class="bk-fbtn" type="button" id="fb-sort" aria-haspopup="listbox" aria-expanded="false" aria-controls="m-sort"><span class="bk-fbtn__l">Sort</span><span class="bk-fbtn__v" data-v>Needs me first</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></button>
       <div class="bk-menu bk-menu--sort bk-menu--end" id="m-sort" data-menu="sort" hidden>
         <ul class="bk-opts" role="listbox" aria-label="Sort" tabindex="-1" data-list>
-          <li role="option" id="os-needs" aria-selected="true" data-v="Needs me first" data-k="needs"><span>Needs me first</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="os-booked" aria-selected="false" data-v="Recently booked" data-k="booked"><span>Recently booked</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="os-travel" aria-selected="false" data-v="Travelling soonest" data-k="travel"><span>Travelling soonest</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
-          <li role="option" id="os-deadline" aria-selected="false" data-v="Soonest deadline" data-k="deadline"><span>Soonest deadline</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg></li>
+          <li role="option" id="os-needs" aria-selected="true" data-v="Needs me first" data-k="needs"><span>Needs me first</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="os-booked" aria-selected="false" data-v="Recently booked" data-k="booked"><span>Recently booked</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="os-travel" aria-selected="false" data-v="Travelling soonest" data-k="travel"><span>Travelling soonest</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+          <li role="option" id="os-deadline" aria-selected="false" data-v="Soonest deadline" data-k="deadline"><span>Soonest deadline</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
         </ul>
       </div>
     </div>
@@ -136,24 +136,24 @@
             <td><p class="bk-date1">22-27 Dec 2026</p><p class="bk-s3">5 nights, 1 room, 2 adults</p></td>
             <td><span class="bk-bar" style="--p:100%" aria-hidden="true"></span><p class="bk-s2">5 of 5 confirmed</p></td>
             <td class="bk-r bk-pay"><p class="bk-amt">$6,300</p><p class="bk-s3">You pay $6,269</p><p class="bk-s2">Margin $31</p></td>
-            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>To pay</span><p class="bk-next is-late">Overdue since 28 Nov</p></td>
-            <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>Pay $6,269<span class="vh">, Silva 1</span></a><a class="bk-btn" href="#">Open trip<span class="vh">, Silva 1</span></a></div></td>
+            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-card"/></svg>To pay</span><p class="bk-next is-late">Overdue since 28 Nov</p></td>
+            <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-card"/></svg>Pay $6,269<span class="vh">, Silva 1</span></a><a class="bk-btn" href="#">Open trip<span class="vh">, Silva 1</span></a></div></td>
           </tr>
           <tr data-row data-order="2" data-name="Tone" data-refs="T-6R7QAJ Q-UP6A6X-1" data-tabs="needs pay confirmed" data-start="2026-12-10" data-end="2026-12-13" data-by="Vanilla Icecream" data-booked="2026-11-21" data-due="2026-11-29" data-cp="550" data-yp="531" data-mg="19" data-live="1">
             <th scope="row"><div class="bk-trip__in"><img class="bk-trip__img" src="img/stays/arena.jpg" alt="" width="72" height="54"><div class="bk-trip__txt"><a class="bk-trip__name" href="#">Tone</a><p class="bk-trip__line" title="Arena Beach Hotel, Deluxe Double Room with Balcony and Island View, Half Board" data-line><span>Arena Beach Hotel</span><span data-fit>, Deluxe Double Room with Balcony and Island View, Half Board</span></p><p class="bk-s3">T-6R7QAJ, Q-UP6A6X-1</p></div></div></th>
             <td><p class="bk-date1">10-13 Dec 2026</p><p class="bk-s3">3 nights, 1 room, 2 adults</p></td>
             <td><span class="bk-bar" style="--p:100%" aria-hidden="true"></span><p class="bk-s2">4 of 4 confirmed</p></td>
             <td class="bk-r bk-pay"><p class="bk-amt">$550</p><p class="bk-s3">You pay $531</p><p class="bk-s2">Margin $19</p></td>
-            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>To pay</span><p class="bk-next is-late">Overdue since 30 Nov</p></td>
-            <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>Pay $531<span class="vh">, Tone</span></a><a class="bk-btn" href="#">Open trip<span class="vh">, Tone</span></a></div></td>
+            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-card"/></svg>To pay</span><p class="bk-next is-late">Overdue since 30 Nov</p></td>
+            <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-card"/></svg>Pay $531<span class="vh">, Tone</span></a><a class="bk-btn" href="#">Open trip<span class="vh">, Tone</span></a></div></td>
           </tr>
           <tr data-row data-order="3" data-name="Iyer couple" data-refs="T-K2M8PQ Q-7HD2LN-1" data-tabs="needs confirmed" data-start="2026-12-20" data-end="2026-12-23" data-by="Vanilla Icecream" data-booked="2026-11-30" data-due="2026-12-15" data-cp="530" data-yp="520" data-mg="10" data-live="1">
             <th scope="row"><div class="bk-trip__in"><img class="bk-trip__img" src="img/stays/juhu.jpg" alt="" width="72" height="54"><div class="bk-trip__txt"><a class="bk-trip__name" href="#">Iyer couple</a><p class="bk-trip__line" title="Juhu Shores Hotel &amp; Spa" data-line><span>Juhu Shores Hotel &amp; Spa</span></p><p class="bk-s3">T-K2M8PQ, Q-7HD2LN-1</p></div></div></th>
             <td><p class="bk-date1">20-23 Dec 2026</p><p class="bk-s3">3 nights, 1 room, 2 adults</p></td>
             <td><span class="bk-bar" style="--p:100%" aria-hidden="true"></span><p class="bk-s2">3 of 3 confirmed</p></td>
             <td class="bk-r bk-pay"><p class="bk-amt">$530</p><p class="bk-s3">You pay $520</p><p class="bk-s2">Margin $10</p></td>
-            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Guest names</span><p class="bk-next">Add names by 15 Dec</p></td>
-            <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Add names<span class="vh">, Iyer couple</span></a><a class="bk-btn" href="#">Open trip<span class="vh">, Iyer couple</span></a></div></td>
+            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg>Guest names</span><p class="bk-next">Add names by 15 Dec</p></td>
+            <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg>Add names<span class="vh">, Iyer couple</span></a><a class="bk-btn" href="#">Open trip<span class="vh">, Iyer couple</span></a></div></td>
           </tr>
         </tbody>
       </table>
@@ -174,7 +174,7 @@
             <td><p class="bk-date1">6-10 Dec 2026</p><p class="bk-s3">4 nights, 1 room, 2 adults</p></td>
             <td><span class="bk-bar" style="--p:60%" aria-hidden="true"></span><p class="bk-s2">3 of 5 confirmed</p></td>
             <td class="bk-r bk-pay"><p class="bk-amt">$696</p><p class="bk-s3">You pay $675</p><p class="bk-s2">Margin $21</p></td>
-            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-clock"/></svg>Being confirmed</span><p class="bk-next">Waiting for 2 suppliers</p></td>
+            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-clock"/></svg>Being confirmed</span><p class="bk-next">Waiting for 2 suppliers</p></td>
             <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#">Open trip<span class="vh">, Mehta family</span></a></div></td>
           </tr>
         </tbody>
@@ -196,7 +196,7 @@
             <td><p class="bk-date1">27-30 Dec 2026</p><p class="bk-s3">3 nights, 1 room, 2 adults</p></td>
             <td><span class="bk-bar" style="--p:100%" aria-hidden="true"></span><p class="bk-s2">6 of 6 confirmed</p></td>
             <td class="bk-r bk-pay"><p class="bk-amt">$880</p><p class="bk-s3">You pay $857</p><p class="bk-s2">Margin $23</p></td>
-            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg>Confirmed</span><p class="bk-next">Due 18 Dec, in 16 days</p></td>
+            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg>Confirmed</span><p class="bk-next">Due 18 Dec, in 16 days</p></td>
             <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#">Open trip<span class="vh">, Silva</span></a></div></td>
           </tr>
           <tr data-row data-order="6" data-name="Mumbai stopover (City Tour offer)" data-refs="T-MWDJD4 Q-HE7PDF-1" data-tabs="confirmed" data-start="2027-01-10" data-end="2027-01-15" data-by="Vanilla Icecream" data-booked="2026-11-26" data-due="2027-01-01" data-cp="1051" data-yp="1021" data-mg="30" data-live="1">
@@ -204,8 +204,8 @@
             <td><p class="bk-date1">10-15 Jan 2027</p><p class="bk-s3">5 nights, 1 room, 2 adults</p></td>
             <td><span class="bk-bar" style="--p:100%" aria-hidden="true"></span><p class="bk-s2">7 of 7 confirmed</p></td>
             <td class="bk-r bk-pay"><p class="bk-amt">$1,051</p><p class="bk-s3">You pay $1,021</p><p class="bk-s2">Margin $30</p></td>
-            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg>Confirmed</span><p class="bk-next">Due 1 Jan, in 30 days</p></td>
-            <td><div class="bk-act"><a class="bk-btn" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-download"/></svg>Vouchers<span class="vh">, Mumbai stopover</span></a><a class="bk-btn bk-btn--ink" href="#">Open trip<span class="vh">, Mumbai stopover</span></a></div></td>
+            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg>Confirmed</span><p class="bk-next">Due 1 Jan, in 30 days</p></td>
+            <td><div class="bk-act"><a class="bk-btn" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Vouchers<span class="vh">, Mumbai stopover</span></a><a class="bk-btn bk-btn--ink" href="#">Open trip<span class="vh">, Mumbai stopover</span></a></div></td>
           </tr>
         </tbody>
       </table>
@@ -226,7 +226,7 @@
             <td><p class="bk-date1">10-17 Feb 2027</p><p class="bk-s3">7 nights, 1 room, 2 adults</p></td>
             <td><span class="bk-bar" style="--p:0%" aria-hidden="true"></span><p class="bk-s2">Nothing to confirm</p></td>
             <td class="bk-r bk-pay"><p class="bk-amt">$0</p><p class="bk-s3">You pay $0</p><p class="bk-s2">Margin $0</p></td>
-            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-close"/></svg>Cancelled</span></td>
+            <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg>Cancelled</span></td>
             <td><div class="bk-act"><a class="bk-btn" href="#">Open trip<span class="vh">, Mr &amp; Mrs Demo</span></a></div></td>
           </tr>
         </tbody>
@@ -234,8 +234,8 @@
     </section>
 
         <div class="bk-empty" data-empty hidden>
-      <span class="bk-empty__ic"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-search"/></svg></span>
-      <h2 class="bk-empty__t" data-empty-t>No bookings match these filters</h2>
+      <span class="bk-empty__ic"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg></span>
+      <h2 class="bk-empty__t" data-empty-t>No bookings match &ldquo;zzz&rdquo;</h2>
       <p class="bk-empty__p" data-empty-p>Check the spelling, or clear the filters.</p>
       <button class="bk-btn" type="button" data-empty-b>Clear search</button>
     </div>
@@ -259,7 +259,7 @@
       <option selected>25 per page</option>
       <option>50 per page</option>
       <option>100 per page</option>
-    </select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></label>
+    </select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></label>
   </div>
 
 </main>
@@ -269,7 +269,7 @@
     <div class="foot__brand">
       <a class="logo" href="index.html" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
       <p class="foot__about">Contracted stays, transfers and experiences in the Maldives and India.</p>
-      <p class="foot__hrs"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-clock"/></svg><span>Every day, 09:00 to 18:00 Maldives&nbsp;time</span></p>
+      <p class="foot__hrs"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-clock"/></svg><span>Every day, 09:00 to 18:00 Maldives&nbsp;time</span></p>
     </div>
     <nav class="foot__col" aria-labelledby="f-book">
       <h2 class="foot__t" id="f-book">Book</h2>
@@ -353,7 +353,7 @@
   </div>
 </footer>
 
-<button class="askai" type="button" aria-label="Ask AI"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-spark"/></svg><span class="askai__l" aria-hidden="true">Ask AI</span></button>
+<button class="askai" type="button" aria-label="Ask AI"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-spark"/></svg><span class="askai__l" aria-hidden="true">Ask AI</span></button>
 <p class="vh" id="live" aria-live="polite"></p>
 </body>
 </html>

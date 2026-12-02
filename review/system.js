@@ -34,9 +34,9 @@
   });
   doc.addEventListener('click', e => {
     const t = e.target instanceof Element ? e.target : null;
-    if (!t || !t.closest('.ds-content')) return;
-    const a = t.closest('a[href="#"]');
-    if (a) e.preventDefault();
+    if (!t) return;
+    if (t.closest('a[href="#"]')) e.preventDefault();
+    if (!t.closest('.ds-content')) return;
     const tog = t.closest('button[aria-pressed], button[role="switch"]');
     if (!tog || tog.getAttribute('aria-disabled') === 'true') return;
     const attr = tog.hasAttribute('aria-pressed') ? 'aria-pressed' : 'aria-checked';
@@ -49,6 +49,12 @@
     if (scrolls) box.setAttribute('tabindex', '0'); else box.removeAttribute('tabindex');
   };
   boxes.forEach(box => box.addEventListener('scroll', () => fadeBox(box), { passive: true }));
+  const rows = [...doc.querySelectorAll('.ds-filters')];
+  const fadeRow = sc => {
+    sc.classList.toggle('has-more', sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 2);
+    sc.classList.toggle('has-less', sc.scrollLeft > 2);
+  };
+  rows.forEach(sc => sc.addEventListener('scroll', () => fadeRow(sc), { passive: true }));
   const index = doc.querySelector('[data-index]');
   const row = index ? index.querySelector('ol') : null;
   const links = index ? [...index.querySelectorAll('a[href^="#"]')] : [];
@@ -87,7 +93,7 @@
   const queue = () => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; pick(); fade(); boxes.forEach(fadeBox); });
+    requestAnimationFrame(() => { queued = false; pick(); fade(); boxes.forEach(fadeBox); rows.forEach(fadeRow); });
   };
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);

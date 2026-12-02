@@ -62,7 +62,7 @@
       price: 411, cost: 396, margin: 15, offer: '', cancel: 'Free cancellation until 18 Dec', until: 18,
       who: 'Families with children, honeymoon perks', villas: '', fac: [1, 0, 1, 0, 0, 0, 0, 1], avail: 'Bookable now', incl: 'Green Tax' },
     arena: { name: 'Arena Beach Hotel', stars: 4, img: 'img/stays/arena.jpg',
-      via: 'Speedboat 35 min', room: ['Deluxe Double Room with Balcony and Island View, BB', ''], meals: 'BB, HB, FB',
+      via: 'Speedboat 35 min', room: ['Standard Room (No window or balcony), BB', '1 more fits'], meals: 'BB, HB, FB',
       price: 438, cost: 423, margin: 15, offer: '', cancel: 'Free cancellation until 11 Dec', until: 11,
       who: 'Families with children, honeymoon perks', villas: '', fac: [U, U, U, U, U, U, U, 1], avail: 'On request', incl: 'Green Tax, 2 free extras' },
     juhu: { name: 'Juhu Shores Hotel & Spa', stars: 5, img: 'img/stays/juhu.jpg',
@@ -1189,15 +1189,10 @@
   };
   $('[data-stop]', adding).addEventListener('click', () => {
     setAdding(false);
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     focusTitle();
     say('Stopped adding a hotel. Nothing on the quotation changed.');
   });
-  const SPRITE5 = `${SPRITE.split('?')[0]}?v=5`;
-  const icon5 = (id, size) => {
-    const s = icon(id, size);
-    s.firstChild.setAttribute('href', `${SPRITE5}#${id}`);
-    return s;
-  };
   const sbox = $('.sr-sbox');
   const sortW = $('.sr-sortw');
   const phone = { built: false, undo: [], fbtn: null };
@@ -1218,7 +1213,7 @@
     x.type = 'button';
     x.setAttribute('data-sheet-close', '');
     x.setAttribute('aria-label', 'Close');
-    x.append(icon5('i-close'));
+    x.append(icon('i-close'));
     return x;
   };
   const sheetHead = (title, grab) => {
@@ -1255,7 +1250,7 @@
     fb.type = 'button';
     fbtnN = el('span', 'sr-fbtn__n');
     fbtnN.hidden = true;
-    fb.append(icon5('i-filter', 18), el('span', '', 'Filters'), fbtnN);
+    fb.append(icon('i-filter', 18), el('span', '', 'Filters'), fbtnN);
     fb.addEventListener('click', openFilters);
     tool.prepend(fb);
     phone.fbtn = fb;
@@ -1278,7 +1273,7 @@
     foot.append(footBtn);
     filters.append(foot);
     undo.push(() => { fx.remove(); sortW.after(sbox); nameSlot.remove(); foot.remove(); footBtn = null; });
-    const sIc = icon5('i-sort', 18);
+    const sIc = icon('i-sort', 18);
     sIc.classList.add('sr-sel__ic');
     const sLab = el('span', 'sr-sel__l', 'Sort');
     sLab.setAttribute('aria-hidden', 'true');

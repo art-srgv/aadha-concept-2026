@@ -3,7 +3,7 @@
   const doc = document;
   const html = doc.documentElement;
   const mq = matchMedia('(max-width: 767px)');
-  const mqMenu = matchMedia('(max-width: 1023px)');   
+  const mqMenu = matchMedia('(max-width: 1120px)');   
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg';
   const anyUse = doc.querySelector('svg use');
@@ -364,7 +364,7 @@
     else if (h === '#search' && mq.matches && parts.search) want = [parts.search.sheet, parts.search.sum];
     if (!want || top() === want[0]) return;
     closeAll();
-    open(want[0], { opener: want[1] });
+    open(want[0], { opener: want[1], onClose: () => { if (location.hash === h) history.replaceState(null, '', location.pathname + location.search); } });
   };
   const undoPart = k => { if (parts[k]) { parts[k].undo(); delete parts[k]; } };
   const sync = () => {

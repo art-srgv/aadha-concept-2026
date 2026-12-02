@@ -346,6 +346,7 @@ html.qb-instant *,html.qb-instant *::before,html.qb-instant *::after{transition:
 .qb-draft > :not(.qb-draft__img){grid-column:2}
 .qb-draft__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .qb-draft__name{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px;line-height:22px;font-weight:600}
+.qb-draft__name.is-empty{color:var(--ink-3)}
 .qb-draft__act{flex:none;display:flex;align-items:center;gap:12px}
 .qb-draft__ref{font-size:13px;line-height:18px;color:var(--ink-3)}
 .qb-draft__when{margin-top:4px;font-size:13px;line-height:18px;color:var(--ink-2);text-wrap:balance}
@@ -651,6 +652,12 @@ html:has(.qb-efoot) .qb-toasts{bottom:88px}
   .qb-redit{grid-template-columns:minmax(0,1fr)}
   .qb-dayrow{grid-template-columns:88px minmax(0,1fr)}
 }
+@media (max-width:1120px){
+  .qb-rv{position:relative;left:auto;bottom:auto;z-index:auto;width:max-content;margin:32px 0 0;flex-direction:row;align-items:center;height:40px;border-radius:999px;
+    box-shadow:0 0 0 1px var(--line)}
+  .qb-rv button{position:relative;border-radius:999px}
+  .qb-rv button::after{content:"";position:absolute;inset:-6px 0}
+}
 @media (max-width:767px){
   .qb-step,.qb-hotel,.qb-leg,.qb-acts,.qb-dgrp,.qb-aline,.qb-blk,.qb-asked{scroll-margin:124px 0 calc(96px + env(safe-area-inset-bottom))}
   .qb-cols :is(a,button,input,select,textarea,[tabindex]),.qb-view :is(a,button,input,select,textarea,[tabindex]){scroll-margin:124px 0 calc(96px + env(safe-area-inset-bottom))}
@@ -931,11 +938,7 @@ html:has(.qb-efoot) .qb-toasts{bottom:88px}
   html.has-sheet .qb-toasts[popover]{top:calc(12px + env(safe-area-inset-top));bottom:auto}
   html.has-sheet:has(.sheet--full.is-open) .qb-toasts,html.has-sheet:has(.sheet--full.is-open) .qb-toasts[popover]{top:auto;bottom:calc(24px + env(safe-area-inset-bottom))}
   .qb-toast{max-width:100%}
-  .qb-rv{left:12px;bottom:calc(84px + env(safe-area-inset-bottom));flex-direction:row;align-items:center;height:40px;border-radius:999px}
-  .qb-rv button{position:relative;border-radius:999px}
-  .qb-rv button::after{content:"";position:absolute;inset:-6px 0}
-  html:has(.qb-sheet.is-check) .qb-rv{bottom:calc(108px + env(safe-area-inset-bottom))}
-  html:has(.qb-rv) .qb-cols,html:has(.qb-rv) .qb-check__main{padding-bottom:56px}
+  .qb-sheet.is-check > .qb-rv{margin-bottom:calc(24px + env(safe-area-inset-bottom))}
   .qb-btn[data-del-yes]{gap:.28em}
 }
 @media (max-width:389px){

@@ -1,6 +1,9 @@
 (() => {
   'use strict';
   const html = document.documentElement;
+  document.addEventListener('click', e => {
+    if (e.target instanceof Element && e.target.closest('a[href="#"]')) e.preventDefault();
+  });
   const anyUse = document.querySelector('.add use, .ic use');
   const SPRITE = anyUse ? anyUse.getAttribute('href').split('#')[0] : '';
   const isOff = btn => btn.getAttribute('aria-disabled') === 'true';
@@ -156,6 +159,7 @@
       chain = false;
       closedAt = performance.now();
       if (back) back.focus();
+      if (/^#add=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     };
     const SVG = 'http://www.w3.org/2000/svg';
     const mark = (c, entry) => {
