@@ -279,6 +279,15 @@ a.bk-name2:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .bk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bk-totals{flex-direction:column;align-items:flex-start}
 }
+.bk-act > .bk-more{position:absolute;visibility:hidden}
+@media (min-width:1024px) and (max-width:1279px){
+  .bk-trip__img{display:none}
+  .bk-table :is(.bk-trip__name,.bk-name2),.bk-table :is(.bk-trip__txt,.bk-who) p{white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance}
+  .bk-table--team{min-width:0}
+  .bk-table--team .c-tact{width:calc(102px + 24px)}
+  .bk-table--team .bk-act > [data-more]{display:none}
+  .bk-table--team .bk-act > .bk-more{position:static;visibility:visible}
+}
 @media (prefers-reduced-motion:reduce){
   .bk-menu[hidden]{translate:none}
   .bk-link:hover .ic{translate:none}

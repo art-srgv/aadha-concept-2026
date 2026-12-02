@@ -60,7 +60,9 @@
     if (!extra) return;
     extra.classList.remove('is-off');
     p.classList.remove('is-short');
-    if (p.scrollWidth > p.clientWidth + 0.5) {
+    const cs = getComputedStyle(p);
+    const tall = cs.whiteSpace !== 'nowrap' && p.scrollHeight > 2 * parseFloat(cs.lineHeight) + 0.5;
+    if (p.scrollWidth > p.clientWidth + 0.5 || tall) {
       extra.classList.add('is-off');
       if ($('.bk-alt', p)) p.classList.add('is-short');
     }
