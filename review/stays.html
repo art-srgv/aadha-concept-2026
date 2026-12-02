@@ -3,13 +3,13 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aadha · Stays</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=4">
-<link rel="stylesheet" href="stays.css?v=4">
+<link rel="stylesheet" href="home.css?v=5">
+<link rel="stylesheet" href="stays.css?v=5">
 </head>
 <body class="sr">
 
@@ -17,7 +17,7 @@
   <div class="wrap top__in">
     <a class="logo" href="index.html" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
     <nav class="nav" aria-label="Main">
-      <a href="index.html">Home</a><a class="on" href="stays.html" aria-current="page">Stays</a><a href="#">Transfers</a><a href="#">Experiences</a><a href="#">Packages</a><a href="#">Quotations</a><a href="#">Bookings</a>
+      <a href="index.html">Home</a><a class="on" href="stays.html" aria-current="page">Stays</a><a href="#">Transfers</a><a href="#">Experiences</a><a href="#">Packages</a><a href="#">Quotations</a><a href="bookings.html">Bookings</a>
     </nav>
     <div class="top__right">
       <a class="iconbtn" href="#" aria-label="Messages, 4 unread"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-mail"/></svg><span class="count">4</span></a>
@@ -26,7 +26,7 @@
   </div>
 </header>
 
-<a class="qtab" href="#" aria-label="Open quotation"><span class="qtab__n" hidden></span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-file"/></svg><span class="qtab__l">Quotation</span></a>
+<a class="qtab" href="quote.html#panel" aria-label="Open quotation"><span class="qtab__n" hidden></span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-file"/></svg><span class="qtab__l">Quotation</span></a>
 
 <main class="wrap sr-main">
 
@@ -120,7 +120,7 @@
         <p class="sr-adding__p">Q-F4YN6Y-1, Mr &amp; Mrs Patel. Arena Beach Hotel ends Fri 1 Jan once you add a hotel here. Until then nothing on the quotation changes.</p>
       </div>
       <div class="sr-adding__act">
-        <a class="sr-btn sr-btn--white" href="#">Back to the quotation</a>
+        <a class="sr-btn sr-btn--white" href="quote.html">Back to the quotation</a>
         <button class="sr-btn sr-btn--ghost" type="button" data-stop>Stop adding</button>
       </div>
     </section>
@@ -539,7 +539,7 @@
       <h2 class="foot__t" id="f-work">Your work</h2>
       <ul class="foot__links">
         <li><a href="#">Quotations</a></li>
-        <li><a href="#">Bookings</a></li>
+        <li><a href="bookings.html">Bookings</a></li>
         <li><a href="#">Payments due</a></li>
       </ul>
     </nav>
@@ -611,7 +611,7 @@
 <button class="askai" type="button" aria-label="Ask AI"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-spark"/></svg><span class="askai__l" aria-hidden="true">Ask AI</span></button>
 
 <div class="scrim" data-close aria-hidden="true"></div>
-<section class="sr-cmp" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmp-t">
+<section class="sr-cmp sheet sheet--full" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmp-t">
   <div class="sr-cmp__head">
     <h2 class="sr-cmp__t" id="cmp-t" tabindex="-1">Compare hotels</h2>
     <label class="sr-sw"><span>Show only differences</span><input type="checkbox" role="switch" data-diff></label>
@@ -623,6 +623,7 @@
 </section>
 <p class="vh" id="live" aria-live="polite"></p>
 
+<script src="shell.js?v=1" defer></script>
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.search__tabs [role="tab"]')), panel=document.getElementById('sp');
@@ -639,6 +640,6 @@
   });
 })();
 </script>
-<script src="stays.js?v=5"></script>
+<script src="stays.js?v=6"></script>
 </body>
 </html>

@@ -5,6 +5,8 @@
   const $ = (s, r = doc) => r.querySelector(s);
   const $$ = (s, r = doc) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const PHONE = matchMedia('(max-width: 767px)');
+  const sheets = () => (PHONE.matches && window.AadhaShell ? window.AadhaShell.sheet : null);
   const anyUse = $('svg use');
   const SPRITE = anyUse ? anyUse.getAttribute('href').split('#')[0] : '';
   const NS = 'http://www.w3.org/2000/svg';
@@ -164,7 +166,11 @@
   const num = (c, k) => Number(c.dataset[k] || 0);
   const titleEl = $('[data-title]');
   titleEl.tabIndex = -1;
-  const focusTitle = () => titleEl.focus({ preventScroll: false });
+  const focusTitle = () => {
+    const top = PHONE.matches && window.AadhaShell ? window.AadhaShell.sheet.top() : null;
+    if (top) { const x = top.querySelector('.sheet__x'); if (x) x.focus({ preventScroll: true }); return; }
+    titleEl.focus({ preventScroll: false });
+  };
   const subEl = $('.sr-sub');
   const DATES = {
     jan: { covered: true, label: '1 to 4 Jan', in: ["1 Jan '27", 'Friday'], out: ["4 Jan '27", 'Monday'] },
@@ -304,7 +310,7 @@
   const goTile = $('.search .go');
   const calmOffers = () => {
     let near = false;
-    if (!list.hidden && !list.classList.contains('is-rows')) {
+    if (!PHONE.matches && !list.hidden && !list.classList.contains('is-rows')) {
       const reach = goTile.getBoundingClientRect().bottom + innerHeight;
       near = $$('.sr-save', list).some(s => !s.closest('.sr-card').hidden && s.getBoundingClientRect().top < reach);
     }
@@ -342,6 +348,7 @@
     filters.classList.toggle('is-none', state.none);
     if (!n) renderEmpty(items.length > 0, k, label);
     jumpL.textContent = n ? `Show ${word(n, 'stay', 'stays')}` : 'Back to the results';
+    phoneCount(items.length + (f.q ? 1 : 0), jumpL.textContent);
     calmOffers();
     updateJump();
     return n;
@@ -425,7 +432,8 @@
   const sortB = $('#sort-b');
   $('[data-skip]').addEventListener('click', e => { e.preventDefault(); sortB.focus(); });
   const viewBtns = $$('[data-view]');
-  const setView = v => {
+  const setView = want => {
+    const v = PHONE.matches ? 'cards' : want;
     list.classList.toggle('is-rows', v === 'rows');
     viewBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v ? 'true' : 'false'));
     cards.forEach(c => {
@@ -460,6 +468,7 @@
       if (full && !on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
     });
     tray.hidden = !picks.length;
+    html.classList.toggle('has-tray', picks.length > 0);
     avas.replaceChildren(...picks.map(id => {
       const i = doc.createElement('img');
       i.alt = '';
@@ -496,7 +505,8 @@
   const ct = $('[data-ct]');
   const diff = $('[data-diff]');
   const cmpTitle = $('#cmp-t');
-  const outside = $$('body > .top, body > .qtab, body > main, body > .foot, body > .askai');
+  const OUTSIDE = 'body > .top, body > .qtab, body > main, body > .foot, body > .askai, body > .sr-tray';
+  let outside = [];
   const ROWS = [
     { l: 'Getting there', v: h => h.via },
     { l: 'Cheapest room for your party', v: h => (h.room ? h.room[0] : U), sub: h => (h.room ? h.room[1] : '') },
@@ -650,6 +660,7 @@
     buildTable();
     ct.classList.toggle('is-diff', diff.checked);
     cmp.style.setProperty('--cmp-w', `${Math.min(1080, 16 + 200 + picks.length * 320)}px`);
+    cmp.style.setProperty('--cmp-n', String(picks.length));
   };
   let cmpOpen = false;
   let cmpOpener = null;
@@ -660,6 +671,7 @@
     fill();
     cmpBody.scrollTop = 0;
     cmpOpener = opener || openBtn;
+    outside = $$(OUTSIDE);
     outside.forEach(e => { e.inert = true; });
     html.style.setProperty('--sbw', `${Math.max(0, innerWidth - html.clientWidth)}px`);
     html.classList.add('is-locked');
@@ -675,6 +687,7 @@
     cmp.classList.remove('is-open');
     scrim.classList.remove('is-open');
     outside.forEach(e => { e.inert = false; });
+    outside = [];
     html.classList.remove('is-locked');
     const back = cmpOpener;
     cmpOpener = null;
@@ -704,6 +717,7 @@
   let open = null;
   const place = (pop, trigger) => {
     if (pop === popSort) return;
+    if (PHONE.matches) { pop.style.left = ''; pop.style.top = ''; return; }
     const T = top.getBoundingClientRect();
     const F = form.getBoundingClientRect();
     const R = trigger.getBoundingClientRect();
@@ -719,7 +733,9 @@
     pop.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
     open = { pop, trigger };
-    if (focusEl) focusEl.focus({ preventScroll: true });
+    const sh = sheets();
+    if (sh) sh.open(pop, { opener: trigger, focus: focusEl, onClose: () => { if (open && open.pop === pop) closePop(false); } });
+    else if (focusEl) focusEl.focus({ preventScroll: true });
   };
   const closePop = (focusBack = true) => {
     if (!open) return;
@@ -727,10 +743,12 @@
     open = null;
     pop.hidden = true;
     trigger.setAttribute('aria-expanded', 'false');
+    const sh = window.AadhaShell && window.AadhaShell.sheet;
+    if (sh && sh.isOpen(pop)) sh.close(pop, { returnFocus: false });
     if (focusBack) trigger.focus({ preventScroll: true });
   };
   doc.addEventListener('pointerdown', e => {
-    if (!open || open.pop.contains(e.target) || open.trigger.contains(e.target)) return;
+    if (!open || sheets() || open.pop.contains(e.target) || open.trigger.contains(e.target)) return;
     const { trigger } = open;
     closePop(false);
     setTimeout(() => {
@@ -745,7 +763,7 @@
   const focusables = root => $$('a[href], button, input, [tabindex]', root)
     .filter(x => x.tabIndex >= 0 && !x.disabled && x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden');
   [popWhere, popGuests, popNat].forEach(pop => pop.addEventListener('keydown', e => {
-    if (e.key !== 'Tab' || !open || open.pop !== pop) return;
+    if (e.key !== 'Tab' || !open || open.pop !== pop || sheets()) return;
     const f = focusables(pop);
     const a = doc.activeElement;
     if (e.shiftKey && (a === pop || a === f[0])) { e.preventDefault(); closePop(true); }
@@ -1076,6 +1094,14 @@
     closePop(false);
     runSearch();
   });
+  form.addEventListener('search:clear', () => {
+    setWhere(ANYWHERE);
+    Object.assign(party, { rooms: 1, adults: 2, children: 0 });
+    setOcc('');
+    setNat('India');
+    setDates(DATES.jan);
+    dateTiles.forEach(t => t.classList.remove('is-ask'));
+  });
   const dateTiles = $$('.f', form).slice(1, 3);
   const setDates = d => {
     const [fIn, fOut] = dateTiles;
@@ -1128,7 +1154,7 @@
     const to = { ArrowDown: (sActive + 1) % n, ArrowUp: (sActive - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
     if (to !== undefined) { e.preventDefault(); setSActive(to); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSort(sActive); }
-    else if (e.key === 'Tab') closePop(false);
+    else if (e.key === 'Tab' && !sheets()) closePop(false);
   });
   sortL.addEventListener('mousedown', e => e.preventDefault());
   sortOpts.forEach((o, i) => {
@@ -1166,10 +1192,137 @@
     focusTitle();
     say('Stopped adding a hotel. Nothing on the quotation changed.');
   });
-  const STATES = /^(rows|picks|compare|adding|quote-open|empty|none|filtered|where(=.*)?|guests|nat|sort)$/;
+  const SPRITE5 = `${SPRITE.split('?')[0]}?v=5`;
+  const icon5 = (id, size) => {
+    const s = icon(id, size);
+    s.firstChild.setAttribute('href', `${SPRITE5}#${id}`);
+    return s;
+  };
+  const sbox = $('.sr-sbox');
+  const sortW = $('.sr-sortw');
+  const phone = { built: false, undo: [], fbtn: null };
+  var fbtnN = null;
+  var fbtnEl = null;
+  var footBtn = null;
+  let uid = 0;
+  function phoneCount(n, label) {
+    if (fbtnN) { fbtnN.textContent = String(n); fbtnN.hidden = !n; }
+    if (fbtnEl) {
+      if (n) fbtnEl.setAttribute('aria-label', `Filters, ${n} on`);
+      else fbtnEl.removeAttribute('aria-label');
+    }
+    if (footBtn && footBtn.textContent !== label) footBtn.textContent = label;
+  }
+  const closeBtn = () => {
+    const x = el('button', 'sheet__x phone-only');
+    x.type = 'button';
+    x.setAttribute('data-sheet-close', '');
+    x.setAttribute('aria-label', 'Close');
+    x.append(icon5('i-close'));
+    return x;
+  };
+  const sheetHead = (title, grab) => {
+    const h = el('div', 'sheet__head phone-only');
+    if (grab) { const g = el('span', 'sheet__grab'); g.setAttribute('aria-hidden', 'true'); h.append(g); }
+    const t = el('h2', 'sheet__title', title);
+    t.id = `sr-sheet-${++uid}`;
+    h.append(closeBtn(), t);
+    return { head: h, title: t };
+  };
+  function openFilters() {
+    const sh = sheets();
+    if (!sh || !phone.fbtn) return;
+    closePop(false);
+    sh.open(filters, { opener: phone.fbtn });
+  }
+  const showResults = () => {
+    const sh = window.AadhaShell && window.AadhaShell.sheet;
+    if (sh) sh.close(filters, { returnFocus: false });
+    titleEl.scrollIntoView({ block: 'start' });
+    titleEl.focus({ preventScroll: true });
+  };
+  const buildPhone = () => {
+    if (phone.built) return;
+    phone.built = true;
+    const undo = phone.undo;
+    const attrs = (node, map) => {
+      const before = Object.keys(map).map(k => [k, node.getAttribute(k)]);
+      Object.entries(map).forEach(([k, v]) => node.setAttribute(k, v));
+      undo.push(() => before.forEach(([k, v]) => (v === null ? node.removeAttribute(k) : node.setAttribute(k, v))));
+    };
+    const classes = (node, ...cls) => { node.classList.add(...cls); undo.push(() => node.classList.remove(...cls, 'is-open')); };
+    const fb = el('button', 'sr-fbtn phone-only');
+    fb.type = 'button';
+    fbtnN = el('span', 'sr-fbtn__n');
+    fbtnN.hidden = true;
+    fb.append(icon5('i-filter', 18), el('span', '', 'Filters'), fbtnN);
+    fb.addEventListener('click', openFilters);
+    tool.prepend(fb);
+    phone.fbtn = fb;
+    fbtnEl = fb;
+    undo.push(() => { fb.remove(); fbtnN = null; fbtnEl = null; phone.fbtn = null; });
+    attrs(filters, { id: filters.id || 'filters-sheet', role: 'dialog', 'aria-modal': 'true' });
+    attrs(fb, { 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': filters.id });
+    classes(filters, 'sheet', 'sheet--full');
+    const fhead = $('.sr-fhead', filters);
+    classes(fhead, 'sheet__head');
+    const fx = closeBtn();
+    fhead.prepend(fx);
+    const nameSlot = el('div', 'sr-fname phone-only');
+    fhead.after(nameSlot);
+    nameSlot.append(sbox);
+    const foot = el('div', 'sheet__foot phone-only');
+    footBtn = el('button', 'sheet__cta', jumpL.textContent);
+    footBtn.type = 'button';
+    footBtn.addEventListener('click', showResults);
+    foot.append(footBtn);
+    filters.append(foot);
+    undo.push(() => { fx.remove(); sortW.after(sbox); nameSlot.remove(); foot.remove(); footBtn = null; });
+    const sIc = icon5('i-sort', 18);
+    sIc.classList.add('sr-sel__ic');
+    const sLab = el('span', 'sr-sel__l', 'Sort');
+    sLab.setAttribute('aria-hidden', 'true');
+    sortB.prepend(sIc, sLab);
+    undo.push(() => { sIc.remove(); sLab.remove(); });
+    attrs(sortB, { 'aria-haspopup': 'dialog' });
+    const sh = sheetHead('Sort', true);
+    classes(popSort, 'sheet', 'sheet--bottom');
+    attrs(popSort, { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': sh.title.id });
+    popSort.prepend(sh.head);
+    undo.push(() => sh.head.remove());
+    [[popWhere, fWhere], [popGuests, fGuests], [popNat, fNat]].forEach(([pop, field]) => {
+      const h = sheetHead($('.f__l span', field).textContent.trim(), false);
+      classes(pop, 'sheet', 'sheet--full');
+      attrs(pop, { 'aria-modal': 'true' });
+      pop.prepend(h.head);
+      undo.push(() => h.head.remove());
+    });
+    classes($('.sr-pop__foot', popGuests), 'sheet__foot');
+    const trayHome = tray.parentElement;
+    const trayNext = tray.nextSibling;
+    doc.body.append(tray);
+    undo.push(() => trayHome.insertBefore(tray, trayNext));
+    if (list.classList.contains('is-rows')) setView('cards');
+    apply();
+  };
+  const teardownPhone = () => {
+    if (!phone.built) return;
+    if (window.AadhaShell) window.AadhaShell.sheet.closeAll();
+    closePop(false);
+    phone.undo.reverse().forEach(f => f());
+    phone.undo = [];
+    phone.built = false;
+    apply();
+  };
+  PHONE.addEventListener('change', () => (PHONE.matches ? buildPhone() : teardownPhone()));
+  doc.addEventListener('sheet:open', e => {
+    if (e.target instanceof Element && e.target.contains(form)) { renderGuests(); setNat(natValue); }
+  });
+  const STATES = /^(rows|picks|compare|adding|quote-open|empty|none|filtered|where(=.*)?|guests|nat|sort|filters)$/;
   const reset = () => {
     closePop(false);
     closeCmp();
+    if (window.AadhaShell) window.AadhaShell.sheet.closeAll();
     picks.length = 0;
     renderPicks();
     inputs.forEach(i => {
@@ -1226,6 +1379,7 @@
     else if (h === 'guests') openGuests();
     else if (h === 'nat') openNat(true);
     else if (h === 'sort') openSort();
+    else if (h === 'filters') openFilters();
   };
   const probe = $('.top .iconbtn use');
   const painted = () => {
@@ -1256,6 +1410,7 @@
   setWhere(ANYWHERE);
   setNat(natValue);
   renderSub();
+  if (PHONE.matches) buildPhone();
   apply();
   addEventListener('hashchange', () => applyHash(false));
   if (doc.readyState === 'complete') start();

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aadha · Tables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css?v=5">
+<link rel="stylesheet" href="bookings.css?v=3">
+<script src="shell.js?v=1" defer></script>
+<script src="bookings.js?v=4" defer onerror="this.onerror=null;var s=document.createElement('script');s.src='bookings.js?v=4&amp;retry=1';document.head.append(s)"></script>
+</head>
+<body class="bk" data-tables>
+
+<header class="top is-stuck">
+  <div class="wrap top__in">
+    <a class="logo" href="index.html" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="stays.html">Stays</a><a href="#">Transfers</a><a href="#">Experiences</a><a href="#">Packages</a><a href="#">Quotations</a><a class="on" href="bookings.html" aria-current="true">Bookings</a>
+    </nav>
+    <div class="top__right">
+      <a class="iconbtn" href="#" aria-label="Messages, 4 unread"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-mail"/></svg><span class="count">4</span></a>
+      <a class="me" href="#"><span class="me__txt"><b>Vanilla Icecream</b><small>Aadha Test Agency</small></span><span class="ava">V</span></a>
+    </div>
+  </div>
+</header>
+
+<a class="qtab" href="quote.html" aria-label="Open quotation"><span class="qtab__n" hidden></span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=4#i-file"/></svg><span class="qtab__l">Quotation</span></a>
+
+<main class="wrap bk-main">
+
+  <nav class="bk-crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-right"/></svg><a href="bookings.html">Bookings</a></li>
+      <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-right"/></svg><span aria-current="page">Table pattern</span></li>
+    </ol>
+  </nav>
+
+  <div class="bk-head">
+    <div class="bk-head__txt">
+      <h1 class="bk-title">Table pattern</h1>
+      <p class="bk-lede">One way to show lists of trips, money and people across the portal. Bookings is the reference; the four tables below follow the same rules.</p>
+    </div>
+  </div>
+
+    <section class="bk-sec" aria-labelledby="s-anat">
+    <h2 class="bk-h2" id="s-anat">Anatomy of a row</h2>
+    <div class="bk-anat">
+      <div class="bk-group">
+        <table class="bk-table" aria-label="A Bookings row: Silva 1">
+          <colgroup><col><col class="c-travel"><col class="c-sup"><col class="c-pay"><col class="c-status"><col class="c-act"></colgroup>
+          <thead><tr><th scope="col">Trip</th><th scope="col">Travel</th><th scope="col">Suppliers</th><th scope="col" class="bk-r bk-pay">Customer pays</th><th scope="col">Status and what's missing</th><th scope="col"><span class="vh">Actions</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="bk-mark" aria-hidden="true">1</span><div class="bk-trip__in"><img class="bk-trip__img" src="img/stays/kanifushi.jpg" alt="" width="72" height="54"><div class="bk-trip__txt"><a class="bk-trip__name" href="bookings.html">Silva 1</a><p class="bk-trip__line" title="Atmosphere Kanifushi Maldives, Kanifushi Beach Villa with Pool, Premium All Inclusive" data-line><span>Atmosphere Kanifushi Maldives</span><span data-fit>, Kanifushi Beach Villa with Pool, Premium All Inclusive</span></p><p class="bk-s3">T-EH4CYU, Q-DVDJRV-1</p></div></div></th>
+              <td><span class="bk-mark" aria-hidden="true">2</span><p class="bk-date1">22-27 Dec 2026</p><p class="bk-s3">5 nights, 1 room, 2 adults</p></td>
+              <td><span class="bk-mark" aria-hidden="true">3</span><span class="bk-bar" style="--p:100%" aria-hidden="true"></span><p class="bk-s2">5 of 5 confirmed</p></td>
+              <td class="bk-r bk-pay"><span class="bk-mark" aria-hidden="true">4</span><p class="bk-amt">$6,300</p><p class="bk-s3">You pay $6,269</p><p class="bk-s2">Margin $31</p></td>
+              <td><span class="bk-mark" aria-hidden="true">5</span><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>To pay</span><p class="bk-next is-late">Overdue since 28 Nov</p><span class="bk-mark bk-mark--b" aria-hidden="true">6</span></td>
+              <td><span class="bk-mark" aria-hidden="true">7</span><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>Pay $6,269<span class="vh">, Silva 1</span></a><a class="bk-btn" href="#">Open trip<span class="vh">, Silva 1</span></a></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ol class="bk-legend" aria-label="The parts of a row">
+      <li><span class="bk-mark" aria-hidden="true">1</span><div><p class="bk-legend__t">Who or what</p><p class="bk-legend__p">A photo or an avatar, the name, what was booked, then the reference.</p></div></li>
+      <li><span class="bk-mark" aria-hidden="true">2</span><div><p class="bk-legend__t">When</p><p class="bk-legend__p">The dates, then nights, rooms and guests.</p></div></li>
+      <li><span class="bk-mark" aria-hidden="true">3</span><div><p class="bk-legend__t">Progress</p><p class="bk-legend__p">How much is done: suppliers confirmed out of all.</p></div></li>
+      <li><span class="bk-mark" aria-hidden="true">4</span><div><p class="bk-legend__t">Money</p><p class="bk-legend__p bk-rowtxt">Customer price first, cost and margin under it, right-aligned, tabular.</p><p class="bk-legend__p bk-cardtxt">Customer price first, cost and margin beside it on the right, tabular.</p></div></li>
+      <li><span class="bk-mark" aria-hidden="true">5</span><div><p class="bk-legend__t">Status chip</p><p class="bk-legend__p">An icon and a word, with no colour coding.</p></div></li>
+      <li><span class="bk-mark" aria-hidden="true">6</span><div><p class="bk-legend__t">What is missing or due next</p><p class="bk-legend__p bk-rowtxt">One line under the chip, red only when overdue.</p><p class="bk-legend__p bk-cardtxt">One line beside the chip, red only when overdue.</p></div></li>
+      <li><span class="bk-mark" aria-hidden="true">7</span><div><p class="bk-legend__t">One primary action</p><p class="bk-legend__p">Black; any other action is white.</p></div></li>
+    </ol>
+  </section>
+
+    <section class="bk-sec" aria-labelledby="s-rules">
+    <h2 class="bk-h2" id="s-rules">Rules</h2>
+    <ol class="bk-rules">
+      <li>Status tabs carry their counts. A tab with nothing in it is disabled, so it never leads to an empty list.</li>
+      <li><span class="bk-rowtxt">Search comes first, then filter buttons that open menus, then sort, all on one row.</span><span class="bk-cardtxt">Search comes first, on a row of its own, then filter buttons that open menus, then sort; on a phone the buttons share one row that scrolls sideways.</span></li>
+      <li>Rows are grouped by what needs you, each group with a count chip and a <span class="bk-nobr">one-line</span> description.</li>
+      <li>Columns run in one order: who, when, progress, money, status, actions. A payment list keeps the amount next to its Pay button.</li>
+      <li><span class="bk-rowtxt">Money is right-aligned, with cost and margin under the customer price.</span><span class="bk-cardtxt">In a table, money is right-aligned, with cost and margin under the customer price; on a card, cost and margin sit beside it on the right.</span> Staff see only the customer price.</li>
+      <li>At most one primary action per row, in black; every other action is white. Buttons in a row are a step smaller than on the page, so two fit side by side.</li>
+      <li>Any list with money shows its total: a totals bar under a list, a total row in a report.</li>
+      <li>Under the list, &ldquo;Showing x-y of z&rdquo; and the page size.</li>
+      <li>An empty state says why the list is empty and offers one way out.</li>
+      <li>No lime inside tables. It stays for the one main action on a screen.</li>
+      <li>On phones each row becomes a stacked card, with its action at full width.</li>
+            <li class="phone-only">A wide table may instead keep its columns and scroll sideways inside its card, as the four tables below do on a phone.</li>
+    </ol>
+  </section>
+
+    <section class="bk-sec" aria-labelledby="s-applied">
+    <h2 class="bk-h2" id="s-applied">The four other tables</h2>
+
+        <div class="bk-ex" data-quotes>
+      <h3 class="bk-h3">Quotations</h3>
+      <p class="bk-why">What changes: no Suppliers column, since nothing is booked yet; the price carries only your margin, and More is an icon button.</p>
+      <div class="bk-ex__bar">
+        <div class="bk-seg" role="tablist" aria-label="Quotations by status">
+          <button type="button" role="tab" id="qt-open" aria-selected="true" aria-controls="q-list" data-tab="open">All open<span class="bk-seg__n">3</span></button>
+          <button type="button" role="tab" id="qt-needs" aria-selected="false" aria-disabled="true" aria-controls="q-list" tabindex="-1" data-tab="needs">Needs you<span class="bk-seg__n">0</span></button>
+          <button type="button" role="tab" id="qt-building" aria-selected="false" aria-controls="q-list" tabindex="-1" data-tab="building">Building<span class="bk-seg__n">3</span></button>
+          <button type="button" role="tab" id="qt-customer" aria-selected="false" aria-disabled="true" aria-controls="q-list" tabindex="-1" data-tab="customer">With customer<span class="bk-seg__n">0</span></button>
+          <button type="button" role="tab" id="qt-yes" aria-selected="false" aria-disabled="true" aria-controls="q-list" tabindex="-1" data-tab="yes">Customer said yes<span class="bk-seg__n">0</span></button>
+          <button type="button" role="tab" id="qt-closed" aria-selected="false" aria-disabled="true" aria-controls="q-list" tabindex="-1" data-tab="closed">Closed<span class="bk-seg__n">0</span></button>
+        </div>
+      </div>
+      <section class="bk-group" id="q-list" role="tabpanel" aria-labelledby="qt-open">
+        <div class="bk-ghead">
+          <h4 class="bk-gname" id="g-building">Building</h4>
+          <span class="bk-gcount"><span data-gn>3</span><span class="vh"> quotations</span></span>
+          <p class="bk-gdesc">drafts you are still putting together</p>
+        </div>
+        <table class="bk-table bk-table--quotes" aria-labelledby="g-building">
+          <colgroup><col><col class="c-travel2"><col class="c-pay"><col class="c-status"><col class="c-qact"></colgroup>
+          <thead><tr><th scope="col">Customer and hotel</th><th scope="col">Travel</th><th scope="col" class="bk-r bk-pay">Customer pays</th><th scope="col">Status</th><th scope="col"><span class="vh">Actions</span></th></tr></thead>
+          <tbody>
+            <tr data-row data-tabs="open building">
+              <th scope="row"><div class="bk-trip__in"><img class="bk-trip__img" src="img/stays/kanifushi.jpg" alt="" width="72" height="54"><div class="bk-trip__txt"><a class="bk-trip__name" href="#">Silva 1</a><p class="bk-trip__line" title="Atmosphere Kanifushi Maldives, Kanifushi Beach Villa with Pool, Premium All Inclusive" data-line><span>Atmosphere Kanifushi Maldives</span><span data-fit>, Kanifushi Beach Villa with Pool, Premium All Inclusive</span></p><p class="bk-s3">A3000, Q-MVV3HR-1</p></div></div></th>
+              <td><p class="bk-date1">22-27 Dec 2026</p><p class="bk-s3">5 nights, 1 room, 2 adults</p></td>
+              <td class="bk-r bk-pay"><p class="bk-amt">$6,269</p><p class="bk-s2">Margin $25</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-edit"/></svg>Draft</span><p class="bk-next">Not downloaded yet</p></td>
+              <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#">Continue<span class="vh">, Silva 1</span></a><button class="bk-btn" type="button">Duplicate<span class="vh">, Silva 1</span></button><button class="bk-btn bk-btn--icon" type="button" title="More" aria-label="More, Silva 1"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-more"/></svg></button></div></td>
+            </tr>
+            <tr data-row data-tabs="open building">
+              <th scope="row"><div class="bk-trip__in"><img class="bk-trip__img" src="img/stays/arena.jpg" alt="" width="72" height="54"><div class="bk-trip__txt"><a class="bk-trip__name" href="#">Mr &amp; Mrs Patel</a><p class="bk-trip__line" title="Arena Beach Hotel, Deluxe Double Room with Balcony and Island View, Full Board" data-line><span>Arena Beach Hotel</span><span data-fit>, Deluxe Double Room with Balcony and Island View, Full Board</span></p><p class="bk-s3">Q-F4YN6Y-1</p></div></div></th>
+              <td><p class="bk-date1">18-21 Mar 2027</p><p class="bk-s3">3 nights, 1 room, 2 adults</p></td>
+              <td class="bk-r bk-pay"><p class="bk-amt">$713</p><p class="bk-s2">Margin $22</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-edit"/></svg>Draft</span><p class="bk-next">Not downloaded yet</p></td>
+              <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#">Continue<span class="vh">, Mr &amp; Mrs Patel</span></a><button class="bk-btn" type="button">Duplicate<span class="vh">, Mr &amp; Mrs Patel</span></button><button class="bk-btn bk-btn--icon" type="button" title="More" aria-label="More, Mr &amp; Mrs Patel"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-more"/></svg></button></div></td>
+            </tr>
+            <tr data-row data-tabs="open building">
+              <th scope="row"><div class="bk-trip__in"><img class="bk-trip__img" src="img/stays/arena.jpg" alt="" width="72" height="54"><div class="bk-trip__txt"><a class="bk-trip__name" href="#">Silva 2</a><p class="bk-trip__line" title="Arena Beach Hotel + Coral Lagoon Resort &amp; Spa" data-line><span>Arena Beach Hotel</span><span data-fit> + Coral Lagoon Resort &amp; Spa</span><span class="bk-alt" aria-hidden="true"> + 1 more</span></p><p class="bk-s3">Q-99D4YM-1</p></div></div></th>
+              <td><p class="bk-date1">2-17 Dec 2026</p><p class="bk-s3">15 nights, 1 room, 2 adults</p></td>
+              <td class="bk-r bk-pay"><p class="bk-amt">$7,108</p><p class="bk-s2">Margin $152</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-edit"/></svg>Draft</span><p class="bk-next">Not downloaded yet</p></td>
+              <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#">Continue<span class="vh">, Silva 2</span></a><button class="bk-btn" type="button">Duplicate<span class="vh">, Silva 2</span></button><button class="bk-btn bk-btn--icon" type="button" title="More" aria-label="More, Silva 2"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-more"/></svg></button></div></td>
+            </tr>
+            <tr class="bk-noterow" data-note><td colspan="5"><div class="bk-noterow__in"><p>5 quotations have been sent to Aadha to book. They are in Bookings now.</p><a class="bk-link" href="bookings.html">Open Bookings<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-right"/></svg></a></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="bk-totals" aria-label="Quotation totals">
+        <p class="bk-totals__n">3 open quotations</p>
+        <dl class="bk-sums">
+          <div><dt>Customers pay</dt><dd>$14,090</dd></div>
+          <div><dt>Your margin</dt><dd>$199</dd></div>
+        </dl>
+      </section>
+      <div class="bk-pager">
+        <p class="bk-pager__t" data-showing>Showing 1-3 of 3</p>
+        <label class="bk-sel"><span class="vh">Quotations per page</span><select>
+            <option selected>25 per page</option>
+            <option>50 per page</option>
+            <option>100 per page</option>
+          </select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></label>
+      </div>
+    </div>
+
+        <div class="bk-ex" data-acct>
+      <h3 class="bk-h3">Account: trips to pay</h3>
+      <p class="bk-why">What changes: ticks and a bulk bar, so one bank transfer can pay several trips. Due takes the place of Travel, the amount sits next to Pay, and the totals bar says what you owe now.</p>
+      <div class="bk-ex__bar">
+        <div class="bk-seg" role="tablist" aria-label="Trips to pay">
+          <button type="button" role="tab" id="at-all" aria-selected="true" aria-controls="a-list" data-tab="all">All<span class="bk-seg__n">5</span></button>
+          <button type="button" role="tab" id="at-now" aria-selected="false" aria-controls="a-list" tabindex="-1" data-tab="now">Due now<span class="bk-seg__n">2</span></button>
+          <button type="button" role="tab" id="at-later" aria-selected="false" aria-controls="a-list" tabindex="-1" data-tab="later">Due later<span class="bk-seg__n">3</span></button>
+        </div>
+      </div>
+      <div class="bk-card" id="a-list" role="tabpanel" aria-labelledby="at-all">
+        <table class="bk-table bk-table--c bk-table--acct" aria-label="Trips to pay">
+          <colgroup><col class="c-tick"><col><col class="c-due"><col class="c-astatus"><col class="c-amount"><col class="c-pay1"></colgroup>
+          <thead><tr><th scope="col" aria-label="Tick"><input class="bk-check" type="checkbox" aria-label="Tick every trip in view" data-tick-all><div class="bk-bulk" data-bulk hidden><p class="bk-bulk__t" data-bulk-t>0 selected, $0</p><button class="bk-btn" type="button" data-bulk-clear>Clear</button><button class="bk-btn bk-btn--ink" type="button">Proforma for selected</button></div></th><th scope="col">Trip</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col" class="bk-r">Amount</th><th scope="col"><span class="vh">Pay</span></th></tr></thead>
+          <tbody>
+            <tr data-row data-tabs="now" data-amount="6269">
+              <td><input class="bk-check" type="checkbox" aria-label="Tick Silva 1, $6,269" data-tick></td>
+              <th scope="row"><a class="bk-trip__name" href="#">Silva 1</a><p class="bk-s3">T-EH4CYU</p></th>
+              <td><p class="bk-date1">27 Nov 2026</p><p class="bk-next is-late">Overdue since 28 Nov</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-alert"/></svg>Overdue</span></td>
+              <td class="bk-r"><p class="bk-amt">$6,269</p></td>
+              <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>Pay<span class="vh"> $6,269, Silva 1</span></a></div></td>
+            </tr>
+            <tr data-row data-tabs="now" data-amount="531">
+              <td><input class="bk-check" type="checkbox" aria-label="Tick Tone, $531" data-tick></td>
+              <th scope="row"><a class="bk-trip__name" href="#">Tone</a><p class="bk-s3">T-6R7QAJ</p></th>
+              <td><p class="bk-date1">29 Nov 2026</p><p class="bk-next is-late">Overdue since 30 Nov</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-alert"/></svg>Overdue</span></td>
+              <td class="bk-r"><p class="bk-amt">$531</p></td>
+              <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>Pay<span class="vh"> $531, Tone</span></a></div></td>
+            </tr>
+            <tr data-row data-tabs="later" data-amount="857">
+              <td><input class="bk-check" type="checkbox" aria-label="Tick Silva, $857" data-tick></td>
+              <th scope="row"><a class="bk-trip__name" href="#">Silva</a><p class="bk-s3">T-U6K34U</p></th>
+              <td><p class="bk-date1">18 Dec 2026</p><p class="bk-next">In 16 days</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-clock"/></svg>Due later</span></td>
+              <td class="bk-r"><p class="bk-amt">$857</p></td>
+              <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>Pay<span class="vh"> $857, Silva</span></a></div></td>
+            </tr>
+            <tr data-row data-tabs="later" data-amount="1021">
+              <td><input class="bk-check" type="checkbox" aria-label="Tick Mumbai stopover, $1,021" data-tick></td>
+              <th scope="row"><a class="bk-trip__name" href="#">Mumbai stopover (City Tour offer)</a><p class="bk-s3">T-MWDJD4</p></th>
+              <td><p class="bk-date1">1 Jan 2027</p><p class="bk-next">In 30 days</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-clock"/></svg>Due later</span></td>
+              <td class="bk-r"><p class="bk-amt">$1,021</p></td>
+              <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>Pay<span class="vh"> $1,021, Mumbai stopover</span></a></div></td>
+            </tr>
+            <tr data-row data-tabs="later" data-amount="5276">
+              <td><input class="bk-check" type="checkbox" aria-label="Tick Mr &amp; Mrs Demo, $5,276" data-tick></td>
+              <th scope="row"><a class="bk-trip__name" href="#">Mr &amp; Mrs Demo (Coral Lagoon)</a><p class="bk-s3">T-J8FJ4Y</p></th>
+              <td><p class="bk-date1">13 Jan 2027</p><p class="bk-next">In 42 days</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-clock"/></svg>Due later</span></td>
+              <td class="bk-r"><p class="bk-amt">$5,276</p></td>
+              <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-card"/></svg>Pay<span class="vh"> $5,276, Mr &amp; Mrs Demo</span></a></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <section class="bk-totals" aria-label="What you owe Aadha">
+        <div>
+          <p class="bk-totals__n">You owe Aadha now</p>
+          <p class="bk-s3">2 trips, overdue since 28 Nov</p>
+        </div>
+        <dl class="bk-sums">
+          <div><dt>Due now</dt><dd>$6,800</dd></div>
+        </dl>
+      </section>
+      <div class="bk-pager">
+        <p class="bk-pager__t" data-showing>Showing 1-5 of 5</p>
+        <label class="bk-sel"><span class="vh">Trips per page</span><select>
+            <option selected>25 per page</option>
+            <option>50 per page</option>
+            <option>100 per page</option>
+          </select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></label>
+      </div>
+    </div>
+
+        <div class="bk-ex">
+      <h3 class="bk-h3">Team</h3>
+      <p class="bk-why">What changes: people instead of trips, so an avatar takes the photo's place; a line under the role chip says what the role allows, and Remove access is a red text button.</p>
+      <p class="bk-stats">3 team members, 3 can sign in, 8 quotations raised</p>
+      <div class="bk-card">
+        <table class="bk-table bk-table--c bk-table--team" aria-label="Team">
+          <colgroup><col><col class="c-role"><col class="c-quotes"><col class="c-last"><col class="c-access"><col class="c-tact"></colgroup>
+          <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col" class="bk-r bk-cnt">Quotations</th><th scope="col">Last signed in</th><th scope="col">Access</th><th scope="col"><span class="vh">Actions</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><div class="bk-who"><span class="bk-ava" aria-hidden="true">H</span><div><p class="bk-name2">Haseena</p><p class="bk-s3">sales1@aadhatravels.com</p></div></div></th>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-user"/></svg>Staff</span><p class="bk-s3">Sells, quotes and books</p></td>
+              <td class="bk-r bk-cnt"><p class="bk-amt">0</p></td>
+              <td><p class="bk-date1">20 Nov 2026</p><p class="bk-s3">1 week ago</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg>Active</span></td>
+              <td><div class="bk-act"><button class="bk-tbtn" type="button">Remove access<span class="vh">, Haseena</span></button><button class="bk-btn" type="button">Make owner<span class="vh">, Haseena</span></button><button class="bk-btn" type="button">Edit<span class="vh">, Haseena</span></button></div></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="bk-who"><span class="bk-ava" aria-hidden="true">V</span><div><p class="bk-name2">Vanilla Icecream (you)</p><p class="bk-s3">sales@aadhatravels.com</p></div></div></th>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-users"/></svg>Owner</span><p class="bk-s3">Everything</p></td>
+              <td class="bk-r bk-cnt"><p class="bk-amt">8</p></td>
+              <td><p class="bk-date1">2 Dec 2026</p><p class="bk-s3">2 hours ago</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg>Active</span></td>
+              <td><div class="bk-act"><button class="bk-btn" type="button">Edit<span class="vh">, Vanilla Icecream</span></button></div></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="bk-who"><span class="bk-ava" aria-hidden="true">W</span><div><p class="bk-name2">White Peach</p><p class="bk-s3">sales2@aadhatravels.com</p></div></div></th>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-wallet"/></svg>Manager</span><p class="bk-s3">Financials, approves up to 100%</p></td>
+              <td class="bk-r bk-cnt"><p class="bk-amt">0</p></td>
+              <td><p class="bk-date1">13 Nov 2026</p><p class="bk-s3">2 weeks ago</p></td>
+              <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-check"/></svg>Active</span></td>
+              <td><div class="bk-act"><button class="bk-tbtn" type="button">Remove access<span class="vh">, White Peach</span></button><button class="bk-btn" type="button">Make owner<span class="vh">, White Peach</span></button><button class="bk-btn" type="button">Edit<span class="vh">, White Peach</span></button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bk-pager">
+        <p class="bk-pager__t">Showing 1-3 of 3</p>
+        <label class="bk-sel"><span class="vh">People per page</span><select>
+            <option selected>25 per page</option>
+            <option>50 per page</option>
+            <option>100 per page</option>
+          </select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></label>
+      </div>
+    </div>
+
+        <div class="bk-ex">
+      <h3 class="bk-h3">Reports: team performance</h3>
+      <p class="bk-why">What changes: four figures for the period sit above the table, and numbers take the place of a status. A period switch takes the tabs' place, one grey line stands in for anyone with no activity, and the agency total sits on a grey row.</p>
+      <div class="bk-ex__bar">
+        <div class="bk-seg" role="tablist" aria-label="Period" data-period>
+          <button type="button" role="tab" id="pt-month" aria-selected="true" aria-controls="p-list" data-tab="month">This month</button>
+          <button type="button" role="tab" id="pt-last" aria-selected="false" aria-controls="p-list" tabindex="-1" data-tab="last">Last month</button>
+          <button type="button" role="tab" id="pt-quarter" aria-selected="false" aria-controls="p-list" tabindex="-1" data-tab="quarter">This quarter</button>
+          <button type="button" role="tab" id="pt-year" aria-selected="false" aria-controls="p-list" tabindex="-1" data-tab="year">This year</button>
+          <button type="button" role="tab" id="pt-custom" aria-selected="false" aria-controls="p-list" tabindex="-1" data-tab="custom">Custom</button>
+        </div>
+        <a class="bk-btn" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-download"/></svg>Download CSV</a>
+      </div>
+      <div id="p-list" role="tabpanel" aria-labelledby="pt-month">
+        <dl class="bk-kpis">
+          <div><dt>Active sellers</dt><dd>0 of 3</dd></div>
+          <div><dt>Quotes sent</dt><dd>0</dd></div>
+          <div><dt>Bookings</dt><dd>0</dd></div>
+          <div><dt>Sold</dt><dd>$0</dd></div>
+        </dl>
+        <div class="bk-card">
+          <table class="bk-table bk-table--c bk-table--perf" aria-label="Team performance">
+            <colgroup><col><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n-end"></colgroup>
+            <thead><tr><th scope="col">Person</th><th scope="col" class="bk-r">Quotes sent</th><th scope="col" class="bk-r">Bookings</th><th scope="col" class="bk-r">Conversion</th><th scope="col" class="bk-r">Sold</th><th scope="col" class="bk-r">Average booking</th><th scope="col" class="bk-r">Margin earned</th><th scope="col" class="bk-r">Discounts</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row"><div class="bk-who"><span class="bk-ava" aria-hidden="true">H</span><div><a class="bk-name2" href="#">Haseena</a><p class="bk-s3">Last signed in 20 Nov</p></div></div></th>
+                <td colspan="7"><p class="bk-quiet">No quotes or bookings in this period</p></td>
+              </tr>
+              <tr>
+                <th scope="row"><div class="bk-who"><span class="bk-ava" aria-hidden="true">V</span><div><a class="bk-name2" href="#">Vanilla Icecream</a><p class="bk-s3">Last signed in today</p></div></div></th>
+                <td colspan="7"><p class="bk-quiet">No quotes or bookings in this period</p></td>
+              </tr>
+              <tr>
+                <th scope="row"><div class="bk-who"><span class="bk-ava" aria-hidden="true">W</span><div><a class="bk-name2" href="#">White Peach</a><p class="bk-s3">Last signed in 13 Nov</p></div></div></th>
+                <td colspan="7"><p class="bk-quiet">No quotes or bookings in this period</p></td>
+              </tr>
+              <tr class="bk-total">
+                <th scope="row"><p>Agency total</p></th>
+                <td class="bk-r"><p>0</p></td>
+                <td class="bk-r"><p>0</p></td>
+                <td class="bk-r"><p class="bk-quiet">No quotes</p></td>
+                <td class="bk-r"><p>$0</p></td>
+                <td class="bk-r"><p>$0</p></td>
+                <td class="bk-r"><p>$0</p></td>
+                <td class="bk-r"><p>$0</p></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bk-pager">
+        <p class="bk-pager__t">Showing 1-3 of 3</p>
+        <label class="bk-sel"><span class="vh">People per page</span><select>
+            <option selected>25 per page</option>
+            <option>50 per page</option>
+            <option>100 per page</option>
+          </select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-down"/></svg></label>
+      </div>
+      <p class="bk-foot-note">Bookings count on the day they were confirmed, so a booking can come from a quote sent before this period. Cancelled trips are left out. Open a person to see their quotations and bookings.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <a class="logo" href="index.html" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
+      <p class="foot__about">Contracted stays, transfers and experiences in the Maldives and India.</p>
+      <p class="foot__hrs"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=4#i-clock"/></svg><span>Every day, 09:00 to 18:00 Maldives&nbsp;time</span></p>
+    </div>
+    <nav class="foot__col" aria-labelledby="f-book">
+      <h2 class="foot__t" id="f-book">Book</h2>
+      <ul class="foot__links">
+        <li><a href="stays.html">Stays</a></li>
+        <li><a href="#">Transfers</a></li>
+        <li><a href="#">Experiences</a></li>
+        <li><a href="#">Packages</a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="f-work">
+      <h2 class="foot__t" id="f-work">Your work</h2>
+      <ul class="foot__links">
+        <li><a href="#">Quotations</a></li>
+        <li><a href="bookings.html">Bookings</a></li>
+        <li><a href="#">Payments due</a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="f-help">
+      <h2 class="foot__t" id="f-help">Help</h2>
+      <ul class="foot__links">
+        <li><a href="#">How pricing &amp; bookings work</a></li>
+        <li><a href="index.html#s-help">Questions agents ask</a></li>
+        <li><a href="#">WhatsApp Adhuham</a></li>
+        <li><a href="mailto:adhuham@aadhatravels.com">adhuham@aadhatravels.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="foot__base" data-photo>
+    <svg class="foot__paint" data-paint viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="f-paint" x="-20%" y="-40%" width="140%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.022" numOctaves="4" seed="17" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <filter id="f-brush" x="-10%" y="-200%" width="120%" height="500%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.07" numOctaves="3" seed="29" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="1.6"/>
+        </filter>
+        <filter id="f-strokes" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.09" numOctaves="3" seed="11"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.35"/>
+        </filter>
+        <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 .10  0 0 0 0 .12  0 0 0 0 .15  0 0 0 .12 0"/>
+        </filter>
+        <linearGradient id="f-ground" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D5F1F6"/><stop offset=".3" stop-color="#D5F1F6"/><stop offset=".6" stop-color="#E8F2F9"/><stop offset="1" stop-color="#F0F6FA"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="220" fill="url(#f-ground)"/>
+      <g filter="url(#f-paint)">
+        <ellipse cx="240" cy="186" rx="560" ry="72" fill="#9ADFE7" opacity=".6"/>
+        <ellipse cx="700" cy="214" rx="460" ry="52" fill="#B9E8F0" opacity=".9"/>
+        <ellipse cx="560" cy="140" rx="360" ry="40" fill="#D5F1F6" opacity=".9"/>
+        <ellipse cx="1270" cy="180" rx="500" ry="74" fill="#DCEAF4" opacity=".95"/>
+      </g>
+      <g filter="url(#f-brush)">
+        <ellipse cx="380" cy="150" rx="430" ry="7" fill="#9ADFE7" opacity=".5"/>
+        <ellipse cx="200" cy="204" rx="330" ry="8" fill="#9ADFE7" opacity=".55"/>
+        <ellipse cx="760" cy="178" rx="300" ry="6" fill="#B9E8F0" opacity=".8"/>
+        <ellipse cx="1000" cy="208" rx="230" ry="5" fill="#D4E4EA" opacity=".9"/>
+        <ellipse cx="1180" cy="142" rx="340" ry="6" fill="#CDDEE4" opacity=".9"/>
+        <ellipse cx="1410" cy="196" rx="260" ry="6" fill="#DAE7F0" opacity=".9"/>
+      </g>
+      <rect width="1600" height="220" filter="url(#f-strokes)" opacity=".4"/>
+      <rect width="1600" height="220" filter="url(#f-grain)"/>
+    </svg>
+    <div class="wrap">
+      <div class="foot__row">
+        <p class="foot__c">© 2026 Aadha Travel Links</p>
+        <ul class="foot__legal">
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="askai" type="button" aria-label="Ask AI"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=4#i-spark"/></svg><span class="askai__l" aria-hidden="true">Ask AI</span></button>
+<p class="vh" id="live" aria-live="polite"></p>
+</body>
+</html>

@@ -3,12 +3,12 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aadha · Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="home.css?v=5">
 </head>
 <body>
 
@@ -16,7 +16,7 @@
   <div class="wrap top__in">
     <a class="logo" href="#" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
     <nav class="nav" aria-label="Main">
-      <a class="on" href="#" aria-current="page">Home</a><a href="stays.html">Stays</a><a href="#">Transfers</a><a href="#">Experiences</a><a href="#">Packages</a><a href="#">Quotations</a><a href="#">Bookings</a>
+      <a class="on" href="#" aria-current="page">Home</a><a href="stays.html">Stays</a><a href="#">Transfers</a><a href="#">Experiences</a><a href="#">Packages</a><a href="#">Quotations</a><a href="bookings.html">Bookings</a>
     </nav>
     <div class="top__right">
       <a class="iconbtn" href="#" aria-label="Messages, 4 unread"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-mail"/></svg><span class="count">4</span></a>
@@ -25,7 +25,7 @@
   </div>
 </header>
 
-<a class="qtab" href="#" aria-label="Open quotation"><span class="qtab__n" hidden></span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=3#i-file"/></svg><span class="qtab__l">Quotation</span></a>
+<a class="qtab" href="quote.html#panel" aria-label="Open quotation"><span class="qtab__n" hidden></span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=3#i-file"/></svg><span class="qtab__l">Quotation</span></a>
 
 <main class="wrap">
 
@@ -517,7 +517,7 @@
     <nav class="foot__col" aria-labelledby="f-book">
       <h2 class="foot__t" id="f-book">Book</h2>
       <ul class="foot__links">
-        <li><a href="#">Stays</a></li>
+        <li><a href="stays.html">Stays</a></li>
         <li><a href="#">Transfers</a></li>
         <li><a href="#">Experiences</a></li>
         <li><a href="#">Packages</a></li>
@@ -527,7 +527,7 @@
       <h2 class="foot__t" id="f-work">Your work</h2>
       <ul class="foot__links">
         <li><a href="#">Quotations</a></li>
-        <li><a href="#">Bookings</a></li>
+        <li><a href="bookings.html">Bookings</a></li>
         <li><a href="#">Payments due</a></li>
       </ul>
     </nav>
@@ -599,7 +599,8 @@
 <button class="askai" type="button" aria-label="Ask AI"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=3#i-spark"/></svg><span class="askai__l" aria-hidden="true">Ask AI</span></button>
 
 <div class="scrim" data-close aria-hidden="true"></div>
-<section class="panel" id="xp-panel" role="dialog" aria-modal="true" aria-labelledby="xp-name" aria-describedby="xp-meta">
+<section class="panel sheet sheet--bottom" id="xp-panel" role="dialog" aria-modal="true" aria-labelledby="xp-name" aria-describedby="xp-meta">
+  <span class="sheet__grab" aria-hidden="true"></span>
   <div class="panel__head">
     <span class="panel__img"><img data-p="img" src="https://images.unsplash.com/photo-1791297577203-e9757653f661?w=176&h=176&q=75&auto=format&fit=crop" alt="" width="88" height="88"></span>
     <div class="panel__who">
@@ -644,6 +645,7 @@
 </section>
 <p class="vh" id="live" aria-live="polite"></p>
 
+<script src="shell.js?v=1" defer></script>
 <script>
 (() => {
   const top = document.querySelector('.top');
@@ -668,6 +670,6 @@
   });
 })();
 </script>
-<script src="home.js?v=4"></script>
+<script src="home.js?v=5"></script>
 </body>
 </html>
