@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aadha · Design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css?v=5">
+<link rel="stylesheet" href="stays.css?v=5">
+<link rel="stylesheet" href="quote.css?v=10">
+<link rel="stylesheet" href="bookings.css?v=3">
+<link rel="stylesheet" href="system.css?v=2">
+<script src="shell.js?v=1" defer></script>
+<script src="system.js?v=2" defer></script>
+</head>
+<body class="bk ds">
+
+<header class="top is-stuck">
+  <div class="wrap top__in">
+    <a class="logo" href="index.html" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="stays.html">Stays</a><a href="#">Transfers</a><a href="#">Experiences</a><a href="#">Packages</a><a href="#">Quotations</a><a href="bookings.html">Bookings</a>
+    </nav>
+    <div class="top__right">
+      <a class="iconbtn" href="#" aria-label="Messages, 4 unread"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-mail"/></svg><span class="count">4</span></a>
+      <a class="me" href="#"><span class="me__txt"><b>Vanilla Icecream</b><small>Aadha Test Agency</small></span><span class="ava">V</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap ds-main">
+
+  <nav class="bk-crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg><span aria-current="page">Design system</span></li>
+    </ol>
+  </nav>
+
+    <div class="bk-head">
+    <div class="bk-head__txt">
+      <h1 class="bk-title">Design system</h1>
+      <p class="bk-lede">Tokens and core components of the agent portal, taken from the pages built so far: Home, Stays, the quotation builder and Bookings.</p>
+    </div>
+  </div>
+  <ul class="ds-pages" aria-label="The pages it is taken from">
+    <li><a class="more" href="index.html">Home<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a></li>
+    <li><a class="more" href="stays.html">Stays<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a></li>
+    <li><a class="more" href="quote.html">Quotation builder<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a></li>
+    <li><a class="more" href="bookings.html">Bookings<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a></li>
+    <li><a class="more" href="tables.html">Table pattern<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a></li>
+  </ul>
+
+  <div class="ds-layout">
+
+    <nav class="ds-index" aria-label="On this page" data-index>
+      <p class="ds-index__t">On this page</p>
+      <ol>
+        <li><a href="#color">Colour</a></li>
+        <li><a href="#type">Type</a></li>
+        <li><a href="#spacing">Spacing</a></li>
+        <li><a href="#radius">Radius</a></li>
+        <li><a href="#elevation">Elevation</a></li>
+        <li><a href="#breakpoints">Breakpoints</a></li>
+        <li><a href="#icons">Icons</a></li>
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#inputs">Inputs</a></li>
+        <li><a href="#chips">Chips and badges</a></li>
+        <li><a href="#price">Price block</a></li>
+        <li><a href="#cards">Cards</a></li>
+        <li><a href="#table">Table</a></li>
+        <li><a href="#overlays">Overlays</a></li>
+        <li><a href="#notes">Notes for the developer</a></li>
+      </ol>
+    </nav>
+
+    <div class="ds-content">
+
+            <section class="ds-sec" id="color" aria-labelledby="color-t">
+        <h2 class="bk-h2" id="color-t">Colour</h2>
+        <p class="bk-why">True neutral greys, one ink, one lime and one red. The tokens are variables in home.css; the scrim and a few hover values are written raw (see Notes). The ratios are measured with the WCAG 2.2 formula: on white in the cards, on each background in the table.</p>
+
+        <h3 class="bk-h3 ds-h3">Neutrals</h3>
+        <ul class="ds-sws">
+          <li class="ds-sw"><span class="ds-sw__c ds-c-page"></span><div class="ds-sw__txt"><p class="ds-sw__n">Page</p><p class="ds-mono ds-sw__v">--page</p><p class="ds-mono ds-sw__v">#FFFFFF</p><p class="ds-sw__r">The page, cards, white tiles in a well, popovers, panels and sheets</p><p class="ds-sw__cr">1.0:1 on white</p></div></li>
+          <li class="ds-sw"><span class="ds-sw__c ds-c-well"></span><div class="ds-sw__txt"><p class="ds-sw__n">Well</p><p class="ds-mono ds-sw__v">--well</p><p class="ds-mono ds-sw__v">#F4F4F4</p><p class="ds-sw__r">Grey wells and tiles, field tiles, chips, quiet buttons; the hover of white controls</p><p class="ds-sw__cr">1.1:1 on white</p></div></li>
+          <li class="ds-sw"><span class="ds-sw__c ds-c-well2"></span><div class="ds-sw__txt"><p class="ds-sw__n">Well 2</p><p class="ds-mono ds-sw__v">--well-2</p><p class="ds-mono ds-sw__v">#EBEBEB</p><p class="ds-sw__r">The hover of the well, the current nav item on white pages, photo placeholders, the track of a bar</p><p class="ds-sw__cr">1.2:1 on white</p></div></li>
+          <li class="ds-sw"><span class="ds-sw__c ds-c-line"></span><div class="ds-sw__txt"><p class="ds-sw__n">Line</p><p class="ds-mono ds-sw__v">--line</p><p class="ds-mono ds-sw__v">#E2E2E2</p><p class="ds-sw__r">Hairlines and borders on white: cards, controls, table rows, sticky bars</p><p class="ds-sw__cr">1.3:1 on white</p></div></li>
+          <li class="ds-sw"><span class="ds-sw__c ds-c-rule"></span><div class="ds-sw__txt"><p class="ds-sw__n">Rule</p><p class="ds-mono ds-sw__v">--rule</p><p class="ds-mono ds-sw__v">#D6D6D6</p><p class="ds-sw__r">Hairlines drawn on a grey well; the hover border of white controls</p><p class="ds-sw__cr">1.5:1 on white</p></div></li>
+        </ul>
+
+        <h3 class="bk-h3 ds-h3">Ink</h3>
+        <ul class="ds-sws">
+          <li class="ds-sw"><span class="ds-sw__c ds-c-ink"></span><div class="ds-sw__txt"><p class="ds-sw__n">Ink</p><p class="ds-mono ds-sw__v">--ink</p><p class="ds-mono ds-sw__v">#121212</p><p class="ds-sw__r">Text, black buttons, the selected chip, tab and day, count chips</p><p class="ds-sw__cr">18.7:1 on white</p></div></li>
+          <li class="ds-sw"><span class="ds-sw__c ds-c-inkh"></span><div class="ds-sw__txt"><p class="ds-sw__n">Ink hover</p><p class="ds-mono ds-sw__v">--ink-hover</p><p class="ds-mono ds-sw__v">#2B2B2B</p><p class="ds-sw__r">The hover of black buttons and of the Quotation tab</p><p class="ds-sw__cr">14.2:1 on white</p></div></li>
+          <li class="ds-sw"><span class="ds-sw__c ds-c-ink2"></span><div class="ds-sw__txt"><p class="ds-sw__n">Ink 2</p><p class="ds-mono ds-sw__v">--ink-2</p><p class="ds-mono ds-sw__v">#444444</p><p class="ds-sw__r">Secondary text, footer links, the icons in controls</p><p class="ds-sw__cr">9.7:1 on white</p></div></li>
+          <li class="ds-sw"><span class="ds-sw__c ds-c-ink3"></span><div class="ds-sw__txt"><p class="ds-sw__n">Ink 3</p><p class="ds-mono ds-sw__v">--ink-3</p><p class="ds-mono ds-sw__v">#5E5E5E</p><p class="ds-sw__r">Meta, labels, counts and placeholders</p><p class="ds-sw__cr">6.5:1 on white</p></div></li>
+        </ul>
+
+        <h3 class="bk-h3 ds-h3">Accents and scrim</h3>
+        <ul class="ds-sws">
+          <li class="ds-sw"><span class="ds-sw__c ds-c-limes"></span><div class="ds-sw__txt"><p class="ds-sw__n">Lime, lime hover</p><p class="ds-mono ds-sw__v"><span class="ds-nw">--lime,</span> <span class="ds-nw">--lime-hover</span></p><p class="ds-mono ds-sw__v">#E3FE01, #D7F000</p><p class="ds-sw__r">The fill of the one main action and of the offer chip, and an icon accent on black; lime hover is the hover of the lime buttons</p><p class="ds-sw__cr">1.1:1 and 1.3:1 on white, never text</p></div></li>
+          <li class="ds-sw"><span class="ds-sw__c ds-c-late"></span><div class="ds-sw__txt"><p class="ds-sw__n">Late</p><p class="ds-mono ds-sw__v">--late</p><p class="ds-mono ds-sw__v">#B3261E</p><p class="ds-sw__r">Overdue and destructive: overdue lines, Remove, Delete, errors</p><p class="ds-sw__cr">6.5:1 on white</p></div></li>
+          <li class="ds-sw"><span class="ds-sw__c ds-c-scrim"></span><div class="ds-sw__txt"><p class="ds-sw__n">Scrim</p><p class="ds-mono ds-sw__v">no variable</p><p class="ds-mono ds-sw__v">rgba(18,18,18,.32)</p><p class="ds-sw__r">Under panels, dialogs, drawers and sheets; #B3B3B3 over white</p><p class="ds-sw__cr">2.1:1 on white</p></div></li>
+        </ul>
+
+        <div class="ds-lime">
+          <div class="ds-lime__demo">
+            <button class="go ds-go" type="button"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg>Search</button>
+            <div class="search__tabs"><button class="on" type="button"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-bed"/></svg>Stays</button></div>
+          </div>
+          <div class="ds-lime__txt">
+            <p class="ds-lime__t">The lime rules</p>
+            <p class="ds-lime__p">Only as a fill under black text or as an accent on black. At most two lime areas on one screen.</p>
+            <p class="ds-cap">Home's first screen keeps exactly these two: the Search tile and the icon of the current search tab. Bookings has none. This section is the one place where the lime swatch, these two marks and the table's lime row share a screen.</p>
+          </div>
+        </div>
+
+        <h3 class="bk-h3 ds-h3">Text on backgrounds</h3>
+        <p class="ds-p">Which text colours may sit on which backgrounds, with the measured contrast. AA asks 4.5:1 for text under 24 px (under 18.66 px bold) and 3:1 above.</p>
+        <div class="ds-xs">
+          <table class="ds-pairs">
+            <caption class="vh">Text colours allowed on each background, with their contrast ratios</caption>
+            <thead><tr><th scope="col">Background</th><th scope="col">Ink</th><th scope="col">Ink 2</th><th scope="col">Ink 3</th><th scope="col">Late</th><th scope="col">White</th><th scope="col">White 72%</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="ds-pt__h"><span class="ds-pt__sw ds-c-page"></span><span>Page<span class="ds-mono">#FFFFFF</span></span></span></th>
+                <td><span class="ds-pt ds-c-page ds-tx-ink"><b>Aa</b><span>18.7:1</span></span></td><td><span class="ds-pt ds-c-page ds-tx-ink2"><b>Aa</b><span>9.7:1</span></span></td><td><span class="ds-pt ds-c-page ds-tx-ink3"><b>Aa</b><span>6.5:1</span></span></td><td><span class="ds-pt ds-c-page ds-tx-late"><b>Aa</b><span>6.5:1</span></span></td><td class="ds-no">Not used, 1.0:1</td><td class="ds-no">Not used</td></tr>
+              <tr><th scope="row"><span class="ds-pt__h"><span class="ds-pt__sw ds-c-well"></span><span>Well<span class="ds-mono">#F4F4F4</span></span></span></th>
+                <td><span class="ds-pt ds-c-well ds-tx-ink"><b>Aa</b><span>17.0:1</span></span></td><td><span class="ds-pt ds-c-well ds-tx-ink2"><b>Aa</b><span>8.9:1</span></span></td><td><span class="ds-pt ds-c-well ds-tx-ink3"><b>Aa</b><span>5.9:1</span></span></td><td><span class="ds-pt ds-c-well ds-tx-late"><b>Aa</b><span>5.9:1</span></span></td><td class="ds-no">Not used, 1.1:1</td><td class="ds-no">Not used</td></tr>
+              <tr><th scope="row"><span class="ds-pt__h"><span class="ds-pt__sw ds-c-well2"></span><span>Well 2<span class="ds-mono">#EBEBEB</span></span></span></th>
+                <td><span class="ds-pt ds-c-well2 ds-tx-ink"><b>Aa</b><span>15.7:1</span></span></td><td><span class="ds-pt ds-c-well2 ds-tx-ink2"><b>Aa</b><span>8.2:1</span></span></td><td><span class="ds-pt ds-c-well2 ds-tx-ink3"><b>Aa</b><span>5.4:1</span></span></td><td><span class="ds-pt ds-c-well2 ds-tx-late"><b>Aa</b><span>5.5:1</span></span></td><td class="ds-no">Not used, 1.2:1</td><td class="ds-no">Not used</td></tr>
+              <tr><th scope="row"><span class="ds-pt__h"><span class="ds-pt__sw ds-c-lime"></span><span>Lime<span class="ds-mono">#E3FE01</span></span></span></th>
+                <td><span class="ds-pt ds-c-lime ds-tx-ink"><b>Aa</b><span>16.5:1</span></span></td><td class="ds-no">Not used: black text only</td><td class="ds-no">Not used: black text only</td><td class="ds-no">Not used</td><td class="ds-no">Not used, 1.1:1</td><td class="ds-no">Not used</td></tr>
+              <tr><th scope="row"><span class="ds-pt__h"><span class="ds-pt__sw ds-c-ink"></span><span>Ink<span class="ds-mono">#121212</span></span></span></th>
+                <td class="ds-no">Not used</td><td class="ds-no">Not used, 1.9:1</td><td class="ds-no">Not used, 2.9:1</td><td class="ds-no">Not used, 2.9:1</td><td><span class="ds-pt ds-c-ink ds-tx-white"><b>Aa</b><span>18.7:1</span></span></td><td><span class="ds-pt ds-c-ink ds-tx-w72"><b>Aa</b><span>9.9:1</span></span></td></tr>
+              <tr><th scope="row"><span class="ds-pt__h"><span class="ds-pt__sw ds-c-late"></span><span>Late<span class="ds-mono">#B3261E</span></span></span></th>
+                <td class="ds-no">Not used, 2.9:1</td><td class="ds-no">Not used</td><td class="ds-no">Not used</td><td class="ds-no">Not used</td><td><span class="ds-pt ds-c-late ds-tx-white"><b>Aa</b><span>6.5:1</span></span></td><td class="ds-no">Not used</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ds-cap ds-after">Lime as an icon on ink is 16.5:1. White at 80% on ink (12.1:1) marks the weekday on the selected day chip of Home's side panel.</p>
+      </section>
+
+            <section class="ds-sec" id="type" aria-labelledby="type-t">
+        <h2 class="bk-h2" id="type-t">Type</h2>
+        <p class="bk-why">Figtree at 400, 500 and 600, tabular figures everywhere. Each sample is drawn with the class it names, so it follows the page; 17/24, which lives only in sheets and the menu, is drawn with its values.</p>
+        <ul class="ds-type">
+          <li class="ds-type__h" aria-hidden="true"><p>Sample</p><p>Size</p><p>Weight</p><p>Tracking</p><p>Used for</p></li>
+          <li><div class="ds-type__s"><p class="bk-title">Bookings</p></div><p class="ds-type__m">32/40</p><p class="ds-type__m">600</p><p class="ds-type__m">-0.02em</p><div class="ds-type__u"><p class="ds-type__r">Page title</p><p class="ds-cls"><span class="ds-nw">.bk-title</span></p><p class="ds-cap">Bookings, Table pattern, this page; 26/32 on a phone</p></div></li>
+          <li><div class="ds-type__s"><p class="sr-title">7 stays in all destinations</p></div><p class="ds-type__m">28/36</p><p class="ds-type__m">600</p><p class="ds-type__m">-0.02em</p><div class="ds-type__u"><p class="ds-type__r">Results title</p><p class="ds-cls"><span class="ds-nw">.sr-title</span></p><p class="ds-cap">Stays; 22/28 and -0.015em on a phone. Size 28 also sets the builder total (28/34) and the amount due on Home (28/32)</p></div></li>
+          <li><div class="ds-type__s"><p class="lede">Good evening, Vanilla</p></div><p class="ds-type__m">26/32</p><p class="ds-type__m">600</p><p class="ds-type__m">-0.018em</p><div class="ds-type__u"><p class="ds-type__r">Greeting and big prices</p><p class="ds-cls"><span class="ds-nw">.lede</span>, <span class="ds-nw">.trip__amt</span>, <span class="ds-nw">.tile__amt</span>, <span class="ds-nw">.sr-amt</span></p><p class="ds-cap">The prices track -0.02em</p></div></li>
+          <li><div class="ds-type__s"><p class="say">Needs you</p></div><p class="ds-type__m">22/28</p><p class="ds-type__m">600</p><p class="ds-type__m">-0.015em</p><div class="ds-type__u"><p class="ds-type__r">Section title</p><p class="ds-cls"><span class="ds-nw">.say</span>, <span class="ds-nw">.bk-h2</span>, <span class="ds-nw">.qb-step__t</span>, <span class="ds-nw">.qb-name</span></p><p class="ds-cap">On a phone also the money on Home's due cards, Stays' cards and Bookings' cards (<span class="ds-nw">.due__amt</span>, <span class="ds-nw">.sr-amt</span>, <span class="ds-nw">.bk-amt</span>)</p></div></li>
+          <li><div class="ds-type__s"><p class="sr-cmp__t">Compare hotels</p></div><p class="ds-type__m">20/26</p><p class="ds-type__m">600</p><p class="ds-type__m">-0.012em</p><div class="ds-type__u"><p class="ds-type__r">Panel and dialog title</p><p class="ds-cls"><span class="ds-nw">.panel__t</span>, <span class="ds-nw">.sr-cmp__t</span>, <span class="ds-nw">.qb-drawer__t</span></p><p class="ds-cap">17/24 on a phone (<span class="ds-nw">.panel__t</span>, <span class="ds-nw">.sr-cmp__t</span>)</p></div></li>
+          <li><div class="ds-type__s"><p class="bk-gname">Being confirmed</p></div><p class="ds-type__m">18/24</p><p class="ds-type__m">600</p><p class="ds-type__m">-0.01em</p><div class="ds-type__u"><p class="ds-type__r">Card name, large; field value; card price</p><p class="ds-cls"><span class="ds-nw">.bk-gname</span>, <span class="ds-nw">.sr-name</span>, <span class="ds-nw">.qb-hotel__name</span>, <span class="ds-nw">.trip__t</span>, <span class="ds-nw">.f__v</span>, <span class="ds-nw">.amt</span></p><p class="ds-cap"><span class="ds-nw">.f__v</span> has no tracking</p></div></li>
+          <li><div class="ds-type__s"><p class="ds-t17">Filters</p></div><p class="ds-type__m">17/24</p><p class="ds-type__m">600</p><p class="ds-type__m">-0.01em</p><div class="ds-type__u"><p class="ds-type__r">Sheet title and menu rows</p><p class="ds-cls"><span class="ds-nw">.sheet__title</span>, <span class="ds-nw">.msheet__i</span></p><p class="ds-cap">Tablet and phone: the menu rows from 1023 down, the sheet titles on a phone</p></div></li>
+          <li><div class="ds-type__s"><p class="stay__t">Adaaran Prestige Vadoo</p></div><p class="ds-type__m">16/22</p><p class="ds-type__m">600</p><p class="ds-type__m">0</p><div class="ds-type__u"><p class="ds-type__r">Card name; CTA label</p><p class="ds-cls"><span class="ds-nw">.rv__t</span>, <span class="ds-nw">.stay__t</span>, <span class="ds-nw">.ex__t</span>, <span class="ds-nw">.bk-trip__name</span>, <span class="ds-nw">.qb-leg__route</span>, <span class="ds-nw">.cta</span>, <span class="ds-nw">.go</span></p><p class="ds-cap">-0.005em on <span class="ds-nw">.ex__t</span></p></div></li>
+          <li><div class="ds-type__s"><p>Trips you have booked, what each supplier has confirmed, and what you owe Aadha.</p></div><p class="ds-type__m">15/22</p><p class="ds-type__m">400</p><p class="ds-type__m">0</p><div class="ds-type__u"><p class="ds-type__r">Body</p><p class="ds-cls"><span class="ds-nw">body</span>, <span class="ds-nw">.bk-lede</span>, <span class="ds-nw">.trip__txt</span>, <span class="ds-nw">.bk-opts li</span></p><p class="ds-cap">500 in the nav and the tabs (<span class="ds-nw">.nav a</span>, <span class="ds-nw">.search__tabs button</span>, <span class="ds-nw">.sr-kinds a</span>)</p></div></li>
+          <li><div class="ds-type__s"><button class="bk-btn" type="button">Open trip</button></div><p class="ds-type__m">15/22</p><p class="ds-type__m">600</p><p class="ds-type__m">0</p><div class="ds-type__u"><p class="ds-type__r">Button</p><p class="ds-cls"><span class="ds-nw">.bk-btn</span>, <span class="ds-nw">.sr-btn</span>, <span class="ds-nw">.qb-btn</span></p><p class="ds-cap">40 tall; 14/20 at 36 and inside a table row</p></div></li>
+          <li><div class="ds-type__s"><p class="bk-trip__line">Atmosphere Kanifushi Maldives</p></div><p class="ds-type__m">14/20</p><p class="ds-type__m">400</p><p class="ds-type__m">0</p><div class="ds-type__u"><p class="ds-type__r">Secondary</p><p class="ds-cls"><span class="ds-nw">.rv__pl</span>, <span class="ds-nw">.stay__m</span>, <span class="ds-nw">.sr-place</span>, <span class="ds-nw">.bk-trip__line</span>, <span class="ds-nw">.sr-opt__l</span></p><p class="ds-cap">600 in text buttons (.qb-tlink, .sr-link)</p></div></li>
+          <li><div class="ds-type__s"><p class="bk-s3">T-EH4CYU, Q-DVDJRV-1</p></div><p class="ds-type__m">13/18</p><p class="ds-type__m">400</p><p class="ds-type__m">0</p><div class="ds-type__u"><p class="ds-type__r">Meta</p><p class="ds-cls"><span class="ds-nw">.bk-s3</span>, <span class="ds-nw">.sr-per</span>, <span class="ds-nw">.qb-help</span>, <span class="ds-nw">.due__meta</span></p></div></li>
+          <li><div class="ds-type__s"><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-card"/></svg>To pay</span></div><p class="ds-type__m">13/18</p><p class="ds-type__m">600</p><p class="ds-type__m">0</p><div class="ds-type__u"><p class="ds-type__r">Chip</p><p class="ds-cls"><span class="ds-nw">.bk-chip</span>, <span class="ds-nw">.sr-save</span>, <span class="ds-nw">.qb-chip</span></p><p class="ds-cap">500 in the fact chips (.sr-facts)</p></div></li>
+          <li><div class="ds-type__s"><p class="f__l"><span>Guest nationality</span></p></div><p class="ds-type__m">13/16</p><p class="ds-type__m">500</p><p class="ds-type__m">0</p><div class="ds-type__u"><p class="ds-type__r">Field label in a search tile</p><p class="ds-cls"><span class="ds-nw">.f__l</span>, <span class="ds-nw">.f__h</span></p><p class="ds-cap">The hint at 400</p></div></li>
+          <li><div class="ds-type__s"><p class="qb-eyebrow">Quotation Q-99D4YM-1</p></div><p class="ds-type__m">12/16</p><p class="ds-type__m">600</p><p class="ds-type__m">0</p><div class="ds-type__u"><p class="ds-type__r">Eyebrow, column head, tag</p><p class="ds-cls"><span class="ds-nw">.qb-eyebrow</span>, <span class="ds-nw">.bk-table thead th</span>, <span class="ds-nw">.qb-tag</span></p><p class="ds-cap">Price labels at 500 (.rv__price span)</p></div></li>
+        </ul>
+
+        <h3 class="bk-h3 ds-h3">Tabular figures</h3>
+        <div class="ds-tnum">
+          <div class="ds-tnum__col"><p class="ds-tnum__l">Tabular, as drawn</p><p class="ds-tnum__v">$7,108</p><p class="ds-tnum__v">$1,111</p></div>
+          <div class="ds-tnum__col ds-tnum__col--prop"><p class="ds-tnum__l">Proportional, not used</p><p class="ds-tnum__v">$7,108</p><p class="ds-tnum__v">$1,111</p></div>
+          <div class="ds-tnum__txt">
+            <p class="ds-tnum__rule">Every number is tabular.</p>
+            <p class="ds-cap">body sets font-variant-numeric: tabular-nums, so money, dates and counts line up in a column and keep their width when they change. In the proportional column the narrow ones of $1,111 pull its digits out of line.</p>
+          </div>
+        </div>
+      </section>
+
+            <section class="ds-sec" id="spacing" aria-labelledby="spacing-t">
+        <h2 class="bk-h2" id="spacing-t">Spacing</h2>
+        <p class="bk-why">A 4 and 8 grid. The one spacing variable is --pad (8), the inset of every panel and card. Off the grid: 2 between stacked lines, 6 between an icon and its word, control paddings of 6, 10 and 14 (tags, chips, fields and tabs), and 15, 11 and 13 on Bookings' bordered buttons (16, 12 and 14 counting the 1 px border). The Notes list them.</p>
+        <ul class="ds-space">
+          <li><span class="ds-space__v">4</span><span class="ds-space__bar" style="--w:4px"></span><span class="ds-space__n">Stack</span><span class="ds-space__u">A label over its value (.f__v), a name over its place, the inset of a segmented track, the gap between tabs and nav items</span></li>
+          <li><span class="ds-space__v">8</span><span class="ds-space__bar" style="--w:8px"></span><span class="ds-space__n">Inset</span><span class="ds-space__u">--pad: the inset of the search panel, wells, cards and tiles; the gap between field tiles and between buttons in a row</span></li>
+          <li><span class="ds-space__v">12</span><span class="ds-space__bar" style="--w:12px"></span><span class="ds-space__n">Row</span><span class="ds-space__u">Above and below a hairline in a price row, the toolbar's gap, the gap of sideways rows and stacked cards on a phone</span></li>
+          <li><span class="ds-space__v">16</span><span class="ds-space__bar" style="--w:16px"></span><span class="ds-space__n">Card</span><span class="ds-space__u">Between cards in a grid or list, text inside a tile (padding 16), the leg rows of a transfer card</span></li>
+          <li><span class="ds-space__v">20</span><span class="ds-space__bar" style="--w:20px"></span><span class="ds-space__n">Phone gutter</span><span class="ds-space__u">The wrap and sheet padding on a phone, the padding of the builder's trip and price cards, the sides of the filter well</span></li>
+          <li><span class="ds-space__v">24</span><span class="ds-space__bar" style="--w:24px"></span><span class="ds-space__n">Group</span><span class="ds-space__u">A section head to its content, between the two columns of Stays and the builder, the side padding of table rows</span></li>
+          <li><span class="ds-space__v">32</span><span class="ds-space__bar" style="--w:32px"></span><span class="ds-space__n">Block</span><span class="ds-space__u">Status tabs under the title, the drafts under the start block, the builder sheet's side padding</span></li>
+          <li><span class="ds-space__v">40</span><span class="ds-space__bar" style="--w:40px"></span><span class="ds-space__n">Gutter</span><span class="ds-space__u">The gutter at 1440, the header's gap, the search under the greeting, the results head under the search</span></li>
+          <li><span class="ds-space__v">48</span><span class="ds-space__bar" style="--w:48px"></span><span class="ds-space__n">Step</span><span class="ds-space__u">Between the builder's steps, between the applied tables, between sections on a phone</span></li>
+          <li><span class="ds-space__v">64</span><span class="ds-space__bar" style="--w:64px"></span><span class="ds-space__n">Section</span><span class="ds-space__u">Between sections on Home and Table pattern, the padding of an empty state, the footer's columns to its legal row</span></li>
+          <li><span class="ds-space__v">96</span><span class="ds-space__bar" style="--w:96px"></span><span class="ds-space__n">Page</span><span class="ds-space__u">The end of a page to the footer (main), the peek of the package slider, the sections of this page</span></li>
+        </ul>
+      </section>
+
+            <section class="ds-sec" id="radius" aria-labelledby="radius-t">
+        <h2 class="bk-h2" id="radius-t">Radius</h2>
+        <p class="bk-why">Five radii and the pill, nested by one rule. The variables are in home.css.</p>
+        <ul class="ds-rads">
+          <li class="ds-rad"><span class="ds-rad__s" style="--r:var(--r-card)"></span><p class="ds-rad__n">24</p><p class="ds-mono ds-sw__v">--r-card</p><p class="ds-rad__u">Cards and wells; photo tiles drawn flush; panels, dialogs, drawers and the top corners of a bottom sheet</p></li>
+          <li class="ds-rad"><span class="ds-rad__s" style="--r:var(--r-panel)"></span><p class="ds-rad__n">20</p><p class="ds-mono ds-sw__v">--r-panel</p><p class="ds-rad__u">The search panel, popovers and menus, compact rows, the totals bar, the collapsed search on a phone</p></li>
+          <li class="ds-rad"><span class="ds-rad__s" style="--r:var(--r-img)"></span><p class="ds-rad__n">16</p><p class="ds-mono ds-sw__v">--r-img</p><p class="ds-rad__u">Photos and white tiles inset 8 in a 24 card, cards in a well, the buttons at the inset of a card, the 52 bar buttons on a phone</p></li>
+          <li class="ds-rad"><span class="ds-rad__s" style="--r:var(--r-in)"></span><p class="ds-rad__n">12</p><p class="ds-mono ds-sw__v">--r-in</p><p class="ds-rad__u">Controls 36 to 44: buttons, inputs, selects, field tiles, the Search tile, nav items, menu rows</p></li>
+          <li class="ds-rad"><span class="ds-rad__s" style="--r:var(--r-sm)"></span><p class="ds-rad__n">8</p><p class="ds-mono ds-sw__v">--r-sm</p><p class="ds-rad__u">The tile CTA inset 8 in a 16 tile, chips and tags, segmented items inset 4 in a 12 track, thumbs</p></li>
+          <li class="ds-rad"><span class="ds-rad__s ds-rad__s--pill" style="--r:999px"></span><p class="ds-rad__n">999</p><p class="ds-mono ds-sw__v">pill</p><p class="ds-rad__u">Only controls up to 44 tall: tabs 40, avatars, counters, round buttons 28 to 44, filter chips 32, switches</p></li>
+        </ul>
+        <p class="ds-cap ds-after">Off the scale: 10 on Home's small buttons (.qbtn) and the Bookings trip photo from 1023 down, 6 on the 18 checkboxes, 4 on the focus ring of text links, 3 on the 6 px supplier bar.</p>
+
+        <div class="ds-cc">
+          <div class="ds-cc__out"><div class="ds-cc__in"><p class="ds-cc__f">inner = outer - inset</p><p class="ds-cc__n">16 = 24 - 8</p></div></div>
+          <ul class="ds-cc__legend">
+            <li><b>Outer 24</b><span>The card or well, --r-card</span></li>
+            <li><b>Inset 8</b><span>Its padding, --pad</span></li>
+            <li><b>Inner 16</b><span>The photo or tile inside, --r-img</span></li>
+            <li><b>Pills only on controls up to 44 px tall.</b><span>Two floating 48 buttons are the exception: Ask AI and the Quotation button on a phone.</span></li>
+          </ul>
+        </div>
+      </section>
+
+            <section class="ds-sec" id="elevation" aria-labelledby="elevation-t">
+        <h2 class="bk-h2" id="elevation-t">Elevation</h2>
+        <p class="bk-why">Shadows only on what floats over the page. A white card on white keeps a hairline (--line) instead of a shadow.</p>
+        <ul class="ds-els">
+          <li class="ds-el"><div class="ds-el__stage"><div class="ds-el__s ds-sh-search"></div></div><p class="ds-el__n">Search panel</p><p class="ds-cls">.search, home.css</p><pre class="ds-code ds-el__c">0 1px 2px rgba(0,0,0,.06),
+0 28px 56px -32px rgba(0,0,0,.28)</pre></li>
+          <li class="ds-el"><div class="ds-el__stage"><div class="ds-el__s ds-sh-pop"></div></div><p class="ds-el__n">Popover, Stays</p><p class="ds-cls"><span class="ds-nw">.sr-pop,</span> stays.css</p><pre class="ds-code ds-el__c">0 0 0 1px rgba(18,18,18,.08),
+0 4px 12px rgba(0,0,0,.06),
+0 24px 48px -12px rgba(0,0,0,.22)</pre></li>
+          <li class="ds-el"><div class="ds-el__stage"><div class="ds-el__s ds-sh-menu"></div></div><p class="ds-el__n">Menu, Bookings</p><p class="ds-cls"><span class="ds-nw">.bk-menu,</span> bookings.css</p><pre class="ds-code ds-el__c">0 0 0 1px rgba(18,18,18,.08),
+0 1px 2px rgba(0,0,0,.06),
+0 28px 56px -32px rgba(0,0,0,.28),
+0 12px 32px -16px rgba(0,0,0,.12)</pre></li>
+          <li class="ds-el"><div class="ds-el__stage"><div class="ds-el__s ds-sh-dialog"></div></div><p class="ds-el__n">Dialog and side panel</p><p class="ds-cls"><span class="ds-nw">.sr-cmp,</span> .panel</p><pre class="ds-code ds-el__c">0 1px 2px rgba(0,0,0,.06),
+0 32px 64px -24px rgba(0,0,0,.36)</pre></li>
+          <li class="ds-el"><div class="ds-el__stage ds-el__stage--end"><div class="ds-el__s ds-sh-sheet"></div></div><p class="ds-el__n">Side sheet, Quotation panel, drawer</p><p class="ds-cls"><span class="ds-nw">.qb-sheet,</span> <span class="ds-nw">.qb-panel</span> <span class="ds-nw">(.qb-drawer</span> at .2)</p><pre class="ds-code ds-el__c">-24px 0 64px rgba(18,18,18,.16)</pre></li>
+          <li class="ds-el"><div class="ds-el__stage ds-el__stage--foot"><div class="ds-el__s ds-sh-bottom"></div></div><p class="ds-el__n">Bottom and left sheet, phone</p><p class="ds-cls"><span class="ds-nw">.sheet--bottom,</span> <span class="ds-nw">.sheet--left,</span> home.css</p><pre class="ds-code ds-el__c">0 -12px 40px -16px rgba(0,0,0,.28)
+12px 0 40px -16px rgba(0,0,0,.28)</pre></li>
+          <li class="ds-el"><div class="ds-el__stage ds-el__stage--bar"><div class="ds-el__s ds-sh-bar"></div></div><p class="ds-el__n">Bottom bar, phone</p><p class="ds-cls"><span class="ds-nw">.sr-tray</span> (Stays), <span class="ds-nw">.bk-bulk</span> (Table pattern)</p><pre class="ds-code ds-el__c">0 -8px 24px -16px rgba(0,0,0,.2)</pre><p class="ds-cap">With a hairline (--line) on its top edge.</p></li>
+          <li class="ds-el"><div class="ds-el__stage"><div class="ds-el__s ds-sh-ssum"></div></div><p class="ds-el__n">Collapsed search, phone</p><p class="ds-cls">.intro .ssum, home.css</p><pre class="ds-code ds-el__c">0 1px 2px rgba(0,0,0,.06),
+0 20px 40px -28px rgba(0,0,0,.28)</pre><p class="ds-cap">Over Home's painting. On white (Stays) it keeps a hairline and 0 1px 2px rgba(0,0,0,.04).</p></li>
+          <li class="ds-el"><div class="ds-el__stage"><div class="ds-el__s ds-sh-toast"></div></div><p class="ds-el__n">Toast</p><p class="ds-cls"><span class="ds-nw">.qb-toast,</span> quote.css</p><pre class="ds-code ds-el__c">0 16px 32px -12px rgba(0,0,0,.45)</pre></li>
+          <li class="ds-el"><div class="ds-el__stage"><div class="ds-el__s ds-sh-float"></div></div><p class="ds-el__n">Floating button</p><p class="ds-cls">.askai, the Quotation button on a phone</p><pre class="ds-code ds-el__c">0 14px 30px -14px rgba(0,0,0,.55)</pre></li>
+        </ul>
+      </section>
+
+            <section class="ds-sec" id="breakpoints" aria-labelledby="breakpoints-t">
+        <h2 class="bk-h2" id="breakpoints-t">Breakpoints</h2>
+        <p class="bk-why">One set for the whole portal, written once in home.css. Desktop is the design target; the phone is designed at 390 and checked at 375 and 430.</p>
+        <div class="ds-bps" role="table" aria-label="Breakpoints">
+          <div class="ds-bp ds-bp--head" role="row"><p role="columnheader">Name</p><p role="columnheader">Width</p><p role="columnheader">Content and gutter</p><p role="columnheader">What changes</p></div>
+          <div class="ds-bp" role="row"><p class="ds-bp__n" role="rowheader">Desktop</p><p class="ds-mono" role="cell">1280 and up</p><p role="cell">1200 with a 40 gutter at 1440; 1168 with a 56 gutter from 1360 down, so 1280 keeps 24 clear of the Quotation tab</p><p role="cell">The design target: 1440 x 900 and 1280 x 800. Header 76 with the nav; the Quotation tab on the right edge.</p></div>
+          <div class="ds-bp" role="row"><p class="ds-bp__n" role="rowheader">Laptop</p><p class="ds-mono" role="cell">1024 to 1279</p><p role="cell">Gutter 56 down to 1121, 40 from 1120</p><p role="cell">The desktop layout shrinking. From 1120 down the nav leaves the header, but the burger only comes at 1023, so from 1024 to 1120 the header has neither (see Notes). The search fields go three to a row with Search under them, card rows two to a row, Stays' filters sit above the list, the builder stacks, tables scroll inside their cards.</p></div>
+          <div class="ds-bp" role="row"><p class="ds-bp__n" role="rowheader">Tablet</p><p class="ds-mono" role="cell">768 to 1023</p><p role="cell">Gutter 40</p><p role="cell">Not designed, must not break: the burger and the menu sheet (shell.js), the search fields two to a row with the destination across, Bookings rows as cards, status tabs that snap.</p></div>
+          <div class="ds-bp" role="row"><p class="ds-bp__n" role="rowheader">Phone</p><p class="ds-mono" role="cell">767 and down</p><p role="cell">Gutter 20, header 64</p><p role="cell">The phone layer below, in the @media (max-width:767px) blocks at the end of each stylesheet and in shell.js.</p></div>
+        </div>
+
+        <h3 class="bk-h3 ds-h3">Phone</h3>
+        <p class="ds-p">The finished pages at 390. The same words, data and order as on a desktop; only layout, density and how panels open change.</p>
+        <ul class="ds-phones">
+          <li><figure class="ds-phone"><span class="ds-phone__img"><img src="img/system/phone-home.png" alt="Home on a phone: the header, the greeting over the painting, the folded search and Needs you" width="390" height="844" loading="lazy"></span><figcaption>Home</figcaption></figure></li>
+          <li><figure class="ds-phone"><span class="ds-phone__img"><img src="img/system/phone-stays.png" alt="Stays on a phone: the folded search, the results head, Filters and Sort, the first hotel card" width="390" height="844" loading="lazy"></span><figcaption>Stays</figcaption></figure></li>
+          <li><figure class="ds-phone"><span class="ds-phone__img"><img src="img/system/phone-bookings.png" alt="Bookings on a phone: the title, the status tabs, search and the filter row, the first trip as a card" width="390" height="844" loading="lazy"></span><figcaption>Bookings</figcaption></figure></li>
+          <li><figure class="ds-phone"><span class="ds-phone__img"><img src="img/system/phone-tables.png" alt="Table pattern on a phone: the anatomy of a row as a card with its numbered parts" width="390" height="844" loading="lazy"></span><figcaption>Table pattern</figcaption></figure></li>
+        </ul>
+        <ul class="ds-list">
+          <li><b>Header 64.</b> The burger 44, the logo (28 drawn, 44 to the touch), Messages 44 with its count, the avatar 40 drawn and 44 to the touch. The account's name stays the link's name, visually hidden.</li>
+          <li><b>The menu, from 1023 down.</b> A left sheet, min(320, 86vw): the nav rows 52 (17/24 600, the current one on the well), then under a hairline Messages, the account and Ask AI.</li>
+          <li><b>The search sheet.</b> The panel folds into one 64 target, "Where to?" over the current values. It opens a full sheet: the tabs 44, the lead line, the five fields as 64 tiles and a lime Search 52 on the bottom bar.</li>
+          <li><b>One sheet pattern.</b> Bottom, full and left sheets share one head, body and bar, and one controller (shell.js). See Overlays.</li>
+          <li><b>44 to the touch.</b> A control drawn smaller keeps a 44 target through an ::after with a negative inset, so the line does not move: tabs and filter buttons 40 (inset -2 0), the round + 32 (inset -6), clear buttons 28 (inset -8), text links (inset -11 -8).</li>
+          <li><b>Sideways rows.</b> Home's rows hold cards 78% wide, 12 apart, snapping and running to both screen edges. Bookings' status tabs and filter row fade their last 32 px while more is off to the right (.has-more, set by bookings.js).</li>
+          <li><b>One floating control.</b> The Quotation tab becomes an ink pill, 48 tall, 16 from the corner plus the safe area; Ask AI moves into the menu.</li>
+          <li><b>Type and fields.</b> Page titles 26/32 (Bookings, Home), 22/28 on Stays (<span class="ds-nw">.sr-title</span>); money 22/28 on Home's due cards, Stays' and Bookings' cards, while the package and panel prices stay 26/32 (<span class="ds-nw">.trip__amt</span>, <span class="ds-nw">.tile__amt</span>); body 15/22 at least; inputs at 16 px text, so iOS does not zoom. Breadcrumbs are hidden.</li>
+        </ul>
+      </section>
+
+            <section class="ds-sec" id="icons" aria-labelledby="icons-t">
+        <h2 class="bk-h2" id="icons-t">Icons</h2>
+        <p class="bk-why">One sprite, shared/icons.svg, 56 symbols. Shown here at 24.</p>
+        <ul class="ds-icons">
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-home"/></svg><span class="ds-mono">i-home</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-bed"/></svg><span class="ds-mono">i-bed</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-boat"/></svg><span class="ds-mono">i-boat</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-compass"/></svg><span class="ds-mono">i-compass</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-package"/></svg><span class="ds-mono">i-package</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-file"/></svg><span class="ds-mono">i-file</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calcheck"/></svg><span class="ds-mono">i-calcheck</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg><span class="ds-mono">i-calendar</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-mail"/></svg><span class="ds-mono">i-mail</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-bell"/></svg><span class="ds-mono">i-bell</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg><span class="ds-mono">i-search</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-upright"/></svg><span class="ds-mono">i-upright</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg><span class="ds-mono">i-plus</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-minus"/></svg><span class="ds-mono">i-minus</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg><span class="ds-mono">i-right</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-left"/></svg><span class="ds-mono">i-left</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg><span class="ds-mono">i-close</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg><span class="ds-mono">i-down</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg><span class="ds-mono">i-arrow</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg><span class="ds-mono">i-users</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-user"/></svg><span class="ds-mono">i-user</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-globe"/></svg><span class="ds-mono">i-globe</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-heart"/></svg><span class="ds-mono">i-heart</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-spark"/></svg><span class="ds-mono">i-spark</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg><span class="ds-mono">i-check</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-checkc"/></svg><span class="ds-mono">i-checkc</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-clock"/></svg><span class="ds-mono">i-clock</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-card"/></svg><span class="ds-mono">i-card</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-lock"/></svg><span class="ds-mono">i-lock</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-alert"/></svg><span class="ds-mono">i-alert</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-swap"/></svg><span class="ds-mono">i-swap</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-edit"/></svg><span class="ds-mono">i-edit</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-trash"/></svg><span class="ds-mono">i-trash</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plane"/></svg><span class="ds-mono">i-plane</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-pin"/></svg><span class="ds-mono">i-pin</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><span class="ds-mono">i-star</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-moon"/></svg><span class="ds-mono">i-moon</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-sun"/></svg><span class="ds-mono">i-sun</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-more"/></svg><span class="ds-mono">i-more</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-list"/></svg><span class="ds-mono">i-list</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-timeline"/></svg><span class="ds-mono">i-timeline</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-filter"/></svg><span class="ds-mono">i-filter</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-message"/></svg><span class="ds-mono">i-message</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-grid"/></svg><span class="ds-mono">i-grid</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-wallet"/></svg><span class="ds-mono">i-wallet</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-help"/></svg><span class="ds-mono">i-help</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-waves"/></svg><span class="ds-mono">i-waves</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg><span class="ds-mono">i-download</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-send"/></svg><span class="ds-mono">i-send</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-aadha"/></svg><span class="ds-mono">i-aadha</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-upload"/></svg><span class="ds-mono">i-upload</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-image"/></svg><span class="ds-mono">i-image</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-meal"/></svg><span class="ds-mono">i-meal</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-menu"/></svg><span class="ds-mono">i-menu</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-sort"/></svg><span class="ds-mono">i-sort</span></li>
+          <li><svg class="ic ic-24" aria-hidden="true"><use href="shared/icons.svg?v=5#i-copy"/></svg><span class="ds-mono">i-copy</span></li>
+        </ul>
+        <ul class="ds-list">
+          <li><b>Grid and stroke.</b> A 24 viewBox, drawn with a 1.6 stroke (.ic in home.css), round caps and joins, no fill. <span class="ds-nw">i-star</span>, <span class="ds-nw">i-more</span> and <span class="ds-nw">i-aadha</span> are filled shapes.</li>
+          <li><b>Sizes.</b> 16, 18, 20 (the default .ic) and 24, through <span class="ds-nw">.ic-16</span>, <span class="ds-nw">.ic-18</span> and <span class="ds-nw">.ic-24</span>. The colour is currentColor: ink 2 in controls, ink 3 beside meta, lime only on black.</li>
+          <li><b>Markup.</b> The icon is hidden from screen readers; the control around it carries the name.
+<pre class="ds-code ds-snip">&lt;svg class="ic ic-16" aria-hidden="true"&gt;
+  &lt;use href=&quot;shared/<wbr>icons.svg?v=5#i-name&quot;/&gt;
+&lt;/svg&gt;</pre></li>
+        </ul>
+      </section>
+
+            <section class="ds-sec" id="buttons" aria-labelledby="buttons-t">
+        <h2 class="bk-h2" id="buttons-t">Buttons</h2>
+        <p class="bk-why">Lime for the one main action on a screen, black for the primary of a card or a row, white for everything else. The states below are drawn with demo classes that copy each button's own hover, focus and pressed rules.</p>
+
+                <div class="ds-kind ds-desk">
+          <div class="ds-kind__head"><h3 class="bk-h3">Lime primary</h3><p class="ds-cls"><span class="ds-nw">.qb-send,</span> <span class="ds-nw">.qb-dl,</span> .go</p></div>
+          <p class="ds-p">Check and send and Download PDF: 44 tall, radius 12, ink 15/20 600 on lime, icon 18; hover takes the lime hover (#D7F000). Disabled turns the well with ink 3. The Search tile is the same lime at 136 x 84 in the search panel (drawn in Colour) and 52 on the phone's search sheet.</p>
+          <div class="ds-states">
+            <div class="ds-state"><button class="qb-send" type="button"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-send"/></svg>Check and send</button><p class="ds-state__l">Default</p></div>
+            <div class="ds-state" inert><button class="qb-send" type="button" aria-disabled="true"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-send"/></svg>Check and send</button><p class="ds-state__l">Disabled</p></div>
+          </div>
+          <p class="ds-cap ds-after">Focus and pressed are drawn once, on the black primary below: every button takes the same focus ring (<span class="ds-nw">a:focus-visible</span>, <span class="ds-nw">button:focus-visible</span> in home.css), and the lime and black primaries both press to .98.</p>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Black primary</h3><p class="ds-cls">.cta</p></div>
+          <p class="ds-p">48 tall, radius 8 at the inset of a 16 tile, white 16/22 600. The icon is lime on black, and white where the button repeats down a list (Stays' Choose a room, <span class="ds-nw">.sr-act .cta .ic</span>). At the inset of a 24 panel or card it takes 16: the panel's foot, and Stays' Choose a room at 44 (48 on a phone), whose arrow moves 3 to the right on hover. No disabled style.</p>
+          <div class="ds-states">
+            <div class="ds-state"><button class="cta" type="button"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg>Add to quotation</button><p class="ds-state__l">Default, the icon lime</p></div>
+          </div>
+          <div class="ds-states">
+            <div class="ds-state"><div class="sr-act ds-sract"><a class="cta" href="#">Choose a room<svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a></div><p class="ds-state__l">In a list, <span class="ds-nw">.sr-act .cta</span></p></div>
+            <div class="ds-state" inert><div class="sr-act ds-sract"><a class="cta is-hover" href="#">Choose a room<svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a></div><p class="ds-state__l">Hover</p></div>
+            <div class="ds-state" inert><div class="sr-act ds-sract"><a class="cta is-focus" href="#">Choose a room<svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a></div><p class="ds-state__l">Focus</p></div>
+            <div class="ds-state" inert><div class="sr-act ds-sract"><a class="cta is-press" href="#">Choose a room<svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a></div><p class="ds-state__l">Pressed, scale .98</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Black and white, 40</h3><p class="ds-cls"><span class="ds-nw">.bk-btn,</span> <span class="ds-nw">.bk-btn--ink</span> (also <span class="ds-nw">.sr-btn,</span> <span class="ds-nw">.qb-btn)</span></p></div>
+          <p class="ds-p">40 tall, radius 12, 15/22 600, a hairline; the icon 16, 8 from the word. Black is the one primary of a row; every other action is white. Disabled: <span class="ds-nw">.bk-btn</span> and <span class="ds-nw">.sr-btn</span> at 40% opacity; <span class="ds-nw">.qb-btn</span> stays white with ink 3 text, and <span class="ds-nw">.qb-btn--ink</span> takes the well with ink 3.</p>
+          <div class="ds-states">
+            <div class="ds-state"><button class="bk-btn bk-btn--ink" type="button">Open trip</button><p class="ds-state__l">Default</p></div>
+            <div class="ds-state" inert><button class="bk-btn bk-btn--ink is-hover" type="button">Open trip</button><p class="ds-state__l">Hover</p></div>
+            <div class="ds-state" inert><button class="bk-btn bk-btn--ink is-focus" type="button">Open trip</button><p class="ds-state__l">Focus</p></div>
+            <div class="ds-state" inert><button class="bk-btn bk-btn--ink is-press" type="button">Open trip</button><p class="ds-state__l">Pressed</p></div>
+            <div class="ds-state" inert><button class="bk-btn bk-btn--ink" type="button" aria-disabled="true">Open trip</button><p class="ds-state__l">Disabled</p></div>
+          </div>
+          <div class="ds-states">
+            <div class="ds-state"><button class="bk-btn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Vouchers</button><p class="ds-state__l">Default</p></div>
+            <div class="ds-state" inert><button class="bk-btn is-hover" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Vouchers</button><p class="ds-state__l">Hover</p></div>
+            <div class="ds-state" inert><button class="bk-btn is-focus" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Vouchers</button><p class="ds-state__l">Focus</p></div>
+            <div class="ds-state" inert><button class="bk-btn is-press" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Vouchers</button><p class="ds-state__l">Pressed</p></div>
+            <div class="ds-state" inert><button class="bk-btn" type="button" aria-disabled="true"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Vouchers</button><p class="ds-state__l">Disabled</p></div>
+          </div>
+          <div class="ds-states">
+            <div class="ds-state"><button class="cta cta--soft" type="button"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-mail"/></svg>Email</button><p class="ds-state__l">Soft, <span class="ds-nw">.cta--soft</span></p></div>
+            <div class="ds-state" inert><button class="cta cta--soft is-hover" type="button"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-mail"/></svg>Email</button><p class="ds-state__l">Hover</p></div>
+            <div class="ds-state"><button class="qbtn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Proforma</button><p class="ds-state__l">Small, .qbtn, 36</p></div>
+            <div class="ds-state" inert><button class="qbtn is-hover" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Proforma</button><p class="ds-state__l">Hover</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Text buttons</h3><p class="ds-cls"><span class="ds-nw">.qb-tlink,</span> .more, <span class="ds-nw">.sr-link,</span> <span class="ds-nw">.bk-link</span></p></div>
+          <p class="ds-p">14/20 600: <span class="ds-nw">.qb-tlink</span> and <span class="ds-nw">.sr-link</span> in ink 2, <span class="ds-nw">.bk-link</span> in ink; <span class="ds-nw">.more</span> is 15/22 600 ink with an arrow. Hover: ink and an underline 3 below (4 on <span class="ds-nw">.more</span>), and an arrow moves 3 to the right. Only <span class="ds-nw">.qb-tlink</span> keeps a 32 target on a desktop; the others are as tall as their line (20 to 22). On a phone <span class="ds-nw">.more</span> takes 44 through an ::after (inset -11 -8), and <span class="ds-nw">.sr-link</span> and <span class="ds-nw">.bk-link</span> are 44 where they act (Stays' filter sheet and compare tray, Compare's columns, the tables of Table pattern).</p>
+          <div class="ds-states">
+            <div class="ds-state ds-desk"><button class="qb-tlink" type="button">See details</button><p class="ds-state__l">Default</p></div>
+            <div class="ds-state ds-desk" inert><button class="qb-tlink is-hover" type="button">See details</button><p class="ds-state__l">Hover</p></div>
+            <div class="ds-state ds-desk" inert><button class="qb-tlink is-focus" type="button">See details</button><p class="ds-state__l">Focus</p></div>
+            <div class="ds-state"><a class="more" href="#">See all stays<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a><p class="ds-state__l">Link, .more</p></div>
+            <div class="ds-state" inert><a class="more is-hover" href="#">See all stays<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a><p class="ds-state__l">Hover</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Destructive</h3><p class="ds-cls"><span class="ds-nw">.qb-tlink--late,</span> <span class="ds-nw">.bk-tbtn,</span> <span class="ds-nw">.qb-btn--late</span></p></div>
+          <p class="ds-p">Late text for Remove and Delete; the filled late button only answers a question asked in place ("Delete this draft?"). Hover darkens the late text and fill to #931F19; the row button .bk-tbtn takes the well and an underline instead.</p>
+          <div class="ds-states">
+            <div class="ds-state ds-desk"><button class="qb-tlink qb-tlink--late" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-trash"/></svg>Remove hotel</button><p class="ds-state__l">Default</p></div>
+            <div class="ds-state ds-desk" inert><button class="qb-tlink qb-tlink--late is-hover" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-trash"/></svg>Remove hotel</button><p class="ds-state__l">Hover</p></div>
+            <div class="ds-state"><button class="bk-tbtn" type="button">Remove access</button><p class="ds-state__l">Row button, <span class="ds-nw">.bk-tbtn</span></p></div>
+            <div class="ds-state" inert><button class="bk-tbtn is-hover" type="button">Remove access</button><p class="ds-state__l">Hover</p></div>
+            <div class="ds-state ds-desk"><button class="qb-btn qb-btn--36 qb-btn--late" type="button">Delete draft</button><p class="ds-state__l">Filled, 36</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Round icon buttons</h3><p class="ds-cls">.rbtn, .xbtn, .sbtn, <span class="ds-nw">.sr-sbtn,</span> <span class="ds-nw">.qb-nbtn,</span> .add, <span class="ds-nw">.qb-mini</span></p></div>
+          <p class="ds-p">A pill under 44. On white, <span class="ds-nw">.rbtn</span> and <span class="ds-nw">.xbtn</span> take the well and the well 2 on hover. On a grey tile, <span class="ds-nw">.sbtn</span>, <span class="ds-nw">.sr-sbtn</span> and <span class="ds-nw">.qb-nbtn</span> are white and take a hairline ring (rule) on hover. On a photo, <span class="ds-nw">.add</span> is white with a fixed ink ring at 12% and turns ink with a white icon on hover. The builder's <span class="ds-nw">.qb-mini</span> buttons have no fill and take the well on hover. Pressed: .94 (<span class="ds-nw">.rbtn</span>, <span class="ds-nw">.sbtn</span>, <span class="ds-nw">.sr-sbtn</span>, <span class="ds-nw">.qb-nbtn</span>, <span class="ds-nw">.qb-mini</span>), .98 (<span class="ds-nw">.xbtn</span>, <span class="ds-nw">.add</span>). Disabled: 40% opacity. On a phone <span class="ds-nw">.rbtn</span> and <span class="ds-nw">.sbtn</span> are 44, <span class="ds-nw">.xbtn</span> is 44 as the close of a sheet, <span class="ds-nw">.sr-sbtn</span> 44 in the guests sheet, and <span class="ds-nw">.add</span> keeps 32 drawn with 44 to the touch.</p>
+          <div class="ds-states">
+            <div class="ds-state"><button class="rbtn" type="button" aria-label="Next package"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg></button><p class="ds-state__l">Default</p></div>
+            <div class="ds-state" inert><button class="rbtn is-hover" type="button" aria-label="Next package"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg></button><p class="ds-state__l">Hover</p></div>
+            <div class="ds-state" inert><button class="rbtn is-focus" type="button" aria-label="Next package"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg></button><p class="ds-state__l">Focus</p></div>
+            <div class="ds-state" inert><button class="rbtn is-press" type="button" aria-label="Next package"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg></button><p class="ds-state__l">Pressed, scale .94</p></div>
+            <div class="ds-state" inert><button class="rbtn" type="button" aria-label="Previous package" aria-disabled="true"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-left"/></svg></button><p class="ds-state__l">Disabled</p></div>
+          </div>
+          <div class="ds-rbs">
+            <div class="ds-rb"><button class="rbtn" type="button" aria-label="Hide the quotation"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg></button><p class="ds-state__l">40 (44 on a phone), .rbtn</p></div>
+            <div class="ds-rb"><button class="xbtn ds-static" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button><p class="ds-state__l">40, .xbtn</p></div>
+            <div class="ds-rb"><span class="ds-tile"><button class="sbtn" type="button" aria-label="One adult more"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg></button></span><p class="ds-state__l">40 (44 on a phone), .sbtn</p></div>
+            <div class="ds-rb"><span class="ds-tile"><button class="sr-sbtn" type="button" aria-label="One room more"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg></button></span><p class="ds-state__l">36, <span class="ds-nw">.sr-sbtn</span></p></div>
+            <div class="ds-rb ds-desk"><span class="ds-tile"><button class="qb-nbtn" type="button" aria-label="One child more"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg></button></span><p class="ds-state__l">32, <span class="ds-nw">.qb-nbtn</span></p></div>
+            <div class="ds-rb"><span class="ds-photo"><img src="img/acts/dolphin.jpg" alt="" width="960" height="540" loading="lazy"><button class="add" type="button" aria-label="Add Dolphin Sunset Cruise to the quotation"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg></button></span><p class="ds-state__l">32 on a photo, .add</p></div>
+            <div class="ds-rb ds-desk"><div class="qb-mini" role="group" aria-label="Guests for this request"><button type="button" aria-label="One guest fewer" aria-disabled="true"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-minus"/></svg></button><span class="qb-mini__v">1</span><button type="button" aria-label="One guest more"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg></button></div><p class="ds-state__l">28 in a 36 box, <span class="ds-nw">.qb-mini</span></p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Sizes</h3><p class="ds-cls">52, 48, 44, 40, 36, 32</p></div>
+          <p class="ds-p">52: the bar buttons of phone sheets (<span class="ds-nw">.sheet__cta</span>, Search on the search sheet) and Bookings' Quotations to book on a phone. 48: <span class="ds-nw">.cta</span>, <span class="ds-nw">.tbtn</span>. 44: Check and send, Download PDF, Quotations to book, Stays' Choose a room. 40: the white and black buttons and the round ones. 36: <span class="ds-nw">.qbtn</span>, <span class="ds-nw">.qb-btn--36</span>, <span class="ds-nw">.sr-sbtn</span>. 32: the Compare toggle and the filter pills. On a phone the finished pages grow their small controls: <span class="ds-nw">.rbtn</span> and <span class="ds-nw">.sbtn</span> 44, the Compare toggle 40, the active filter pills 36, Home's Proforma and Upload slip 44, Bookings' row buttons 44, Stays' Choose a room 48.</p>
+          <div class="ds-states ds-states--sizes">
+            <div class="ds-state"><button class="cta ds-52" type="button">Show 7 stays</button><p class="ds-state__l">52, <span class="ds-nw">.sheet__cta</span></p></div>
+            <div class="ds-state"><button class="cta" type="button">Price for my dates<svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></button><p class="ds-state__l">48</p></div>
+            <div class="ds-state"><button class="bk-btn bk-btn--lg" type="button"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-checkc"/></svg>Quotations to book<span class="bk-num">0</span></button><p class="ds-state__l">44 (52 on a phone)</p></div>
+            <div class="ds-state"><button class="bk-btn" type="button">Open trip</button><p class="ds-state__l">40</p></div>
+            <div class="ds-state ds-desk"><button class="qb-btn qb-btn--36" type="button">Change</button><p class="ds-state__l">36</p></div>
+            <div class="ds-state"><button class="sr-ctog" type="button" aria-pressed="false"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg>Compare</button><p class="ds-state__l">32 (40 on a phone)</p></div>
+          </div>
+        </div>
+      </section>
+
+            <section class="ds-sec" id="inputs" aria-labelledby="inputs-t">
+        <h2 class="bk-h2" id="inputs-t">Inputs</h2>
+        <p class="bk-why">White fields with a hairline on white, grey tiles where a field sits in a panel. Focus turns the border ink with a 1 px ink ring (2 px inset on grey tiles). Text inside is 15/22 (14/20 in the typed date and the 36 select), 16 px on a phone.</p>
+
+        <div class="ds-kind ds-desk">
+          <div class="ds-kind__head"><h3 class="bk-h3">Text field</h3><p class="ds-cls"><span class="ds-nw">.qb-in,</span> <span class="ds-nw">.qb-field__l,</span> <span class="ds-nw">.qb-help</span></p></div>
+          <p class="ds-p">44 tall, radius 12; the label 12/16 ink 3, 4 above. Error: the line under the fields turns late with the alert. No disabled style on the pages.</p>
+          <div class="ds-states">
+            <div class="ds-state ds-w240"><label class="qb-field"><span class="qb-field__l">Your trip ID</span><input class="qb-in" type="text" placeholder="From your CRM" autocomplete="off"></label><p class="ds-state__l">Empty</p></div>
+            <div class="ds-state ds-w240"><label class="qb-field"><span class="qb-field__l">Customer name</span><input class="qb-in" type="text" value="Silva 2" autocomplete="off"></label><p class="ds-state__l">Filled</p></div>
+            <div class="ds-state ds-w240" inert><label class="qb-field"><span class="qb-field__l">Customer name</span><input class="qb-in is-focus" type="text" value="Silva 2" autocomplete="off"></label><p class="ds-state__l">Focus</p></div>
+            <div class="ds-state ds-w240"><div><label class="qb-field"><span class="qb-field__l">Customer name</span><input class="qb-in" type="text" placeholder="e.g. Silva family" autocomplete="off"></label><p class="qb-help is-late"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-alert"/></svg><span>At least one. The name is needed before you download or book.</span></p></div><p class="ds-state__l">Error</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind ds-desk">
+          <div class="ds-kind__head"><h3 class="bk-h3">Select</h3><p class="ds-cls"><span class="ds-nw">.qb-select,</span> <span class="ds-nw">.qb-late</span></p></div>
+          <p class="ds-p">A native select drawn as the text field with a chevron 16 at 12 from the end. Not set yet, it shows its placeholder in ink 3 and the line under it says so in late: the nationality case.</p>
+          <div class="ds-states">
+            <div class="ds-state ds-w240"><div><p class="qb-grp__t">Guest nationality</p><span class="qb-select qb-select--full"><select required aria-label="Guest nationality, not set"><option value="" disabled selected hidden>Passport of the lead guest</option><option>India</option><option>Maldives</option></select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></span><p class="qb-help"><span class="qb-late"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-alert"/></svg>Not set yet.</span> It sets the price.</p></div><p class="ds-state__l">Empty, error</p></div>
+            <div class="ds-state ds-w240"><div><p class="qb-grp__t">Guest nationality</p><span class="qb-select qb-select--full"><select aria-label="Guest nationality"><option>India</option><option>Maldives</option></select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></span><p class="qb-help">It sets the price.</p></div><p class="ds-state__l">Filled</p></div>
+            <div class="ds-state ds-w240" inert><div><p class="qb-grp__t">Guest nationality</p><span class="qb-select qb-select--full"><select class="is-focus" aria-label="Guest nationality"><option>India</option><option>Maldives</option></select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></span><p class="qb-help">It sets the price.</p></div><p class="ds-state__l">Focus</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Search</h3><p class="ds-cls"><span class="ds-nw">.bk-search,</span> <span class="ds-nw">.sr-sbox,</span> <span class="ds-nw">.qb-search;</span> <span class="ds-nw">.bk-find</span> and <span class="ds-nw">.sr-qbox</span> in menus</p></div>
+          <p class="ds-p">White, a hairline, radius 12, the icon 18 in ink 3; the three boxes differ in size (see Notes). <span class="ds-nw">.bk-search</span>: 44 tall, the icon 10 before the text, 14 inset (8 and 12 on a phone). <span class="ds-nw">.sr-sbox</span>: 40, 8 before the text, 12 inset (6 at the end). <span class="ds-nw">.qb-search</span>: 44, 8 and 12. With text in it, Bookings' and Stays' boxes show a round clear button 28 at the end. Inside a menu or popover the box is a well tile instead (<span class="ds-nw">.bk-find</span>, <span class="ds-nw">.sr-qbox</span>: 44, 10, 14). On a phone the text is 16 px.</p>
+          <div class="ds-states">
+            <div class="ds-state ds-w400"><div class="bk-tool ds-tool"><div class="bk-search"><label class="bk-search__in"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg><span class="vh">Search bookings</span><input type="search" placeholder="Search customer, trip or quotation reference" autocomplete="off"></label></div></div><p class="ds-state__l">Empty</p></div>
+            <div class="ds-state ds-w400"><div class="bk-tool ds-tool"><div class="bk-search"><label class="bk-search__in"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg><span class="vh">Search bookings</span><input type="search" value="Silva" autocomplete="off"></label><button class="bk-search__x" type="button" aria-label="Clear the search"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button></div></div><p class="ds-state__l">Filled</p></div>
+            <div class="ds-state ds-w400" inert><div class="bk-tool ds-tool"><div class="bk-search is-focus"><label class="bk-search__in"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg><span class="vh">Search bookings</span><input type="search" value="Silva" autocomplete="off"></label><button class="bk-search__x" type="button" aria-label="Clear the search"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button></div></div><p class="ds-state__l">Focus</p></div>
+            <div class="ds-state ds-w240"><label class="bk-find"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg><span class="vh">Find a person</span><input type="text" placeholder="Find a person" autocomplete="off"></label><p class="ds-state__l">In a menu, .bk-find</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Date tiles</h3><p class="ds-cls">.f, <span class="ds-nw">.bk-date__f,</span> <span class="ds-nw">.qb-date</span></p></div>
+          <p class="ds-p">The search field tile: well, radius 12, the label 13/16 500 ink 3 with its icon, the value 18/24 600, the hint 13/16; open, it lifts to white with a ring. The typed date in a menu: a well tile 44 with a round calendar 28; a date that cannot be read rings it late. The builder's date: a white tile with a hairline.</p>
+          <div class="ds-states">
+            <div class="ds-state ds-w200"><button class="f" type="button"><span class="f__l"><span>Check-in</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></span><span class="f__v">17 Dec '26</span><span class="f__h">Thursday</span></button><p class="ds-state__l">Default</p></div>
+            <div class="ds-state ds-w200" inert><button class="f is-hover" type="button"><span class="f__l"><span>Check-in</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></span><span class="f__v">17 Dec '26</span><span class="f__h">Thursday</span></button><p class="ds-state__l">Hover</p></div>
+            <div class="ds-state ds-w200" inert><div class="sr-top"><button class="f" type="button" aria-expanded="true"><span class="f__l"><span>Check-out</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></span><span class="f__v">20 Dec '26</span><span class="f__h">Sunday · <strong>3 nights</strong></span></button></div><p class="ds-state__l">Open, .sr-top .f</p></div>
+          </div>
+          <div class="ds-states">
+            <div class="ds-state ds-w160"><div class="bk-date"><p class="bk-date__l">From</p><div class="bk-date__f"><input type="text" placeholder="Any date" autocomplete="off" aria-label="From"><button class="bk-date__pick" type="button" aria-label="Pick the From date on a calendar"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></button></div></div><p class="ds-state__l">Empty</p></div>
+            <div class="ds-state ds-w160"><div class="bk-date"><p class="bk-date__l">From</p><div class="bk-date__f"><input type="text" value="22 Dec 2026" autocomplete="off" aria-label="From"><button class="bk-date__pick" type="button" aria-label="Pick the From date on a calendar"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></button></div></div><p class="ds-state__l">Filled</p></div>
+            <div class="ds-state ds-w160" inert><div class="bk-date"><p class="bk-date__l">From</p><div class="bk-date__f is-focus"><input type="text" value="22 Dec 2026" autocomplete="off" aria-label="From"><button class="bk-date__pick" type="button" aria-label="Pick the From date on a calendar"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></button></div></div><p class="ds-state__l">Focus</p></div>
+            <div class="ds-state ds-w200"><div class="bk-date"><p class="bk-date__l">To</p><div class="bk-date__f"><input type="text" value="31 Feb" aria-invalid="true" autocomplete="off" aria-label="To"><button class="bk-date__pick" type="button" aria-label="Pick the To date on a calendar"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></button></div><p class="bk-date__err">Type a date like 22 Dec 2026</p></div><p class="ds-state__l">Error</p></div>
+            <div class="ds-state ds-w160 ds-desk"><button class="qb-date" type="button"><span class="qb-date__l">Check-in<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg></span><b>Wed 2 Dec 2026</b><span class="qb-date__h">from 14:00</span></button><p class="ds-state__l">Builder, .qb-date</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Steppers</h3><p class="ds-cls"><span class="ds-nw">.qb-num,</span> <span class="ds-nw">.sr-step,</span> .step, <span class="ds-nw">.qb-mini</span></p></div>
+          <p class="ds-p">Round white buttons on a grey tile (32 in the builder's trip card, 36 in Rooms and guests, 40 in Home's panel; 44 on a phone in Home's panel and Stays' guests sheet), the count 15 to 18 600 between them. At a limit the button is aria-disabled: 40% opacity.</p>
+          <div class="ds-states">
+            <div class="ds-state ds-w320 ds-desk"><div class="ds-well ds-well--tight"><div class="qb-gl"><div><p class="qb-gl__t">Adults</p><p class="qb-gl__h">18 and over, whole party</p></div><div class="qb-num" role="group" aria-label="Adults"><button class="qb-nbtn" type="button" aria-label="One adult fewer"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-minus"/></svg></button><span class="qb-num__v">2</span><button class="qb-nbtn" type="button" aria-label="One adult more"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg></button></div></div><div class="qb-gl"><div><p class="qb-gl__t">Rooms</p><p class="qb-gl__h">How many rooms they would like</p></div><div class="qb-num" role="group" aria-label="Rooms"><button class="qb-nbtn" type="button" aria-label="One room fewer" aria-disabled="true"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-minus"/></svg></button><span class="qb-num__v">1</span><button class="qb-nbtn" type="button" aria-label="One room more"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg></button></div></div></div><p class="ds-state__l">Builder, 32; at the minimum</p></div>
+            <div class="ds-state ds-w400"><div class="sr-gtile"><div class="sr-gl"><div class="sr-gl__txt"><p class="sr-gl__t">Adults</p><p class="sr-gl__h">The whole party, 18 and over</p></div><div class="sr-step" role="group" aria-label="Adults"><button class="sr-sbtn" type="button" aria-label="One adult fewer"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-minus"/></svg></button><span class="sr-step__n">2</span><button class="sr-sbtn is-hover" type="button" aria-label="One adult more"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg></button></div></div></div><p class="ds-state__l">Stays, 36; + on hover</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind ds-desk">
+          <div class="ds-kind__head"><h3 class="bk-h3">Text area</h3><p class="ds-cls"><span class="ds-nw">.qb-ta</span></p></div>
+          <p class="ds-p">120 tall, padding 12 14, radius 12, 15/22, resizes up and down.</p>
+          <div class="ds-states">
+            <div class="ds-state ds-w320"><textarea class="qb-ta" aria-label="What Aadha should help with" placeholder="Tell Aadha what you need for this trip"></textarea><p class="ds-state__l">Empty</p></div>
+            <div class="ds-state ds-w320" inert><textarea class="qb-ta is-focus" aria-label="What Aadha should help with">A sunset dinner on the sandbank for two, on Fri 4 Dec.</textarea><p class="ds-state__l">Filled, focus</p></div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Checkbox, radio row, switch</h3><p class="ds-cls"><span class="ds-nw">.sr-opt,</span> <span class="ds-nw">.qb-radio,</span> <span class="ds-nw">.sr-switch</span></p></div>
+          <p class="ds-p">Checkbox 18, radius 6, a 1.5 ink 3 border; checked: ink with a white check; an option with nothing in it is disabled (40%, its words ink 3). Radio rows 56 in a white box: radio 20, the picked one ink with a 6 border, its row on the well. Switch 40 x 24.</p>
+          <div class="ds-states">
+            <div class="ds-state ds-w280"><div class="ds-well ds-well--opts">
+              <label class="sr-opt"><input type="checkbox"><span class="sr-opt__l">Maafushi</span><span class="sr-opt__n">2</span></label>
+              <label class="sr-opt"><input type="checkbox" checked><span class="sr-opt__l">Kanifushi</span><span class="sr-opt__n">1</span></label>
+              <label class="sr-opt is-hover"><input type="checkbox"><span class="sr-opt__l">Coral Lagoon Island</span><span class="sr-opt__n">1</span></label>
+              <label class="sr-opt"><input class="is-focus" type="checkbox"><span class="sr-opt__l">Azure Horizon Island</span><span class="sr-opt__n">1</span></label>
+              <label class="sr-opt"><input type="checkbox" disabled><span class="sr-opt__l">Indoor swimming pool</span><span class="sr-opt__n">0</span></label>
+            </div><p class="ds-state__l">Checkbox: off, on, hover, focus, disabled</p></div>
+            <div class="ds-state ds-w480 ds-desk"><div class="qb-rbox qb-rbox--list">
+              <p class="qb-rlist__h qb-rlist__h--q">Price for 1 room, 8 nights</p>
+              <div class="qb-rgrp" role="radiogroup" aria-label="Meal plan at Arena Beach Hotel">
+                <label class="qb-radio"><input type="radio" name="ds-meal" value="bb"><span class="qb-radio__txt"><span class="qb-radio__t">Bed &amp; Breakfast</span><span class="qb-radio__s">Room inclusive of breakfast.</span></span><span class="qb-radio__amt"><b>$840</b><span>−$240</span></span></label>
+                <label class="qb-radio"><input type="radio" name="ds-meal" value="hb" checked><span class="qb-radio__txt"><span class="qb-radio__t">Half Board</span><span class="qb-radio__s">Room inclusive of breakfast plus lunch or dinner.</span></span><span class="qb-radio__amt"><b>$1,080</b><span class="is-now">Now</span></span></label>
+                <label class="qb-radio"><input type="radio" name="ds-meal" value="fb"><span class="qb-radio__txt"><span class="qb-radio__t">Full Board</span><span class="qb-radio__s">Room inclusive of breakfast, lunch and dinner.</span></span><span class="qb-radio__amt"><b>$1,320</b><span>+$240</span></span></label>
+              </div>
+            </div><p class="ds-state__l">Radio rows, from the builder's meal plan list</p></div>
+          </div>
+          <div class="ds-states">
+            <div class="ds-state ds-w400"><div class="sr-split ds-split"><div class="sr-split__txt"><p class="sr-split__t">Split stay</p><p class="sr-split__h">Divide the nights across more than one destination</p></div><button class="sr-switch" type="button" role="switch" aria-checked="false" aria-label="Split stay"></button></div><p class="ds-state__l">Switch off</p></div>
+            <div class="ds-state ds-w400" inert><div class="sr-split ds-split"><div class="sr-split__txt"><p class="sr-split__t">Split stay</p><p class="sr-split__h">Divide the nights across more than one destination</p></div><button class="sr-switch" type="button" role="switch" aria-checked="true" aria-label="Split stay"></button></div><p class="ds-state__l">Switch on</p></div>
+          </div>
+        </div>
+      </section>
+
+            <section class="ds-sec" id="chips" aria-labelledby="chips-t">
+        <h2 class="bk-h2" id="chips-t">Chips and badges</h2>
+        <p class="bk-why">Chips carry a word or a state, never a colour code: status is an icon and a word on the well. The lime offer chip is the one exception, and it turns quiet where lime would make a third area.</p>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Filter chips</h3><p class="ds-cls"><span class="ds-nw">.qb-chip,</span> <span class="ds-nw">.sr-tog,</span> <span class="ds-nw">.sr-fchip</span></p></div>
+          <p class="ds-p">Single select (a radio group): the builder's 32 pills with a hairline, the selected one ink; Stays' 36 tiles on the filter well (radius 12; 44 in the phone's filter sheet). Multi select: Stays' meal plans, the same tiles as checkboxes. An active filter shows as a 32 well pill with an x (36 on a phone).</p>
+          <div class="ds-row ds-desk">
+            <div class="qb-chips" role="radiogroup" aria-label="Type of activity">
+              <label class="qb-chip"><input type="radio" name="ds-type" checked><span>All</span><span class="qb-chip__n">3</span></label>
+              <label class="qb-chip"><input type="radio" name="ds-type"><span>Island hopping</span><span class="qb-chip__n">1</span></label>
+              <label class="qb-chip"><input type="radio" name="ds-type"><span>Snorkelling</span><span class="qb-chip__n">1</span></label>
+              <label class="qb-chip"><input type="radio" name="ds-type"><span>Fishing</span><span class="qb-chip__n">1</span></label>
+            </div>
+          </div>
+          <div class="ds-row ds-row--wells">
+            <div class="ds-well ds-w280">
+              <p class="sr-fgt">Star category</p>
+              <div class="sr-tchips sr-tchips--4" role="radiogroup" aria-label="Star category">
+                <label class="sr-tog"><input type="radio" name="ds-stars" checked><span>Any</span></label>
+                <label class="sr-tog"><input type="radio" name="ds-stars"><span class="sr-tog__v">3<svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg>+<span class="vh"> stars</span></span><span class="sr-tog__n"><span class="vh">, </span>7</span></label>
+                <label class="sr-tog"><input type="radio" name="ds-stars"><span class="sr-tog__v">4<svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg>+<span class="vh"> stars</span></span><span class="sr-tog__n"><span class="vh">, </span>7</span></label>
+                <label class="sr-tog"><input type="radio" name="ds-stars"><span class="sr-tog__v">5<svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><span class="vh"> stars</span></span><span class="sr-tog__n"><span class="vh">, </span>5</span></label>
+              </div>
+            </div>
+            <div class="ds-well ds-w280">
+              <p class="sr-fgt">Meal plan</p>
+              <div class="sr-tchips sr-tchips--3">
+                <label class="sr-tog"><input type="checkbox"><span>RO</span><span class="vh">, room only</span></label>
+                <label class="sr-tog"><input type="checkbox" checked><span>BB</span><span class="vh">, bed and breakfast</span></label>
+                <label class="sr-tog"><input type="checkbox" checked><span>HB</span><span class="vh">, half board</span></label>
+                <label class="sr-tog"><input type="checkbox"><span>FB</span><span class="vh">, full board</span></label>
+                <label class="sr-tog"><input type="checkbox"><span>AI</span><span class="vh">, all inclusive</span></label>
+                <label class="sr-tog"><input type="checkbox"><span>PAI</span><span class="vh">, premium all inclusive</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="ds-row">
+            <div class="sr-fchips">
+              <button class="sr-fchip" type="button" aria-label="Remove filter: Maafushi">Maafushi<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button>
+              <button class="sr-fchip" type="button" aria-label="Remove filter: BB">BB<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button>
+              <button class="sr-link" type="button">Clear all</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Fact chips</h3><p class="ds-cls"><span class="ds-nw">.sr-facts,</span> <span class="ds-nw">.qb-legchip,</span> <span class="ds-nw">.qb-facts</span></p></div>
+          <p class="ds-p">An icon 16 and a word: Stays' 28 well chips (13/18 500 ink 2, radius 8), the builder's 24 leg chip (12/16 600, icon 14), and the builder's fact line without a fill.</p>
+          <div class="ds-row">
+            <ul class="sr-facts ds-facts" aria-label="Meal plans and booking">
+              <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-meal"/></svg>BB, HB</li>
+              <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg>Free cancellation until 18 Dec</li>
+              <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg>Families with children, honeymoon perks</li>
+            </ul>
+          </div>
+          <div class="ds-row ds-desk">
+            <span class="qb-legchip"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plane"/></svg>Arrival</span>
+            <span class="qb-legchip"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-swap"/></svg>Between hotels</span>
+            <ul class="qb-facts ds-qbfacts">
+              <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-meal"/></svg>Half Board</li>
+              <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg>1 room for 2 adults</li>
+              <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg>2 of 2 guests placed</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Status chips</h3><p class="ds-cls"><span class="ds-nw">.bk-chip,</span> <span class="ds-nw">.qb-status</span></p></div>
+          <p class="ds-p">28, well, radius 8, an icon 16 and the word 13/18 600 ink 2. What is late is said in the line next to the chip, in late, not by the chip. The builder's Draft chip is 24, 12/16, without an icon.</p>
+          <div class="ds-row">
+            <span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-card"/></svg>To pay</span>
+            <span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg>Confirmed</span>
+            <span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-clock"/></svg>Being confirmed</span>
+            <span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg>Cancelled</span>
+            <span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg>Guest names</span>
+            <span class="qb-status ds-desk">Draft</span>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Tags</h3><p class="ds-cls"><span class="ds-nw">.qb-tag,</span> <span class="ds-nw">.sr-tag</span></p></div>
+          <p class="ds-p">20 tall, well, 12/16 600 ink 2, after the word they qualify.</p>
+          <div class="ds-row">
+            <p class="ds-tagline ds-desk">Green Tax<span class="qb-tag">Compulsory</span></p>
+            <p class="ds-tagline ds-desk">Honeymoon benefits<span class="qb-tag">Free</span></p>
+            <p class="ds-tagline ds-desk">Stay 7 Pay 6<span class="qb-tag">Offer</span></p>
+            <p class="ds-tagline">$411<span class="sr-tag">Lowest</span></p>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Count chips and the offer chip</h3><p class="ds-cls"><span class="ds-nw">.bk-gcount,</span> <span class="ds-nw">.bk-num,</span> <span class="ds-nw">.bk-seg__n,</span> <span class="ds-nw">.sr-save</span></p></div>
+          <p class="ds-p">A group's count: ink, 24, radius 8, white 13/18 600. A count on a white button: the well. In tabs the count is plain ink 3 after the word. The offer chip: lime, 28, radius 8, ink 13/18 600; in compact rows, and when it would make a third lime area, it turns the well.</p>
+          <div class="ds-row">
+            <div class="bk-ghead ds-ghead"><p class="bk-gname">Needs you</p><span class="bk-gcount">3</span><p class="bk-gdesc">a payment, guest names or a decision</p></div>
+          </div>
+          <div class="ds-row">
+            <div class="bk-seg" role="tablist" aria-label="Bookings by status, preview" inert><button type="button" role="tab" aria-selected="true">All<span class="bk-seg__n">7</span></button><button type="button" role="tab" aria-selected="false" tabindex="-1">Needs you<span class="bk-seg__n">3</span></button><button type="button" role="tab" aria-selected="false" tabindex="-1">Travelling soon<span class="bk-seg__n">1</span></button></div>
+            <span class="bk-btn bk-btn--lg ds-inert"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-checkc"/></svg>Quotations to book<span class="bk-num">0</span></span>
+          </div>
+          <div class="ds-row">
+            <span class="sr-save">Save $215</span>
+            <span class="is-rows ds-quiet"><span class="sr-save">Save $215</span></span>
+            <p class="ds-cap">Lime, then quiet in a compact row</p>
+          </div>
+        </div>
+
+        <div class="ds-kind">
+          <div class="ds-kind__head"><h3 class="bk-h3">Count badges</h3><p class="ds-cls">.iconbtn .count, .qtab__n</p></div>
+          <p class="ds-p">20, a pill, 12/20 600. On Messages: ink with a white figure and a 2 px white ring. On the Quotation tab: white with an ink figure, so adding an item never makes a third lime mark.</p>
+          <div class="ds-row ds-row--badges">
+            <div class="ds-rb"><a class="iconbtn" href="#" aria-label="Messages, 4 unread"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-mail"/></svg><span class="count">4</span></a><p class="ds-state__l">Messages, .iconbtn</p></div>
+            <div class="ds-rb"><div class="ds-frame ds-frame--qtab" inert><a class="qtab" href="#" aria-label="Open quotation, 1 choice added"><span class="qtab__n">1</span><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-file"/></svg><span class="qtab__l">Quotation</span></a></div><p class="ds-state__l">The Quotation tab, .qtab: on the screen's right edge on a desktop, a floating pill on a phone</p></div>
+          </div>
+        </div>
+      </section>
+
+            <section class="ds-sec" id="price" aria-labelledby="price-t">
+        <h2 class="bk-h2" id="price-t">Price block</h2>
+        <p class="bk-why">The rule: customer price first; cost and margin under it; staff never see cost or margin.</p>
+        <div class="ds-pvs">
+          <div class="ds-pv"><h3 class="ds-pv__n">Stays card</h3><p class="ds-cls"><span class="ds-nw">.sr-pblk</span></p><div class="ds-pv__d"><div class="sr-pblk"><p class="sr-amt">$411</p><p class="sr-per">Customer price · 3 nights</p><p class="mg"><span>Your margin</span> $15</p></div></div></div>
+          <div class="ds-pv"><h3 class="ds-pv__n">With an offer</h3><p class="ds-cls"><span class="ds-nw">.sr-was</span></p><div class="ds-pv__d"><div class="sr-pblk"><p class="sr-was">Was <s>$745</s></p><p class="sr-amt">$530</p><p class="sr-per">Customer price · 3 nights</p><p class="mg"><span>Your margin</span> $10</p></div></div></div>
+          <div class="ds-pv"><h3 class="ds-pv__n">Bookings cell</h3><p class="ds-cls"><span class="ds-nw">.bk-pay</span></p><div class="ds-pv__d ds-pv__d--r"><p class="bk-amt">$6,300</p><p class="bk-s3">You pay $6,269</p><p class="bk-s2">Margin $31</p></div></div>
+          <div class="ds-pv"><h3 class="ds-pv__n">Home card</h3><p class="ds-cls">.rv__price</p><div class="ds-pv__d"><div class="rv__price ds-rvprice"><p><b><span class="vh">Customer pays </span>$156</b><span>whole stay</span></p><p class="rv__mg"><b>$15</b><span>Your margin</span></p></div></div></div>
+        </div>
+        <div class="ds-pvs ds-pvs--builder ds-desk">
+          <div class="ds-pv"><h3 class="ds-pv__n">Builder card, owner</h3><p class="ds-cls"><span class="ds-nw">.qb-hotel__price</span></p><div class="ds-pv__d ds-pv__d--r"><div class="qb-hotel__price"><p class="qb-hotel__amt">$1,080</p><p class="qb-hotel__per"><span class="qb-own">You pay Aadha, whole stay</span><span class="qb-stf">Customer price, whole stay</span></p></div></div></div>
+          <div class="ds-pv is-staff"><h3 class="ds-pv__n">Builder card, staff</h3><p class="ds-cls"><span class="ds-nw">.is-staff</span> <span class="ds-nw">.qb-stf</span></p><div class="ds-pv__d ds-pv__d--r"><div class="qb-hotel__price"><p class="qb-hotel__amt">$1,104</p><p class="qb-hotel__per"><span class="qb-own">You pay Aadha, whole stay</span><span class="qb-stf">Customer price, whole stay</span></p></div></div></div>
+        </div>
+        <p class="ds-cap ds-after ds-desk">For an owner the builder departs from the rule: its hotel card, its price card and the breakdown lead with what the agent pays Aadha (see Notes). The staff variants follow it.</p>
+        <div class="ds-pcards ds-desk">
+          <div class="ds-pcard"><h3 class="ds-pv__n">Builder price card, owner</h3><p class="ds-cls"><span class="ds-nw">.qb-price</span></p>
+            <section class="qb-price" role="group" aria-label="Price, owner">
+              <p class="qb-price__t">Price</p>
+              <ul class="qb-lines">
+                <li><button class="qb-line" type="button"><span class="qb-line__txt"><b>Arena Beach Hotel</b><span>8 nights, Half Board</span></span><span class="qb-line__amt">$1,080</span></button></li>
+                <li><button class="qb-line" type="button"><span class="qb-line__txt"><b>Coral Lagoon Resort &amp; Spa</b><span>7 nights, All Inclusive, Stay 7 Pay 6</span></span><span class="qb-line__amt">$4,248</span></button></li>
+                <li><button class="qb-line" type="button"><span class="qb-line__txt"><b>Transfers</b><span>3 transfers</span></span><span class="qb-line__amt">$1,388</span></button></li>
+                <li><button class="qb-line" type="button"><span class="qb-line__txt"><b>Things to do</b><span>1 activity</span></span><span class="qb-line__amt">$240</span></button></li>
+              </ul>
+              <dl class="qb-sum qb-own">
+                <div><dt>You pay Aadha</dt><dd>$6,956</dd></div>
+                <div><dt>Your margin</dt><dd>$152</dd></div>
+              </dl>
+              <p class="qb-total"><span>Customer pays</span><b>$7,108</b></p>
+              <button class="qb-tlink qb-price__more" type="button">See the full breakdown<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg></button>
+              <p class="qb-price__note">Nothing is booked yet. You can still change anything after you send.</p>
+            </section>
+          </div>
+          <div class="ds-pcard is-staff"><h3 class="ds-pv__n">Builder price card, staff</h3><p class="ds-cls"><span class="ds-nw">.is-staff</span> <span class="ds-nw">.qb-price</span></p>
+            <section class="qb-price" role="group" aria-label="Price, staff">
+              <p class="qb-price__t">Price</p>
+              <ul class="qb-lines">
+                <li><button class="qb-line" type="button"><span class="qb-line__txt"><b>Arena Beach Hotel</b><span>8 nights, Half Board</span></span><span class="qb-line__amt">$1,104</span></button></li>
+                <li><button class="qb-line" type="button"><span class="qb-line__txt"><b>Coral Lagoon Resort &amp; Spa</b><span>7 nights, All Inclusive, Stay 7 Pay 6</span></span><span class="qb-line__amt">$4,341</span></button></li>
+                <li><button class="qb-line" type="button"><span class="qb-line__txt"><b>Transfers</b><span>3 transfers</span></span><span class="qb-line__amt">$1,418</span></button></li>
+                <li><button class="qb-line" type="button"><span class="qb-line__txt"><b>Things to do</b><span>1 activity</span></span><span class="qb-line__amt">$245</span></button></li>
+              </ul>
+              <dl class="qb-sum qb-own">
+                <div><dt>You pay Aadha</dt><dd>$6,956</dd></div>
+                <div><dt>Your margin</dt><dd>$152</dd></div>
+              </dl>
+              <p class="qb-total"><span>Customer pays</span><b>$7,108</b></p>
+              <button class="qb-tlink qb-price__more" type="button">See the full breakdown<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg></button>
+              <p class="qb-price__note">Nothing is booked yet. You can still change anything after you send.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+            <section class="ds-sec" id="cards" aria-labelledby="cards-t">
+        <h2 class="bk-h2" id="cards-t">Cards</h2>
+        <p class="bk-why">Who on top, when and how much at the bottom. A card on white is white with a hairline; a card in a well is white without one; a card on the page's grey is the well itself.</p>
+
+        <div class="ds-cardrow">
+          <div class="ds-card ds-card--due">
+            <div class="ds-used"><h3 class="ds-used__n">Needs you card</h3><p class="ds-cls">.due</p><p class="ds-on">Used on Home</p></div>
+            <div class="ds-demo">
+              <article class="due">
+                <div class="due__head">
+                  <span class="due__img"><img src="img/stays/arena.jpg" alt="" width="64" height="64" loading="lazy"></span>
+                  <div class="due__who">
+                    <a class="due__t" href="#">QA TR-C Arena Vadoo</a>
+                    <p class="due__meta">Arena Beach Hotel · T-P9EU69</p>
+                  </div>
+                </div>
+                <div class="due__pay">
+                  <div class="due__sum">
+                    <p class="due__amt"><span class="vh">Pay Aadha </span>$4,133</p>
+                    <p class="due__late"><b>14 days overdue</b><time datetime="2026-11-13">since 13 Nov</time></p>
+                  </div>
+                  <div class="due__act">
+                    <button class="qbtn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Proforma</button>
+                    <button class="qbtn" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-upload"/></svg>Upload slip</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="ds-card ds-card--rv">
+            <div class="ds-used"><h3 class="ds-used__n">Recently viewed card</h3><p class="ds-cls">.rv</p><p class="ds-on">Used on Home</p></div>
+            <div class="ds-demo">
+              <article class="rv">
+                <div class="rv__img"><img src="img/stays/sahar.jpg" alt="" width="560" height="350" loading="lazy"></div>
+                <div class="rv__body">
+                  <p class="rv__type">Hotel, 3-star</p>
+                  <p class="rv__t"><a href="#">Hotel Midtown</a></p>
+                  <p class="rv__pl">Andheri West, Mumbai</p>
+                  <div class="rv__foot">
+                    <p class="rv__meta"><span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg>17-20 Dec, 3 nights</span><span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg>2 adults</span></p>
+                    <div class="rv__price">
+                      <p><b><span class="vh">Customer pays </span>$156</b><span>whole stay</span></p>
+                      <p class="rv__mg"><b>$15</b><span>Your margin</span></p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-used"><h3 class="ds-used__n">Hotel card, cards view</h3><p class="ds-cls"><span class="ds-nw">.sr-card</span> in <span class="ds-nw">.sr-list</span></p><p class="ds-on">Used on Stays</p></div>
+          <div class="ds-demo">
+            <ol class="sr-list">
+              <li class="sr-card">
+                <a class="sr-photo" href="#" data-photo><img src="img/stays/juhu.jpg" alt="Juhu Shores Hotel &amp; Spa" width="960" height="540" loading="lazy"><span class="sr-badge"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-image"/></svg>27 photos</span></a>
+                <div class="sr-body">
+                  <p class="sr-name"><span>Juhu Shores Hotel &amp; Spa</span><span class="sr-stars" role="img" aria-label="5-star" data-n="5"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg></span></p>
+                  <p class="sr-place"><span>Andheri West, Mumbai</span></p>
+                  <ul class="sr-facts" aria-label="Meal plans and booking">
+                    <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-meal"/></svg>BB, HB</li>
+                    <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg>Free cancellation until 23 Dec</li>
+                  </ul>
+                  <ul class="sr-facts" aria-label="Who it suits">
+                    <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg>Families with children, honeymoon perks</li>
+                  </ul>
+                  <p class="sr-food"><span>Food:&nbsp;<span>Halal</span>, <span>Vegetarian</span>, <span>Vegan</span>, <span>Jain meals</span>, <span>Indian cuisine</span></span> <span>On&nbsp;request:&nbsp;<span>Gluten-free</span></span></p>
+                  <div class="sr-offer"><span class="sr-save">Save $215</span><p>Weekend Escape: Stay 3 Pay 2</p></div>
+                </div>
+                <div class="sr-price">
+                  <div class="sr-ptop"><button class="sr-ctog" type="button" aria-pressed="false"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg><span>Compare</span><span class="vh"> Juhu Shores Hotel &amp; Spa</span></button></div>
+                  <div class="sr-pblk">
+                    <p class="sr-was">Was <s>$745</s></p>
+                    <p class="sr-amt">$530</p>
+                    <p class="sr-per">Customer price · 3 nights</p>
+                    <p class="mg"><span>Your margin</span> $10</p>
+                  </div>
+                  <div class="sr-act">
+                    <a class="cta" href="#">Choose a room<span class="vh">: Juhu Shores Hotel &amp; Spa</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-arrow"/></svg></a>
+                    <a class="sr-btn" href="#">View hotel profile<span class="vh">: Juhu Shores Hotel &amp; Spa</span></a>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="ds-card ds-desk">
+          <div class="ds-used"><h3 class="ds-used__n">Hotel card, compact rows</h3><p class="ds-cls"><span class="ds-nw">.sr-list.is-rows</span> <span class="ds-nw">.sr-card</span></p><p class="ds-on">Used on Stays, on a desktop (a phone shows cards)</p></div>
+          <div class="ds-demo">
+                        <ol class="sr-list is-rows">
+              <li class="sr-card">
+                <a class="sr-photo" href="#" data-photo><img src="img/stays/juhu.jpg" alt="Juhu Shores Hotel &amp; Spa" width="960" height="540" loading="lazy"></a>
+                <div class="sr-body">
+                  <p class="sr-name"><span>Juhu Shores Hotel &amp; Spa</span><span class="sr-stars" role="img" aria-label="5-star" data-n="5"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg></span></p>
+                  <p class="sr-place"><span>Andheri West, Mumbai</span></p>
+                  <div class="sr-offer"><span class="sr-save">Save $215</span><p>Weekend Escape: Stay 3 Pay 2</p></div>
+                </div>
+                <div class="sr-price">
+                  
+                  <div class="sr-pblk">
+                    <p class="sr-was">Was <s>$745</s></p>
+                    <p class="sr-amt">$530</p>
+                    <p class="sr-per">Customer price · 3 nights</p>
+                    <p class="mg"><span>Your margin</span> $10</p>
+                  </div>
+                  <div class="sr-act">
+                    <a class="cta" href="#">Choose a room<span class="vh">: Juhu Shores Hotel &amp; Spa</span></a>
+                    <a class="sr-btn" href="#">View hotel profile<span class="vh">: Juhu Shores Hotel &amp; Spa</span></a>
+                  </div>
+                </div>
+              </li>
+              <li class="sr-card">
+                <a class="sr-photo" href="#" data-photo><img src="img/stays/sandbar.jpg" alt="Sandbar House Maafushi" width="960" height="540" loading="lazy"></a>
+                <div class="sr-body">
+                  <p class="sr-name"><span>Sandbar House Maafushi</span><span class="sr-stars" role="img" aria-label="4-star" data-n="4"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg></span></p>
+                  <p class="sr-place"><span>Maafushi, Kaafu Atoll<span class="vh">,</span></span><span class="sr-via"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-boat"/></svg>Speedboat 35 min</span></p>
+                </div>
+                <div class="sr-price">
+                  
+                  <div class="sr-pblk">
+                    <p class="sr-amt">$411</p>
+                    <p class="sr-per">Customer price · 3 nights</p>
+                    <p class="mg"><span>Your margin</span> $15</p>
+                  </div>
+                  <div class="sr-act">
+                    <a class="cta" href="#">Choose a room<span class="vh">: Sandbar House Maafushi</span></a>
+                    <a class="sr-btn" href="#">View hotel profile<span class="vh">: Sandbar House Maafushi</span></a>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="ds-card ds-desk">
+          <div class="ds-used"><h3 class="ds-used__n">Builder hotel card</h3><p class="ds-cls"><span class="ds-nw">.qb-card.qb-hotel</span> in <span class="ds-nw">.qb-well</span></p><p class="ds-on">Used on the quotation builder</p></div>
+          <div class="ds-demo ds-qb">
+            <div class="qb-well">
+              <article class="qb-card qb-hotel" aria-label="Hotel 1, Arena Beach Hotel">
+                <div class="qb-hotel__head">
+                  <span class="qb-hotel__img"><img src="img/stays/arena.jpg" alt="" width="112" height="84" loading="lazy"></span>
+                  <div class="qb-hotel__who">
+                    <p class="qb-eyebrow">Hotel 1</p>
+                    <p class="qb-hotel__name">Arena Beach Hotel</p>
+                    <p class="qb-hotel__when">Wed 2 to Thu 10 Dec, 8 nights</p>
+                  </div>
+                  <div class="qb-hotel__price">
+                    <p class="qb-hotel__amt">$1,080</p>
+                    <p class="qb-hotel__per"><span class="qb-own">You pay Aadha, whole stay</span><span class="qb-stf">Customer price, whole stay</span></p>
+                  </div>
+                  <ul class="qb-facts">
+                    <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-meal"/></svg><span>Half Board</span></li>
+                    <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg><span>1 room for 2 adults</span></li>
+                    <li><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg><span>2 of 2 guests placed</span></li>
+                  </ul>
+                </div>
+                <div class="qb-room">
+                  <p class="qb-room__who"><b>Room 1</b><span>2 adults</span></p>
+                  <p class="qb-room__type"><b>Standard Room (No window or balcony)</b><span>All nights, Wed 2 to Thu 10</span></p>
+                  <p class="qb-room__amt">$984</p>
+                </div>
+                <div class="qb-inprice">
+                  <button class="qb-inprice__row" type="button" aria-expanded="false" inert>
+                    <span class="qb-inprice__t">What is in the price</span>
+                    <span class="qb-inprice__s">Green Tax included, 2 free extras</span>
+                    <span class="qb-inprice__show"><span>Show</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></span>
+                  </button>
+                </div>
+                <div class="qb-diet">
+                  <label class="qb-diet__l" for="ds-diet">Dietary on request</label>
+                  <span class="qb-select qb-select--36"><select id="ds-diet"><option value="" selected>Choose…</option><option>Vegetarian</option><option>Vegan</option><option>Jain meals</option></select><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></span>
+                  <div class="qb-mini" role="group" aria-label="Guests for this request">
+                    <button type="button" aria-label="One guest fewer" aria-disabled="true"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-minus"/></svg></button>
+                    <span class="qb-mini__v">1</span>
+                    <button type="button" aria-label="One guest more"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg></button>
+                  </div>
+                  <button class="qb-btn qb-btn--36" type="button" aria-disabled="true">Add<span class="vh"> the dietary request at Arena Beach Hotel</span></button>
+                </div>
+                <div class="qb-hotel__act">
+                  <button class="qb-btn qb-btn--36" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-users"/></svg>Edit rooms</button>
+                  <button class="qb-btn qb-btn--36" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-swap"/></svg>Split stay, same hotel</button>
+                  <button class="qb-btn qb-btn--36" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-meal"/></svg>Change meal plan</button>
+                  <button class="qb-tlink qb-tlink--late" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-trash"/></svg>Remove hotel</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-card ds-desk">
+          <div class="ds-used"><h3 class="ds-used__n">Transfer leg rows</h3><p class="ds-cls"><span class="ds-nw">.qb-leg,</span> <span class="ds-nw">.qb-place</span> in <span class="ds-nw">.qb-card.qb-legs</span></p><p class="ds-on">Used on the quotation builder</p></div>
+          <div class="ds-demo ds-qb">
+            <div class="qb-well">
+              <div class="qb-card qb-legs">
+                <article class="qb-leg" aria-label="Arrival transfer">
+                  <div class="qb-leg__when"><span class="qb-legchip"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plane"/></svg>Arrival</span><p class="qb-leg__date">Wed 2 Dec</p></div>
+                  <div class="qb-leg__what">
+                    <p class="qb-leg__route">Airport → Arena Beach Hotel</p>
+                    <p class="qb-leg__d">Shared speedboat, boats at 09:00, 13:00 and 17:00</p>
+                    <p class="qb-leg__d">About 35 min</p>
+                  </div>
+                  <div class="qb-leg__end">
+                    <p class="qb-leg__amt">$44</p><p class="qb-leg__for">for 2 adults</p>
+                    <button class="qb-btn qb-btn--36" type="button">Change<span class="vh"> the arrival transfer</span></button>
+                  </div>
+                </article>
+                <p class="qb-place"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-bed"/></svg>Arena Beach Hotel, Wed 2 to Thu 10 Dec, 8 nights</p>
+                <article class="qb-leg" aria-label="Departure transfer">
+                  <div class="qb-leg__when"><span class="qb-legchip"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plane"/></svg>Departure</span><p class="qb-leg__date">Thu 17 Dec</p></div>
+                  <div class="qb-leg__what">
+                    <p class="qb-leg__route">Coral Lagoon Resort &amp; Spa → Airport</p>
+                    <p class="qb-leg__d">Seaplane, arranged by the resort</p>
+                    <p class="qb-leg__d">About 40 min</p>
+                    <p class="qb-leg__lock"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-lock"/></svg><span>Fixed. It is their only seaplane, booked through <span class="qb-nw">Coral Lagoon Resort &amp; Spa.</span></span></p>
+                  </div>
+                  <div class="qb-leg__end"><p class="qb-leg__amt">$650</p><p class="qb-leg__for">for 2 adults</p></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-card ds-desk">
+          <div class="ds-used"><h3 class="ds-used__n">Activity cards, added and not</h3><p class="ds-cls"><span class="ds-nw">.qb-act</span> in <span class="ds-nw">.qb-cards</span></p><p class="ds-on">Used on the quotation builder</p></div>
+          <div class="ds-demo ds-qb">
+            <div class="qb-well">
+              <ul class="qb-cards">
+                <li class="qb-act">
+                  <span class="qb-act__img"><img src="img/acts/adaaran.jpg" alt="" width="960" height="540" loading="lazy"></span>
+                  <div class="qb-act__body">
+                    <p class="qb-act__name">Day Visit to Adaaran Club Rannalhi</p>
+                    <p class="qb-act__meta">Island hopping, 08:30</p>
+                    <p class="qb-act__by">By Arena Beach Hotel</p>
+                    <p class="qb-act__price"><b>$240</b><span>for everyone</span></p>
+                  </div>
+                  <div class="qb-act__foot">
+                    <p class="qb-act__added"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-checkc"/></svg><span class="qb-act__words"><span class="qb-nw">Added</span>, <span class="qb-nw">Fri 4</span>, <span class="qb-nw">2 adults</span></span></p>
+                    <div class="qb-act__btns">
+                      <button class="qb-btn qb-btn--36" type="button">Change<span class="vh">: Day Visit to Adaaran Club Rannalhi</span></button>
+                      <button class="qb-tlink" type="button">See details<span class="vh">: Day Visit to Adaaran Club Rannalhi</span></button>
+                    </div>
+                  </div>
+                </li>
+                <li class="qb-act">
+                  <span class="qb-act__img"><img src="img/acts/half-day.jpg" alt="" width="960" height="540" loading="lazy"></span>
+                  <div class="qb-act__body">
+                    <p class="qb-act__name">Half Day Adventure</p>
+                    <p class="qb-act__meta">Snorkelling, 09:00</p>
+                    <p class="qb-act__by">By Arena Beach Hotel</p>
+                    <p class="qb-act__price"><b>$60</b><span>for everyone</span></p>
+                  </div>
+                  <div class="qb-act__foot">
+                    <div class="qb-act__btns">
+                      <button class="qb-btn qb-btn--36 qb-btn--ink" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg>Add<span class="vh">: Half Day Adventure</span></button>
+                      <button class="qb-tlink" type="button">See details<span class="vh">: Half Day Adventure</span></button>
+                    </div>
+                  </div>
+                </li>
+                <li class="qb-act">
+                  <span class="qb-act__img"><img src="img/acts/fishing.jpg" alt="" width="960" height="540" loading="lazy"></span>
+                  <div class="qb-act__body">
+                    <p class="qb-act__name">Sunset Fishing Cruise with BBQ Dinner</p>
+                    <p class="qb-act__meta">Fishing, 17:00</p>
+                    <p class="qb-act__by">By Arena Beach Hotel</p>
+                    <p class="qb-act__price"><b>$80</b><span>for everyone</span></p>
+                  </div>
+                  <div class="qb-act__foot">
+                    <div class="qb-act__btns">
+                      <button class="qb-btn qb-btn--36 qb-btn--ink" type="button"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg>Add<span class="vh">: Sunset Fishing Cruise with BBQ Dinner</span></button>
+                      <button class="qb-tlink" type="button">See details<span class="vh">: Sunset Fishing Cruise with BBQ Dinner</span></button>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-used"><h3 class="ds-used__n">Bookings row</h3><p class="ds-cls"><span class="ds-nw">.bk-table</span> tbody tr</p><p class="ds-on">Used on Bookings and the tables of Table pattern</p></div>
+          <p class="ds-p">A row of the table on a desktop; from 1023 down each row is a white card (radius 16) inset 8 in its group's well, the cards 12 apart; inside a card its rows are 12 apart on a tablet and 8 on a phone. Both are drawn in <a class="ds-a" href="#table">Table</a>.</p>
+        </div>
+      </section>
+
+            <section class="ds-sec" id="table" aria-labelledby="table-t">
+        <h2 class="bk-h2" id="table-t">Table</h2>
+        <p class="bk-why">One table per group, the same fixed columns in every group, so the columns line up down the page. The full pattern, its rules and the four tables built from it are on <a class="ds-a" href="tables.html">Table pattern</a>.</p>
+        <p class="ds-cap ds-wide-cap ds-wide-cap--table"><span class="ds-wide-cap__d">Drawn 1:1 at its 1200 width, so it scrolls sideways in this column. </span>From 1023 down the rows are cards, as on a phone.</p>
+        <div class="ds-demo ds-wide-box ds-wide-box--table" tabindex="0" role="group" aria-label="Bookings group, preview">
+          <div class="ds-wide">
+            <div class="bk-list">
+              <section class="bk-group" role="group" aria-labelledby="ds-g-confirmed">
+                <div class="bk-ghead">
+                  <p class="bk-gname" id="ds-g-confirmed">Confirmed</p>
+                  <span class="bk-gcount"><span>2</span><span class="vh"> trips</span></span>
+                  <p class="bk-gdesc">everything confirmed</p>
+                </div>
+                <table class="bk-table" aria-labelledby="ds-g-confirmed">
+                  <colgroup><col><col class="c-travel"><col class="c-sup"><col class="c-pay"><col class="c-status"><col class="c-act"></colgroup>
+                  <thead><tr><th scope="col">Trip</th><th scope="col">Travel</th><th scope="col">Suppliers</th><th scope="col" class="bk-r bk-pay">Customer pays</th><th scope="col">Status and what's missing</th><th scope="col"><span class="vh">Actions</span></th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row"><div class="bk-trip__in"><img class="bk-trip__img" src="img/stays/sahar.jpg" alt="" width="72" height="54" loading="lazy"><div class="bk-trip__txt"><a class="bk-trip__name" href="#">Silva</a><p class="bk-trip__line is-short" title="The Sahar Grand Mumbai + Juhu Shores Hotel &amp; Spa"><span>The Sahar Grand Mumbai</span><span class="is-off"> + Juhu Shores Hotel &amp; Spa</span><span class="bk-alt" aria-hidden="true"> + 1 more</span></p><p class="bk-s3">T-U6K34U, Q-4GNCYR-1</p></div></div></th>
+                      <td><p class="bk-date1">27-30 Dec 2026</p><p class="bk-s3">3 nights, 1 room, 2 adults</p></td>
+                      <td><span class="bk-bar" style="--p:100%" aria-hidden="true"></span><p class="bk-s2">6 of 6 confirmed</p></td>
+                      <td class="bk-r bk-pay"><p class="bk-amt">$880</p><p class="bk-s3">You pay $857</p><p class="bk-s2">Margin $23</p></td>
+                      <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg>Confirmed</span><p class="bk-next">Due 18 Dec, in 16 days</p></td>
+                      <td><div class="bk-act"><a class="bk-btn bk-btn--ink" href="#">Open trip<span class="vh">, Silva</span></a></div></td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><div class="bk-trip__in"><img class="bk-trip__img" src="img/stays/juhu.jpg" alt="" width="72" height="54" loading="lazy"><div class="bk-trip__txt"><a class="bk-trip__name" href="#">Mumbai stopover (City Tour offer)</a><p class="bk-trip__line is-short" title="The Sahar Grand Mumbai + Juhu Shores Hotel &amp; Spa"><span>The Sahar Grand Mumbai</span><span class="is-off"> + Juhu Shores Hotel &amp; Spa</span><span class="bk-alt" aria-hidden="true"> + 1 more</span></p><p class="bk-s3">T-MWDJD4, Q-HE7PDF-1</p></div></div></th>
+                      <td><p class="bk-date1">10-15 Jan 2027</p><p class="bk-s3">5 nights, 1 room, 2 adults</p></td>
+                      <td><span class="bk-bar" style="--p:100%" aria-hidden="true"></span><p class="bk-s2">7 of 7 confirmed</p></td>
+                      <td class="bk-r bk-pay"><p class="bk-amt">$1,051</p><p class="bk-s3">You pay $1,021</p><p class="bk-s2">Margin $30</p></td>
+                      <td><span class="bk-chip"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg>Confirmed</span><p class="bk-next">Due 1 Jan, in 30 days</p></td>
+                      <td><div class="bk-act"><a class="bk-btn" href="#"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-download"/></svg>Vouchers<span class="vh">, Mumbai stopover</span></a><a class="bk-btn bk-btn--ink" href="#">Open trip<span class="vh">, Mumbai stopover</span></a></div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </section>
+            </div>
+          </div>
+        </div>
+        <ul class="ds-list">
+          <li><b>Columns.</b> Who, when, progress, money, status, actions, in that order. Every column but Trip is as wide as its widest content; Trip takes the rest. Column heads 12/16 600 ink 3 over a hairline.</li>
+          <li><b>Rows.</b> 16 above and below, cells top-aligned, so the first lines sit on one line; only the actions are centred. Hover: #FAFAFA. Hairlines (--line) between rows.</li>
+          <li><b>Money.</b> Right-aligned, customer price 16/22 600 first, You pay and Margin 13/18 under it.</li>
+        </ul>
+      </section>
+
+            <section class="ds-sec" id="overlays" aria-labelledby="overlays-t">
+        <h2 class="bk-h2" id="overlays-t">Overlays</h2>
+        <p class="bk-why">Static previews inside frames. The side panel, the drawer, the dialog and the phone sheets open over a scrim, ink at 32%, and the page under them is inert and does not scroll. The builder's sheet sits in the document flow over its scrim, so the document scrolls; menus, popovers and toasts have no scrim and leave the page live.</p>
+
+        <div class="ds-ov ds-desk">
+          <div class="ds-used"><h3 class="ds-used__n">Side sheet</h3><p class="ds-cls"><span class="ds-nw">.qb-sheet</span> with <span class="ds-nw">.qb-head</span> and <span class="ds-nw">.qb-sub,</span> quotation builder</p></div>
+          <p class="ds-p">Opens from the Quotation tab or a draft's Open and slides in from the right in 280 ms; focus goes to the quotation's name. The header (80) and the sub-bar (56) stick. The arrow hides it behind the tab and keeps it open; the close goes to the Quotation panel. Esc and a click on the scrim leave it open; only the arrow and the close act on it.</p>
+          <p class="ds-cap ds-wide-cap"><span class="ds-wide-cap__d">Drawn 1:1 at a 1200 wide screen, so it scrolls sideways in this column.</span></p>
+          <div class="ds-demo ds-wide-box" tabindex="0" role="group" aria-label="Side sheet, preview">
+            <div class="ds-wide">
+              <div class="ds-frame ds-frame--sheet" inert>
+                <div class="qb-scrim is-open" aria-hidden="true"></div>
+                <div class="qb-sheet">
+                  <div class="qb-head">
+                    <div class="qb-who">
+                      <p class="qb-eyebrow">Quotation Q-99D4YM-1</p>
+                      <div class="qb-who__row"><p class="qb-name">Silva 2</p><span class="qb-status">Draft</span></div>
+                      <p class="qb-when">Wed 2 to Thu 17 Dec, 15 nights, 2 adults</p>
+                    </div>
+                    <div class="qb-head__end">
+                      <p class="qb-save"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg><span>Saved</span></p>
+                      <div class="qb-hm"><p class="qb-hm__l">Customer pays</p><p class="qb-hm__v">$7,108</p></div>
+                      <button class="qb-send" type="button"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-send"/></svg><span>Check and send</span></button>
+                      <div class="qb-head__win">
+                        <button class="rbtn" type="button" aria-label="Hide the quotation, keep it open"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-right"/></svg></button>
+                        <button class="rbtn" type="button" aria-label="Close the quotation"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="qb-sub">
+                    <div class="qb-seg" role="group" aria-label="View">
+                      <button type="button" aria-pressed="true"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-list"/></svg>Build</button>
+                      <button type="button" aria-pressed="false"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-timeline"/></svg>Day by day</button>
+                    </div>
+                    <nav class="qb-nav" aria-label="Steps, preview">
+                      <a href="#" aria-current="location"><span class="qb-nav__n" aria-hidden="true">1</span><span class="qb-nav__t">Where they stay</span><span class="qb-nav__c">2 hotels</span></a>
+                      <a href="#"><span class="qb-nav__n" aria-hidden="true">2</span><span class="qb-nav__t">Transfers</span><span class="qb-nav__c">3</span></a>
+                      <a href="#"><span class="qb-nav__n" aria-hidden="true">3</span><span class="qb-nav__t">Things to do</span><span class="qb-nav__c">1</span></a>
+                    </nav>
+                    <button class="qb-tlink qb-full" type="button">Open full page<svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-upright"/></svg></button>
+                  </div>
+                  <div class="qb-step ds-step">
+                    <div class="qb-step__head">
+                      <span class="qb-step__n" aria-hidden="true">1</span>
+                      <p class="qb-step__t">Where they stay</p>
+                      <p class="qb-step__p">The hotel, the dates and the rooms.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-ovrow ds-desk">
+          <div class="ds-ov">
+            <div class="ds-used"><h3 class="ds-used__n">Side panel</h3><p class="ds-cls"><span class="ds-nw">.qb-panel,</span> the Quotation panel with nothing open</p></div>
+            <p class="ds-p">Opens from the Quotation tab when nothing is open, slides in from the right in 240 ms; focus goes to the title. Esc, the scrim or the close button close it, and focus goes back to the tab.</p>
+            <div class="ds-frame ds-frame--side" inert>
+              <div class="qb-scrim is-open" aria-hidden="true"></div>
+              <section class="qb-panel" aria-labelledby="ds-panel-t">
+                <div class="qb-panel__head">
+                  <p class="qb-eyebrow">Quotation</p>
+                  <p class="qb-panel__t" id="ds-panel-t">Nothing open</p>
+                  <p class="qb-panel__d">Start a new one, or continue one you were building</p>
+                  <button class="rbtn qb-panel__x" type="button" aria-label="Close"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button>
+                </div>
+                <div class="qb-panel__body">
+                  <section class="qb-start" aria-labelledby="ds-start-t">
+                    <p class="qb-start__t" id="ds-start-t">Start a new quotation</p>
+                    <p class="qb-start__p">The trip you searched is filled in. Check it, then start.</p>
+                    <div class="qb-start__trip"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-calendar"/></svg><p><b>Thu 17 to Sun 20 Dec, 3 nights</b><span>1 room, 2 adults, India</span></p></div>
+                    <p class="qb-start__l">Who is it for?</p>
+                    <div class="qb-two">
+                      <label class="qb-field"><span class="qb-field__l">Customer name</span><input class="qb-in" type="text" placeholder="e.g. Silva family" autocomplete="off"></label>
+                      <label class="qb-field"><span class="qb-field__l">Your trip ID</span><input class="qb-in" type="text" placeholder="e.g. the trip number in your CRM" autocomplete="off"></label>
+                    </div>
+                    <p class="qb-help"><span>At least one. The name is needed before you download or book.</span></p>
+                    <p class="qb-start__l" id="ds-occ-t">Occasion</p>
+                    <p class="qb-help qb-help--top" id="ds-occ-h">Some hotels give offers for it.</p>
+                    <div class="qb-chips" role="radiogroup" aria-labelledby="ds-occ-t" aria-describedby="ds-occ-h">
+                      <label class="qb-chip"><input type="radio" name="ds-occ" value="None" checked><span>None</span></label>
+                      <label class="qb-chip"><input type="radio" name="ds-occ" value="Honeymoon"><span>Honeymoon</span></label>
+                      <label class="qb-chip"><input type="radio" name="ds-occ" value="Birthday"><span>Birthday</span></label>
+                      <label class="qb-chip"><input type="radio" name="ds-occ" value="Anniversary"><span>Anniversary</span></label>
+                      <label class="qb-chip"><input type="radio" name="ds-occ" value="Silver &amp; Gold Anniversary"><span>Silver &amp; Gold Anniversary</span></label>
+                    </div>
+                    <button class="cta qb-start__go" type="button"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-plus"/></svg>Start a new quotation</button>
+                  </section>
+                  <section class="qb-drafts" aria-labelledby="ds-drafts-t">
+                    <p class="qb-drafts__t" id="ds-drafts-t">Or continue a draft</p>
+                    <p class="qb-help">Drafts you were building. Quotations with your customer are on the Quotations page.</p>
+                    <label class="qb-search"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg><span class="vh">Search drafts</span><input type="search" placeholder="Search by customer, trip ID or reference" autocomplete="off" spellcheck="false"></label>
+                    <ul class="qb-dlist">
+                      <li class="qb-draft">
+                        <span class="qb-draft__img"><img src="img/stays/arena.jpg" alt="" width="64" height="48" loading="lazy"><span class="qb-draft__more" aria-hidden="true">+1</span></span>
+                        <div class="qb-draft__top">
+                          <p class="qb-draft__name">Silva 2<span class="qb-status">Draft</span></p>
+                          <div class="qb-draft__act"><button class="qb-tlink qb-tlink--quiet" type="button">Delete<span class="vh"> the draft Silva 2</span></button><a class="qb-btn qb-btn--36 qb-btn--ink" href="#">Open<span class="vh"> Silva 2</span></a></div>
+                        </div>
+                        <p class="qb-draft__ref">Q-99D4YM-1</p>
+                        <p class="qb-draft__when"><span class="qb-nw">Wed 2 to Thu 17 Dec 2026</span>, <span class="qb-nw">2 adults</span>, <span class="qb-nw">1 room</span></p>
+                        <p class="qb-draft__hotels"><span class="qb-nw">Arena Beach Hotel</span>, then <span class="qb-nw">Coral Lagoon Resort &amp; Spa</span></p>
+                      </li>
+                      <li class="qb-draft">
+                        <span class="qb-draft__img"><img src="img/stays/arena.jpg" alt="" width="64" height="48" loading="lazy"></span>
+                        <div class="qb-draft__top">
+                          <p class="qb-draft__name">Mr &amp; Mrs Patel<span class="qb-status">Draft</span></p>
+                          <div class="qb-draft__act"><button class="qb-tlink qb-tlink--quiet" type="button">Delete<span class="vh"> the draft Mr &amp; Mrs Patel</span></button><a class="qb-btn qb-btn--36 qb-btn--ink" href="#">Open<span class="vh"> Mr &amp; Mrs Patel</span></a></div>
+                        </div>
+                        <p class="qb-draft__ref">Q-F4YN6Y-1</p>
+                        <p class="qb-draft__when"><span class="qb-nw">Thu 18 to Sun 21 Mar 2027</span>, <span class="qb-nw">2 adults</span>, <span class="qb-nw">1 room</span></p>
+                        <p class="qb-draft__hotels"><span class="qb-nw">Arena Beach Hotel</span></p>
+                      </li>
+                      <li class="qb-draft">
+                        <span class="qb-draft__img"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-bed"/></svg></span>
+                        <div class="qb-draft__top">
+                          <p class="qb-draft__name">Silva 1<span class="qb-status">Draft</span></p>
+                          <div class="qb-draft__act"><button class="qb-tlink qb-tlink--quiet" type="button">Delete<span class="vh"> the draft Silva 1</span></button><a class="qb-btn qb-btn--36 qb-btn--ink" href="#">Open<span class="vh"> Silva 1</span></a></div>
+                        </div>
+                        <p class="qb-draft__ref">Q-MVV3HR-1</p>
+                        <p class="qb-draft__when"><span class="qb-nw">Tue 22 to Sun 27 Dec 2026</span>, <span class="qb-nw">2 adults</span>, <span class="qb-nw">1 room</span></p>
+                        <p class="qb-draft__hotels"><span class="qb-nw">Atmosphere Kanifushi Maldives</span></p>
+                      </li>
+                    </ul>
+                  </section>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="ds-ov">
+            <div class="ds-used"><h3 class="ds-used__n">Drawer</h3><p class="ds-cls"><span class="ds-nw">.qb-drawer,</span> The full breakdown</p></div>
+            <p class="ds-p">Opens from See the full breakdown on the price card, slides in from the right in 240 ms over its own scrim; focus goes to the title. Esc, its scrim or the close button close it; focus goes back to the link.</p>
+            <div class="ds-frame ds-frame--side" inert>
+              <div class="qb-dscrim is-open" aria-hidden="true"></div>
+              <section class="qb-drawer" aria-labelledby="ds-drawer-t">
+                <div class="qb-drawer__head">
+                  <p class="qb-drawer__t" id="ds-drawer-t">The full breakdown</p>
+                  <button class="rbtn qb-drawer__x" type="button" aria-label="Close the breakdown"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button>
+                </div>
+                <div class="qb-drawer__body" tabindex="0" role="region" aria-label="The breakdown, section by section">
+                  <section class="qb-bd" aria-labelledby="ds-bd-t">
+                    <p class="qb-bd__t" id="ds-bd-t">Arena Beach Hotel</p>
+                    <p class="qb-bd__d">Wed 2 to Thu 10 Dec, 8 nights</p>
+                    <table class="qb-tbl">
+                      <caption class="vh">What is in the price at Arena Beach Hotel</caption>
+                      <tbody>
+                        <tr><th scope="row">1 room</th><td>8 nights, Half Board</td><td class="qb-tbl__amt">$984</td></tr>
+                        <tr><th scope="row">Green Tax<span class="qb-tag">Compulsory</span></th><td>$6 per person per night, age 2 and over</td><td class="qb-tbl__amt">$96</td></tr>
+                        <tr><th scope="row">Honeymoon benefits<span class="qb-tag">Free</span></th><td>A honeymoon cake, bed decoration</td><td class="qb-tbl__inc">Included</td></tr>
+                        <tr><th scope="row">In-room coffee &amp; tea and mineral water<span class="qb-tag">Free</span></th><td><span class="qb-nw">In-room coffee &amp; tea</span>, <span class="qb-nw">1 bottle of 500&nbsp;ml mineral water</span></td><td class="qb-tbl__inc">Included</td></tr>
+                        <tr class="is-total"><th scope="row">You pay Aadha</th><td></td><td class="qb-tbl__amt">$1,080</td></tr>
+                      </tbody>
+                    </table>
+                    <button class="qb-tlink qb-how" type="button" aria-expanded="false">How this price was worked out<span class="vh"> at Arena Beach Hotel</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></button>
+                  </section>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-ov">
+          <div class="ds-used"><h3 class="ds-used__n">Dialog</h3><p class="ds-cls"><span class="ds-nw">.sr-cmp,</span> Compare hotels, Stays</p></div>
+          <p class="ds-p">Opens from Compare (2) in the toolbar; it fades in and rises 8 px in 200 ms, centred 8% from the top. Focus goes to the title. Esc, the scrim or the close button close it; focus goes back to Compare. The body scrolls inside and its name row sticks.</p>
+          <p class="ds-p">On a phone it opens as a full sheet: the close top left, the switch on its own row, two hotel columns in view and sideways for a third, the name row and the row labels stuck.</p>
+          <div class="ds-frame ds-frame--dialog ds-desk" inert>
+            <div class="scrim is-open" aria-hidden="true"></div>
+            <section class="sr-cmp" aria-labelledby="ds-cmp-t" style="--cmp-w:856px;--cmp-n:2">
+              <div class="sr-cmp__head">
+                <p class="sr-cmp__t" id="ds-cmp-t">Compare hotels</p>
+                <label class="sr-sw"><span>Show only differences</span><input type="checkbox" role="switch"></label>
+                <button class="xbtn" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-close"/></svg></button>
+              </div>
+              <div class="sr-cmp__body" tabindex="0" role="region" aria-label="Hotels side by side">
+                <table class="sr-ct">
+                  <colgroup><col class="sr-ct__lab"><col><col></colgroup>
+                  <thead>
+                    <tr><td></td><td><span class="sr-ct__img"><img src="img/stays/sandbar.jpg" alt="" width="960" height="540" loading="lazy"></span></td><td><span class="sr-ct__img"><img src="img/stays/arena.jpg" alt="" width="960" height="540" loading="lazy"></span></td></tr>
+                    <tr><th scope="col"><span class="vh">Hotel</span></th>
+                      <th scope="col"><span class="sr-ct__name">Sandbar House Maafushi</span><span class="sr-stars" role="img" aria-label="4-star"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg></span></th>
+                      <th scope="col"><span class="sr-ct__name">Arena Beach Hotel</span><span class="sr-stars" role="img" aria-label="4-star"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-star"/></svg></span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Getting there</th><td>Speedboat 35 min, fixed price</td><td>Speedboat 35 min</td></tr>
+                    <tr><th scope="row">Cheapest room for your party</th><td>Superior Double, BB<span class="sr-ct__sub">2 more fit</span></td><td>Deluxe Double Room with Balcony and Island View, BB</td></tr>
+                    <tr><th scope="row">Customer price</th><td>$411<span class="sr-tag">Lowest</span></td><td>$438</td></tr>
+                    <tr><th scope="row">Your cost</th><td>$396<span class="sr-tag">Lowest</span></td><td>$423</td></tr>
+                    <tr class="is-same"><th scope="row">Your margin</th><td>$15</td><td>$15</td></tr>
+                    <tr><th scope="row">Cancellation</th><td>Free cancellation until 18 Dec<span class="sr-tag">Latest</span></td><td>Free cancellation until 11 Dec</td></tr>
+                    <tr class="is-same"><th scope="row">Free WiFi</th><td><span class="is-yes"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg><span class="vh">Yes</span></span></td><td><span class="is-yes"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg><span class="vh">Yes</span></span></td></tr>
+                    <tr><th scope="row">Availability</th><td>Bookable now</td><td>On request</td></tr>
+                    <tr><th scope="row"><span class="vh">Actions</span></th>
+                      <td><div class="sr-ct__act"><a class="sr-btn sr-btn--ink" href="#">Choose a room<span class="vh">: Sandbar House Maafushi</span></a><button class="sr-btn" type="button" aria-pressed="false">Add as a choice<span class="vh">: Sandbar House Maafushi</span></button><button class="sr-link" type="button">Remove from compare<span class="vh">: Sandbar House Maafushi</span></button></div></td>
+                      <td><div class="sr-ct__act"><a class="sr-btn sr-btn--ink" href="#">Choose a room<span class="vh">: Arena Beach Hotel</span></a><button class="sr-btn" type="button" aria-pressed="false">Add as a choice<span class="vh">: Arena Beach Hotel</span></button><button class="sr-link" type="button">Remove from compare<span class="vh">: Arena Beach Hotel</span></button></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="ds-ovrow ds-ovrow--2">
+          <div class="ds-ov">
+            <div class="ds-used"><h3 class="ds-used__n">Popover and menu</h3><p class="ds-cls"><span class="ds-nw">.bk-menu</span> under <span class="ds-nw">.bk-fbtn,</span> Bookings</p></div>
+            <p class="ds-p">Opens 8 under its button. The arrows move the active row (an ink ring while the keyboard drives it), Enter picks. Esc or a click outside closes it and focus goes back to the button; a closing menu is inert at once. Stays' popovers (<span class="ds-nw">.sr-pop</span>) work the same way. On a phone they open as sheets: Bookings' menus and Stays' Sort from the bottom, Stays' three pickers full screen over the search sheet.</p>
+            <div class="ds-frame ds-frame--menu" inert>
+              <div class="bk-fw">
+                <button class="bk-fbtn" type="button" aria-expanded="true"><span class="bk-fbtn__l">Created by</span><span class="bk-fbtn__v">Anyone</span><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-down"/></svg></button>
+                <div class="bk-menu" role="group" aria-label="Created by, preview">
+                  <label class="bk-find"><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg><span class="vh">Find a person</span><input type="text" placeholder="Find a person" autocomplete="off"></label>
+                  <ul class="bk-opts is-kb" role="listbox" aria-label="Created by">
+                    <li role="option" aria-selected="true" class="is-active"><span>Anyone</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+                    <li role="option" aria-selected="false"><span>Haseena</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+                    <li role="option" aria-selected="false"><span>Vanilla Icecream (you)</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+                    <li role="option" aria-selected="false"><span>White Peach</span><svg class="ic ic-18" aria-hidden="true"><use href="shared/icons.svg?v=5#i-check"/></svg></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ds-ov ds-desk">
+            <div class="ds-used"><h3 class="ds-used__n">Toast</h3><p class="ds-cls"><span class="ds-nw">.qb-toast</span> in <span class="ds-nw">.qb-toasts,</span> quotation builder</p></div>
+            <p class="ds-p">Ink, bottom centre, two at most. It stays 4.5 s (7 s with an action) and for as long as it is pointed at or focused; the live region reads it. An Undo also sits in the page, where focus lands.</p>
+            <div class="ds-frame ds-frame--toast" inert>
+              <div class="qb-toasts">
+                <div class="qb-toast is-in"><p class="qb-toast__t">Sent to Aadha. The answer comes back here and in Messages.</p></div>
+                <div class="qb-toast is-in"><p class="qb-toast__t">Day Visit to Adaaran Club Rannalhi removed. Customer pays $6,863.</p><button class="qb-toast__a" type="button">Undo</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-ov">
+          <div class="ds-used"><h3 class="ds-used__n">Sheets on a phone</h3><p class="ds-cls">.sheet with <span class="ds-nw">.sheet--bottom,</span> <span class="ds-nw">--full</span> or <span class="ds-nw">--left,</span> home.css and shell.js</p></div>
+          <p class="ds-p">One pattern for every sheet. The head sticks (56, plus 16 for the grabber on a bottom sheet): the close 44 (round, the well) on the 20 line, the title 17/24 600, an optional text action 44 tall. The body is padded 0 20, 20 at the bottom. The bar sticks at the bottom with a hairline, 12 20 plus the safe area, its main button 52, radius 16, full width.</p>
+          <p class="ds-p">AadhaShell.sheet opens it in the top layer with ::backdrop as the scrim; the rest of the page is inert and does not scroll; focus moves in (the current item, else the close) and stays inside. Esc, a tap on the scrim or the close button close the top sheet and focus goes back to the opener. Sheets stack: a picker opens over the search sheet. Closed, a sheet is hidden and 0 wide, never display:none.</p>
+          <ul class="ds-phones ds-phones--sheets">
+            <li><figure class="ds-phone"><span class="ds-phone__img"><img src="img/system/sheet-sort.png" alt="Bookings on a phone with the Sort bottom sheet open: grabber, close, the title Sort and four rows, Needs me first checked" width="390" height="844" loading="lazy"></span><figcaption><b>Bottom</b> Sort, Bookings. Slides up, radius 24 on the top corners, 88% of the screen at most, the grabber 36 x 4.</figcaption></figure></li>
+            <li><figure class="ds-phone"><span class="ds-phone__img"><img src="img/system/sheet-filters.png" alt="Stays on a phone with the Filters full sheet: the name box, the destination and facility groups, Show 7 stays on the bar" width="390" height="844" loading="lazy"></span><figcaption><b>Full</b> Filters, Stays. Slides up and covers the screen, radius 0, no grabber; Show 7 stays on the bar.</figcaption></figure></li>
+            <li><figure class="ds-phone"><span class="ds-phone__img"><img src="img/system/sheet-search.png" alt="Home on a phone with the Search full sheet: the tabs, five field tiles and the lime Search on the bar" width="390" height="844" loading="lazy"></span><figcaption><b>Full</b> Search, Home and Stays. Clear in the head; Search lime 52 on the bar.</figcaption></figure></li>
+            <li><figure class="ds-phone"><span class="ds-phone__img"><img src="img/system/sheet-menu.png" alt="Home on a phone with the menu sheet open from the left: the nav rows, Messages, the account and Ask AI" width="390" height="844" loading="lazy"></span><figcaption><b>Left</b> The menu, from 1023 down. min(320, 86vw), radius 24 on the right corners.</figcaption></figure></li>
+          </ul>
+        </div>
+
+        <div class="ds-ov">
+          <div class="ds-used"><h3 class="ds-used__n">Empty state</h3><p class="ds-cls"><span class="ds-nw">.bk-empty</span> (and <span class="ds-nw">.sr-empty),</span> Bookings and Stays</p></div>
+          <p class="ds-p">Takes the place of the list: a well, 64 padding, centred (on a phone 40 20 on Bookings, 32 16 on Stays). It says why the list is empty and offers one way out that leads back to rows.</p>
+          <div class="ds-demo">
+            <div class="bk-empty">
+              <span class="bk-empty__ic"><svg class="ic" aria-hidden="true"><use href="shared/icons.svg?v=5#i-search"/></svg></span>
+              <p class="bk-empty__t">No bookings match these filters</p>
+              <p class="bk-empty__p">Check the spelling, or clear the filters.</p>
+              <button class="bk-btn" type="button">Clear filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <section class="ds-sec" id="notes" aria-labelledby="notes-t">
+        <h2 class="bk-h2" id="notes-t">Notes for the developer</h2>
+        <p class="bk-why">What the pages do differently for one role, found while building this page. None of it is fixed here; each line names the files and selectors.</p>
+        <ol class="ds-notes">
+          <li><b>Scroll offset leaks.</b> <code class="ds-c">html{scroll-padding-top:…}</code> in stays.css (top, and again in its phone block) and <code class="ds-c">html{scroll-padding:0}</code> in quote.css apply to every page that loads them; on a page with both, quote.css wins and drops home.css's offset under the header. This page restores it in system.css. Scope them to <code class="ds-c">body.sr</code> and <code class="ds-c">body.qb</code>.</li>
+          <li><b>Navigation from 1024 to 1120.</b> home.css hides the header's nav from 1120 down (<code class="ds-c">.nav</code> in <code class="ds-c">@media (max-width:1120px)</code>), but the burger and the menu sheet only come from 1023 down (<code class="ds-c">mqMenu</code> in shell.js, <code class="ds-c">.menu-only</code> in home.css). Between 1024 and 1120 the header has neither, and the main navigation is only in the footer. Bring the burger up to 1120 (<code class="ds-c">mqMenu</code> and <code class="ds-c">.menu-only</code> at 1120), or keep the nav down to 1024.</li>
+          <li><b>Versions.</b> The sprite is <code class="ds-c">icons.svg?v=3</code> on index.html and <code class="ds-c">?v=4</code> on stays, quote, bookings and tables; shell.js asks for <code class="ds-c">?v=5</code>, the first version with <span class="ds-nw">i-menu</span>, <span class="ds-nw">i-sort</span> and <span class="ds-nw">i-copy</span>. Every page loads <code class="ds-c">home.css?v=5</code>.</li>
+          <li><b>Icon stroke and sizes.</b> The pages draw icons at a 1.6 stroke (<code class="ds-c">.ic</code>, home.css); the sprite itself sets none, and this page shows 1.6. Besides 16, 18, 20 and 24, icons are sized ad hoc: 13 (<code class="ds-c">.sr-tog__v .ic</code>, <code class="ds-c">.is-rows .sr-stars .ic</code>), 14 (<code class="ds-c">.sr-stars .ic</code>, <code class="ds-c">.qb-legchip .ic</code>, <code class="ds-c">.qb-nav__n .ic</code>, <code class="ds-c">.qb-ckrow__ic .ic</code> with stroke 2.2).</li>
+          <li><b>One component, two or three classes.</b> Breadcrumbs: <code class="ds-c">.sr-crumbs</code> and <code class="ds-c">.bk-crumbs</code> (identical). Empty state: <code class="ds-c">.sr-empty</code> and <code class="ds-c">.bk-empty</code>. Offer chip: <code class="ds-c">.sr-save</code> and <code class="ds-c">.qb-savechip</code>. Checkbox: <code class="ds-c">.sr-opt input</code> and <code class="ds-c">.bk-check</code>. Round close: <code class="ds-c">.xbtn</code> (Home, Stays) and <code class="ds-c">.rbtn</code> (<code class="ds-c">.qb-panel__x</code>, <code class="ds-c">.qb-drawer__x</code>). Scrim: <code class="ds-c">.scrim</code>, <code class="ds-c">.qb-scrim</code>, <code class="ds-c">.qb-dscrim</code> and the sheets' <code class="ds-c">::backdrop</code>, all ink .32. The white pages' header is written twice (<code class="ds-c">.sr .nav</code>, <code class="ds-c">.sr .iconbtn</code> in stays.css; <code class="ds-c">.bk .nav</code>, <code class="ds-c">.bk .iconbtn</code> in bookings.css); this page borrows <code class="ds-c">body.bk</code>.</li>
+          <li><b>The white 40 button three times.</b> <code class="ds-c">.sr-btn</code> and <code class="ds-c">.qb-btn</code> pad 16 (17 to the word with the border), <code class="ds-c">.bk-btn</code> pads 15 (16); <code class="ds-c">.bk-btn .ic</code> is ink 2, the others ink.</li>
+          <li><b>Disabled buttons.</b> 40% opacity on <code class="ds-c">.sr-btn</code>, <code class="ds-c">.bk-btn</code>, <code class="ds-c">.sr-ctog</code> and the round buttons; white with ink 3 text on <code class="ds-c">.qb-btn[aria-disabled="true"]</code>; the well with ink 3 on <code class="ds-c">.qb-btn--ink</code>, <code class="ds-c">.qb-send</code> and <code class="ds-c">.qb-dl</code>; none on <code class="ds-c">.cta</code> and <code class="ds-c">.go</code>. Text fields, selects and the text area have no disabled style.</li>
+          <li><b>Button line heights.</b> 15/20 on <code class="ds-c">.qb-send</code>, <code class="ds-c">.qb-dl</code> and <code class="ds-c">.qb-start__go</code>, 15/22 on <code class="ds-c">.bk-btn</code>, <code class="ds-c">.sr-btn</code> and <code class="ds-c">.qb-btn</code>.</li>
+          <li><b>Round buttons, pressed.</b> <code class="ds-c">.rbtn</code>, <code class="ds-c">.sbtn</code>, <code class="ds-c">.sr-sbtn</code>, <code class="ds-c">.qb-nbtn</code> and <code class="ds-c">.qb-mini button</code> press to .94; <code class="ds-c">.xbtn</code> and <code class="ds-c">.add</code>, in home.css's shared <code class="ds-c">:active</code> list, press to .98.</li>
+          <li><b>Text links.</b> <code class="ds-c">.more</code> and <code class="ds-c">.bk-link</code> are ink, <code class="ds-c">.qb-tlink</code> and <code class="ds-c">.sr-link</code> ink 2. Only <code class="ds-c">.qb-tlink</code> keeps a 32 target on a desktop (<code class="ds-c">min-height:32px</code>); the others are as tall as their line, 20 to 22.</li>
+          <li><b>Search boxes.</b> Three white boxes for one role: <code class="ds-c">.bk-search</code> 44 tall, the icon 10 before the text, 14 inset; <code class="ds-c">.sr-sbox</code> 40, 8, 12 (6 at the end); <code class="ds-c">.qb-search</code> 44, 8, 12. On a phone <code class="ds-c">.bk-search</code> takes 8 and 12 too.</li>
+          <li><b>Field labels.</b> One role, four styles, all ink 3: <code class="ds-c">.f__l</code> 13/16 500, <code class="ds-c">.qb-field__l</code> 12/16 400, <code class="ds-c">.bk-date__l</code> 13/18 600, <code class="ds-c">.qb-date__l</code> 12/16 400.</li>
+          <li><b>Popover and menu shadows.</b> <code class="ds-c">.sr-pop</code> (stays.css) and <code class="ds-c">.bk-menu</code> (bookings.css) do the same job with different shadows (see Elevation). Side overlays: <code class="ds-c">.qb-sheet</code> and <code class="ds-c">.qb-panel</code> at .16, <code class="ds-c">.qb-drawer</code> at .2.</li>
+          <li><b>Segmented controls.</b> The current item is white with <code class="ds-c">0 1px 2px rgba(0,0,0,.08)</code> in <code class="ds-c">.sr-kinds</code> and <code class="ds-c">.sr-view</code>, with a line ring and a softer shadow in <code class="ds-c">.qb-seg</code>, with an inset line ring in <code class="ds-c">.bk-seg</code>. Tracks: radius 12 with items 8 (sr, qb), radius 16 with items 12 (bk).</li>
+          <li><b>Tags and chips.</b> <code class="ds-c">.qb-tag</code> is radius 8, padding 0 6; <code class="ds-c">.sr-tag</code> is a pill, padding 0 8. Status: <code class="ds-c">.bk-chip</code> is 28, 13/18 with an icon; <code class="ds-c">.qb-status</code> (Draft) 24, 12/16 without. Counts: pills on <code class="ds-c">.iconbtn .count</code>, <code class="ds-c">.qtab__n</code>, <code class="ds-c">.sr-fbtn__n</code>, <code class="ds-c">.msheet__i .count</code>; radius 8 on <code class="ds-c">.bk-gcount</code> and <code class="ds-c">.bk-num</code>.</li>
+          <li><b>Overlay titles.</b> 20/26 on <code class="ds-c">.panel__t</code>, <code class="ds-c">.sr-cmp__t</code> and <code class="ds-c">.qb-drawer__t</code>; 22/28 on <code class="ds-c">.qb-panel__t</code>.</li>
+          <li><b>Values outside the tokens.</b> <code class="ds-c">#FAFAFA</code> (<code class="ds-c">.bk-table tbody tr:hover</code>), <code class="ds-c">#931F19</code> (<code class="ds-c">.qb-btn--late:hover</code>, <code class="ds-c">.qb-tlink--late:hover</code>), <code class="ds-c">#B3B3B3</code> (<code class="ds-c">body.qb</code>, the scrim over white), white at .72 for secondary text on ink (<code class="ds-c">.sr-adding__k</code>, <code class="ds-c">.sr-tog__n</code>, <code class="ds-c">.qb-chip__n</code>) but .8 on <code class="ds-c ds-c--brk"><span class="ds-nw">.days button</span><wbr><span class="ds-nw">[aria-checked="true"] span</span></code>. The photo badge <code class="ds-c">.sr-badge</code> is rgba(18,18,18,.72); the header glass <code class="ds-c">.top.is-stuck</code> is rgba(255,255,255,.86) with a hairline at rgba(18,18,18,.06). Radii written as numbers: <code class="ds-c">.bk-seg</code> 16, <code class="ds-c">.qb-sheet</code>, <code class="ds-c">.qb-panel</code> and <code class="ds-c">.qb-drawer</code> 24, <code class="ds-c">.qbtn</code> 10.</li>
+          <li><b>Paddings off the 4 and 8 grid.</b> 6, 10 and 14 pad tags, chips, fields and tabs: <code class="ds-c">.qb-tag</code> 0 6, <code class="ds-c">.bk-chip</code> and <code class="ds-c">.sr-facts li</code> 0 10 0 8, <code class="ds-c">.sr-save</code> 0 10, <code class="ds-c">.qb-date</code> 10 12, <code class="ds-c">.qb-offer</code> 10 16, <code class="ds-c">.qb-tbl</code> cells 10 0, <code class="ds-c">.qb-ta</code> 12 14, <code class="ds-c">.nav a</code>, <code class="ds-c">.sr-kinds a</code>, <code class="ds-c">.bk-find</code> and <code class="ds-c">.sr-qbox</code> 0 14. Bookings' bordered buttons pad 15, 11 and 13 (<code class="ds-c">.bk-btn</code> 0 15, <code class="ds-c">.bk-act .bk-btn</code> 0 11, <code class="ds-c">.bk-fbtn</code> 0 11 0 13), 16, 12 and 14 counting the 1 px border.</li>
+          <li><b>Two error patterns.</b> The nationality keeps its field and turns the line under it late with the alert (<code class="ds-c">.qb-late</code>, <code class="ds-c">.qb-help.is-late</code>); the typed date rings its tile late as well (<code class="ds-c ds-c--brk"><span class="ds-nw">.bk-date__f:has(input[type="text"]</span><wbr><span class="ds-nw">[aria-invalid="true"])</span></code>, <code class="ds-c">.bk-date__err</code>).</li>
+          <li><b>Money words and order.</b> For an owner the builder leads with the cost everywhere: the hotel card (<code class="ds-c">.qb-hotel__per .qb-own</code>, You pay Aadha), the price card (<code class="ds-c">.qb-line__amt</code>, then <code class="ds-c">.qb-sum.qb-own</code> above <code class="ds-c">.qb-total</code>) and the breakdown (<code class="ds-c">.qb-tbl tr.is-total</code>, You pay Aadha). Every other page leads with the customer price. The margin is "Your margin" on Home, Stays and the builder, "Margin" in Bookings rows (<code class="ds-c">.bk-pay .bk-s2</code>); the cost is "You pay" in Bookings, "You pay Aadha" in the builder, "Your cost" in Compare hotels.</li>
+          <li><b>Type.</b> 26/32 tracks -0.018em on <code class="ds-c">.lede</code> and -0.02em on <code class="ds-c">.trip__amt</code>, <code class="ds-c">.tile__amt</code>, <code class="ds-c">.sr-amt</code>. Size 28 has three line heights: 36 (<code class="ds-c">.sr-title</code>), 34 (<code class="ds-c">.qb-total b</code>, <code class="ds-c">.qb-sendc__amt</code>), 32 (<code class="ds-c">.due__amt</code>).</li>
+          <li><b>Page titles on a phone.</b> 26/32 on <code class="ds-c">.bk-title</code> and <code class="ds-c">.lede</code>, 22/28 on <code class="ds-c">.sr-title</code> (stays.css).</li>
+          <li><b>Money on a phone.</b> 22/28 on <code class="ds-c">.due__amt</code> (home.css), <code class="ds-c">.sr-amt</code> (stays.css) and the Bookings card's <code class="ds-c">.bk-pay .bk-amt</code> (bookings.css, from 1023 down); the package and panel prices keep 26/32 (<code class="ds-c">.trip__amt</code>, <code class="ds-c">.tile__amt</code>), as no phone rule resizes them.</li>
+          <li><b>Contrast in a comment.</b> home.css's header comment gives ink 3 as 6.4:1 on white and 5.8:1 on #F4F4F4. Measured, they are 6.48 and 5.90, so 6.5 and 5.9, as on this page.</li>
+          <li><b>Breakpoints.</b> The BREAKPOINTS comment in home.css says every page uses 1280, 1024 and 768 and no others, and names the 1360 and 1120 blocks as the laptop range. home.css, quote.css and bookings.css break at 1360, all four at 1120; quote.css also breaks at 1399 (<code class="ds-c">.qb-rv</code>), which the comment does not name.</li>
+          <li><b>Icons hidden with display:none.</b> In Stays' compact rows stays.css hides the photo badge, the fact chips, the Compare toggle, the stars after the first and the arrow of Choose a room with display:none (<code class="ds-c">.is-rows .sr-badge</code>, <code class="ds-c">.is-rows .sr-facts</code>, <code class="ds-c">.is-rows .sr-ptop</code>, <code class="ds-c">.is-rows .sr-stars .ic + .ic</code>, <code class="ds-c">.is-rows .sr-act .cta .ic</code>), so the sprite icons in them sit in 0 x 0 boxes, against the pages' own rule for anything that holds one (hide it with visibility; home.css, quote.css). The compact rows here leave those parts out of the markup.</li>
+          <li><b>Fades.</b> Of the finished pages, only Bookings' sideways rows fade at the right edge (<code class="ds-c">.bk-seg.has-more</code>, <code class="ds-c">.bk-frow.has-more</code>); Stays' kinds row (<code class="ds-c">.sr-kinds</code>) scrolls without one, and Home's rows rely on the peeking card.</li>
+        </ol>
+
+        <div class="ds-codebox">
+          <div class="ds-codebox__bar">
+            <p class="ds-codebox__t">The tokens, as in home.css</p>
+            <button class="bk-btn" type="button" aria-describedby="ds-copy-h" data-copy="ds-tokens"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-copy"/></svg><span data-copy-l>Copy</span></button>
+          </div>
+          <p class="vh" id="ds-copy-h">Copies the CSS variables below</p>
+<pre class="ds-code ds-codebox__pre" id="ds-tokens" role="group" aria-label="The tokens as CSS"><code>:root{
+  --page:#FFFFFF; --well:#F4F4F4; --well-2:#EBEBEB; --line:#E2E2E2; --rule:#D6D6D6;
+  --ink:#121212; --ink-hover:#2B2B2B; --ink-2:#444444; --ink-3:#5E5E5E;
+  --lime:#E3FE01; --lime-hover:#D7F000;
+  --late:#B3261E;
+  --r-card:24px; --r-panel:20px; --r-img:16px; --r-in:12px; --r-sm:8px;
+  --pad:8px;
+  --head:76px;
+  --wrap:1200px; --gut:40px;
+  --peek:96px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --t:.2s;
+}
+@media (max-width:1360px){ :root{--gut:56px} }
+@media (max-width:1120px){ :root{--gut:40px;--peek:48px} }
+@media (max-width:767px){ :root{--head:64px;--gut:20px;--peek:0px} }</code></pre>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <a class="logo" href="index.html" aria-label="Aadha Travel Links, home"><img class="logo__img" src="shared/aadha-logo.svg" alt="" width="154" height="28"></a>
+      <p class="foot__about">Contracted stays, transfers and experiences in the Maldives and India.</p>
+      <p class="foot__hrs"><svg class="ic ic-16" aria-hidden="true"><use href="shared/icons.svg?v=5#i-clock"/></svg><span>Every day, 09:00 to 18:00 Maldives&nbsp;time</span></p>
+    </div>
+    <nav class="foot__col" aria-labelledby="f-book">
+      <h2 class="foot__t" id="f-book">Book</h2>
+      <ul class="foot__links">
+        <li><a href="stays.html">Stays</a></li>
+        <li><a href="#">Transfers</a></li>
+        <li><a href="#">Experiences</a></li>
+        <li><a href="#">Packages</a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="f-work">
+      <h2 class="foot__t" id="f-work">Your work</h2>
+      <ul class="foot__links">
+        <li><a href="#">Quotations</a></li>
+        <li><a href="bookings.html">Bookings</a></li>
+        <li><a href="#">Payments due</a></li>
+      </ul>
+    </nav>
+    <nav class="foot__col" aria-labelledby="f-help">
+      <h2 class="foot__t" id="f-help">Help</h2>
+      <ul class="foot__links">
+        <li><a href="#">How pricing &amp; bookings work</a></li>
+        <li><a href="index.html#s-help">Questions agents ask</a></li>
+        <li><a href="#">WhatsApp Adhuham</a></li>
+        <li><a href="mailto:adhuham@aadhatravels.com">adhuham@aadhatravels.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="foot__base" data-photo>
+    <svg class="foot__paint" data-paint viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="f-paint" x="-20%" y="-40%" width="140%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.022" numOctaves="4" seed="17" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <filter id="f-brush" x="-10%" y="-200%" width="120%" height="500%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.07" numOctaves="3" seed="29" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="1.6"/>
+        </filter>
+        <filter id="f-strokes" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.09" numOctaves="3" seed="11"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.35"/>
+        </filter>
+        <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 .10  0 0 0 0 .12  0 0 0 0 .15  0 0 0 .12 0"/>
+        </filter>
+        <linearGradient id="f-ground" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#D5F1F6"/><stop offset=".3" stop-color="#D5F1F6"/><stop offset=".6" stop-color="#E8F2F9"/><stop offset="1" stop-color="#F0F6FA"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="220" fill="url(#f-ground)"/>
+      <g filter="url(#f-paint)">
+        <ellipse cx="240" cy="186" rx="560" ry="72" fill="#9ADFE7" opacity=".6"/>
+        <ellipse cx="700" cy="214" rx="460" ry="52" fill="#B9E8F0" opacity=".9"/>
+        <ellipse cx="560" cy="140" rx="360" ry="40" fill="#D5F1F6" opacity=".9"/>
+        <ellipse cx="1270" cy="180" rx="500" ry="74" fill="#DCEAF4" opacity=".95"/>
+      </g>
+      <g filter="url(#f-brush)">
+        <ellipse cx="380" cy="150" rx="430" ry="7" fill="#9ADFE7" opacity=".5"/>
+        <ellipse cx="200" cy="204" rx="330" ry="8" fill="#9ADFE7" opacity=".55"/>
+        <ellipse cx="760" cy="178" rx="300" ry="6" fill="#B9E8F0" opacity=".8"/>
+        <ellipse cx="1000" cy="208" rx="230" ry="5" fill="#D4E4EA" opacity=".9"/>
+        <ellipse cx="1180" cy="142" rx="340" ry="6" fill="#CDDEE4" opacity=".9"/>
+        <ellipse cx="1410" cy="196" rx="260" ry="6" fill="#DAE7F0" opacity=".9"/>
+      </g>
+      <rect width="1600" height="220" filter="url(#f-strokes)" opacity=".4"/>
+      <rect width="1600" height="220" filter="url(#f-grain)"/>
+    </svg>
+    <div class="wrap">
+      <div class="foot__row">
+        <p class="foot__c">© 2026 Aadha Travel Links</p>
+        <ul class="foot__legal">
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<p class="vh" id="live" aria-live="polite"></p>
+</body>
+</html>

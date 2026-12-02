@@ -6,6 +6,9 @@
   const $$ = (s, r = doc) => [...r.querySelectorAll(s)];
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const PHONE = matchMedia('(max-width: 767px)');
+  const P = { on: false, undo: [], sheets: {}, openers: {} };
+  const shellApi = () => (window.AadhaShell && window.AadhaShell.sheet ? window.AadhaShell : null);
   const anyUse = $('svg use');
   const SPRITE = anyUse ? anyUse.getAttribute('href').split('#')[0] : '';
   const NS = 'http://www.w3.org/2000/svg';
@@ -125,9 +128,11 @@
       setTimeout(() => t.remove(), reduced.matches ? 0 : 220);
     };
     const wait = ms => { clearTimeout(timer); timer = setTimeout(close, ms); };
+    t.qbClose = close;
     if (opts.action) {
       const a = btn('qb-toast__a', opts.action.label);
-      a.addEventListener('click', () => { close(); opts.action.fn(); });
+      a.qbAct = () => { close(); opts.action.fn(); };
+      a.addEventListener('click', a.qbAct);
       t.append(a);
     }
     t.addEventListener('pointerenter', () => clearTimeout(timer));
@@ -136,10 +141,26 @@
     t.addEventListener('focusout', () => wait(2500));
     toastBox.append(t);
     while (toastBox.children.length > 2) toastBox.firstElementChild.remove();
+    if (P.on && toastBox.hasAttribute('popover')) {
+      try { if (toastBox.matches(':popover-open')) toastBox.hidePopover(); toastBox.showPopover(); } catch (err) {  }
+    }
     requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('is-in')));
     wait(opts.ms || (opts.action ? 7000 : 4500));
     return close;
   };
+  const onSheetToast = e => P.on && html.classList.contains('has-sheet') && e.target instanceof Element && e.target.closest('.qb-toast');
+  ['pointerdown', 'mousedown'].forEach(type => addEventListener(type, e => {
+    if (onSheetToast(e)) e.preventDefault();
+  }, true));
+  addEventListener('click', e => {
+    const t = onSheetToast(e);
+    if (!t) return;
+    e.stopPropagation();
+    e.preventDefault();
+    const a = e.target.closest('.qb-toast__a');
+    if (a && a.qbAct) a.qbAct();
+    else if (t.qbClose) t.qbClose();
+  }, true);
   const isOff = b => b.getAttribute('aria-disabled') === 'true';
   const setOff = (b, off) => b.setAttribute('aria-disabled', off ? 'true' : 'false');
   const away = (node, on) => node.classList.toggle('qb-away', on);
@@ -215,6 +236,10 @@
   let sheetMode = 'open';
   let sheetSeq = 0;
   let keptY = 0;
+  const fixAt = y => {
+    sheet.style.setProperty('--qb-y', `${-y}px`);
+    sheet.style.setProperty('--qb-clip', `${y}px`);
+  };
   const setSheet = (mode, { instant = false } = {}) => {
     if (mode === sheetMode) return;
     const run = () => {
@@ -223,7 +248,7 @@
       Q.sheet = mode;
       const seq = ++sheetSeq;
       if (mode === 'open') {
-        sheet.style.setProperty('--qb-y', `${-keptY}px`);
+        fixAt(keptY);
         sheet.classList.remove('is-gone');
         sheet.inert = false;
         void sheet.offsetWidth;
@@ -234,12 +259,13 @@
           if (seq !== sheetSeq) return;
           sheet.classList.remove('is-fixed');
           sheet.style.removeProperty('--qb-y');
+          sheet.style.removeProperty('--qb-clip');
           window.scrollTo({ top: keptY, left: 0, behavior: 'instant' });
         });
       } else {
         if (from === 'open') {
           keptY = window.scrollY;
-          sheet.style.setProperty('--qb-y', `${-keptY}px`);
+          fixAt(keptY);
           sheet.classList.add('is-fixed');
         }
         if (mode === 'off') keptY = 0;
@@ -315,6 +341,7 @@
     e.preventDefault();
     const target = doc.getElementById(g.dataset.goto);
     if (!target) return;
+    if (P.on && g.closest('.sheet')) shellApi().sheet.closeAll();
     if (Q.view !== 'build') go('');
     const step = target.closest('[data-step]');
     if (step) holdSpy(step.dataset.step);
@@ -324,7 +351,8 @@
     const b = e.target instanceof Element && e.target.closest('[data-go]');
     if (!b || isOff(b)) return;
     e.preventDefault();
-    const opts = { opener: b };
+    const more = b.closest('.qb-asheet');
+    const opts = { opener: (more && more.qbOpener) || b };
     Object.entries(b.dataset).forEach(([k, v]) => { if (k !== 'go') opts[k] = v; });
     go(b.dataset.go, opts);
   });
@@ -678,7 +706,11 @@
       scrim.classList.add('is-open');
       setTab('away');
     };
-    if (instant) instantly(run);
+    if (P.on) {
+      scrim.classList.add('is-open');
+      setTab('away');
+      panelSheet();
+    } else if (instant) instantly(run);
     else run();
     qtab.inert = true;
     panelTitle.focus({ preventScroll: true });
@@ -687,6 +719,8 @@
     if (!panelOpen) return;
     panelOpen = false;
     panel.classList.remove('is-open');
+    const S = shellApi();
+    if (S && S.sheet.isOpen(panel)) S.sheet.close(panel, { returnFocus: false });
     qtab.inert = false;
     $$('.qb-draft .qb-ask').forEach(a => a.remove());
     if (next === null && sheetMode !== 'open') {
@@ -1087,6 +1121,19 @@
     if (r.top >= 152 && r.top <= innerHeight - 240) return;
     node.scrollIntoView({ behavior: instant ? 'instant' : smooth(), block });
   };
+  const revealIn = (sc, node, { instant = false } = {}) => {
+    if (!sc || !node) return;
+    const head = $(':scope > .sheet__head', sc);
+    const foot = $(':scope > .qb-efoot, :scope > .sheet__foot', sc);
+    const top = (head ? head.offsetHeight : 0) + 8;
+    const bottom = sc.clientHeight - (foot ? foot.offsetHeight : 0) - 8;
+    const r = node.getBoundingClientRect();
+    const y = r.top - sc.getBoundingClientRect().top - sc.clientTop;
+    let d = 0;
+    if (y < top || r.height > bottom - top) d = y - top;
+    else if (y + r.height > bottom) d = y + r.height - bottom;
+    if (Math.abs(d) > 1) sc.scrollBy({ top: d, behavior: instant ? 'instant' : smooth() });
+  };
   const keepFocus = (box, fn) => {
     const a = doc.activeElement;
     const fk = a && box.contains(a) && a.dataset ? a.dataset.fk : null;
@@ -1095,6 +1142,22 @@
       const n = $(`[data-fk="${fk}"]`, box);
       if (n) n.focus({ preventScroll: true });
     }
+  };
+  const editHost = (title, sub) => {
+    if (!P.on) return null;
+    const S = shellApi();
+    const s = phoneSheet({ kind: 'bottom', title, sub, cls: 'qb-esheet' });
+    doc.body.append(s);
+    let done = false;
+    return {
+      el: s,
+      open: opener => S.sheet.open(s, { opener, onClose: () => { if (!done && Edit.cur && !Edit.closing) closeEdit(); } }),
+      close: () => {
+        done = true;
+        if (S.sheet.isOpen(s)) S.sheet.close(s, { returnFocus: false });
+        setTimeout(() => s.remove(), 400);
+      },
+    };
   };
   const footBar = (label, lead, ...actions) => {
     const foot = el('div', 'qb-efoot');
@@ -1185,7 +1248,8 @@
     const card = doc.getElementById(`qb-hotel-${k}`);
     const head = $('.qb-hotel__head', card);
     const keep = n => n === head || (kind === 'meal' && n.matches('.qb-room'));
-    const made = [...card.children].filter(n => !keep(n));
+    const host = editHost(kind === 'rooms' ? 'Edit rooms' : 'Change meal plan', h.name);
+    const made = host ? [] : [...card.children].filter(n => !keep(n));
     made.forEach(n => away(n, true));
     const party = { a: TRIP.adults, c: TRIP.children };
     const placedNow = partyOf(h.rooms);
@@ -1202,7 +1266,8 @@
       save: isRooms ? 'Save rooms' : 'Save meal plan',
       onSave: () => (isRooms ? saveRooms() : saveMeal()),
     });
-    card.append(body, F.foot);
+    const box = host ? host.el : card;
+    box.append(body, F.foot);
     const listKey = (i, p2) => (p2 ? `${i}:2` : `${i}`);
     const parseList = key => { const [i, p] = String(key).split(':'); return [Number(i), p === '2']; };
     const parts = () => partsOf(h, draft.rooms, draft.split);
@@ -1380,6 +1445,7 @@
       t.id = tId;
       t.tabIndex = -1;
       t.dataset.fk = 'title';
+      if (host) t.classList.add('vh');
       const box = el('div', 'qb-rbox qb-rbox--list');
       const hd = el('p', 'qb-rlist__h qb-rlist__h--q', `Price for ${h.rooms.length > 1 ? `all ${h.rooms.length} rooms` : '1 room'}, ${h.nights} nights`);
       hd.id = `${tId}-lh`;
@@ -1391,7 +1457,7 @@
       box.append(hd, radioGroup(t.id, rows));
       body.replaceChildren(t, el('p', 'qb-edit__h', 'One meal plan for every room at this hotel.'), box);
     };
-    const render = () => keepFocus(card, () => {
+    const render = () => keepFocus(box, () => {
       if (isRooms) renderRooms();
       else renderMeal();
       const [text, ok] = isRooms ? roomsStatus() : mealStatus();
@@ -1411,7 +1477,8 @@
       render();
       const c = $(`input[name="qb-split-${k}"]:checked`, body);
       if (c) c.focus({ preventScroll: true });
-      reveal($('.qb-split', body), { block: 'nearest' });
+      if (host) revealIn(host.el, $('.qb-split', body));
+      else reveal($('.qb-split', body), { block: 'nearest' });
       say('Split stay, same hotel. Pick the night to split from.');
     };
     const step = (key, d) => {
@@ -1465,6 +1532,7 @@
           const picked = $(`input[name="${name}"]:checked`, body);
           say(`Room list open for Room ${i + 1}. ${$$(`input[name="${name}"]`, body).length} rooms.`);
           if (picked) picked.focus({ preventScroll: true });
+          if (host) revealIn(host.el, $('.qb-rlist', body));
         }
         return;
       }
@@ -1474,6 +1542,7 @@
         render();
         const ch = $(`[data-fk="list${key}"]`, body);
         if (ch) ch.focus({ preventScroll: true });
+        if (host && ch) revealIn(host.el, ch);
       }
     });
     body.addEventListener('change', e => {
@@ -1516,8 +1585,9 @@
       toast(`${mealName(h)} saved at ${h.name}. Customer pays ${fmt(T.cust)}.`);
     };
     const e = startEdit(kind, {
-      card, foot: F.foot, opener: opts.opener, fallback: $('.qb-hotel__name', card), hotel: k,
-      teardown: () => { body.remove(); F.foot.remove(); made.forEach(n => away(n, false)); },
+      card, box, host, foot: F.foot, opener: opts.opener, fallback: $('.qb-hotel__name', card), hotel: k,
+      reopen: { hotelId: k },
+      teardown: () => { body.remove(); F.foot.remove(); made.forEach(n => away(n, false)); if (host) host.close(); },
       refresh: render,
       openSplit: isRooms ? openSplit : null,
       esc: () => {
@@ -1527,22 +1597,27 @@
         render();
         const ch = $(`[data-fk="list${key}"]`, body);
         if (ch) ch.focus({ preventScroll: true });
+        if (host && ch) revealIn(host.el, ch);
         return true;
       },
     });
     if (opts.list != null && isRooms && h.order.length > 1) draft.list = String(opts.list);
+    if (host) host.open(opts.opener);
     render();
-    reveal(card, { instant: !!opts.first || !!opts.fromHash });
+    if (!host) reveal(card, { instant: !!opts.first || !!opts.fromHash });
     const [li, lp2] = draft.list !== '' ? parseList(draft.list) : [-1, false];
     const first = (opts.split && $(`input[name="qb-split-${k}"]:checked`, body))
       || (li >= 0 && $(`input[name="qb-room-${k}-${li}${lp2 ? 'b' : ''}"]:checked`, body))
       || $(`#${tId}`, body);
     first.focus({ preventScroll: true });
+    if (host && li >= 0) revealIn(host.el, $('.qb-rlist', body), { instant: true });
+    else if (host && opts.split) revealIn(host.el, $('.qb-split', body), { instant: true });
     return e;
   };
   const legEdit = (opts = {}) => {
     const card = doc.getElementById('qb-leg-move');
-    const made = ['.qb-leg__what', '.qb-leg__end'].map(s => $(s, card)).filter(Boolean);
+    const host = editHost('Change transfer', 'Between hotels, Thu 10 Dec');
+    const made = host ? [] : ['.qb-leg__what', '.qb-leg__end'].map(s => $(s, card)).filter(Boolean);
     made.forEach(n => away(n, true));
     let picked = MOVE.opt;
     const body = el('div', 'qb-edit qb-edit--leg');
@@ -1558,8 +1633,9 @@
     rm.dataset.todo = 'remove-leg';
     lead.append(ask, rm);
     const F = editFoot({ label: 'The boat between the hotels: use or cancel', lead, save: 'Use this', onSave: () => use() });
-    card.append(body, F.foot);
-    const render = () => keepFocus(card, () => {
+    const hbox = host ? host.el : card;
+    hbox.append(body, F.foot);
+    const render = () => keepFocus(hbox, () => {
       const cur = MOVE.opts[MOVE.opt];
       const rows = Object.keys(MOVE.opts).map(id => {
         const o = MOVE.opts[id];
@@ -1591,12 +1667,13 @@
       toast(`The move between hotels is now by ${o.mode}. Customer pays ${fmt(T.cust)}.`);
     };
     const e = startEdit('leg', {
-      card, foot: F.foot, opener: opts.opener, fallback: $('.qb-leg__route', card),
-      teardown: () => { body.remove(); F.foot.remove(); made.forEach(n => away(n, false)); },
+      card, box: hbox, host, foot: F.foot, opener: opts.opener, fallback: $('.qb-leg__route', card), reopen: { leg: 'move' },
+      teardown: () => { body.remove(); F.foot.remove(); made.forEach(n => away(n, false)); if (host) host.close(); },
       refresh: render,
     });
+    if (host) host.open(opts.opener);
     render();
-    reveal(card, { instant: !!opts.first || !!opts.fromHash });
+    if (!host) reveal(card, { instant: !!opts.first || !!opts.fromHash });
     t.focus({ preventScroll: true });
     return e;
   };
@@ -1635,8 +1712,9 @@
   };
   const blockEdit = (kind, opts = {}) => {
     const row = kind === 'adding' ? $('.qb-addrow') : $(`[data-more-row="${kind}"]`);
-    away(row, true);
-    const asked = kind === 'ask' ? $('[data-asked]') : null;
+    const host = editHost({ choice: 'Add a choice', ask: 'Ask Aadha', adding: 'Add another hotel' }[kind]);
+    if (!host) away(row, true);
+    const asked = kind === 'ask' && !host ? $('[data-asked]') : null;
     if (asked) asked.hidden = true;
     const blk = el('section', 'qb-blk');
     const tId = `qb-blk-${kind}-t`;
@@ -1682,7 +1760,12 @@
         toast('Sent to Aadha. The answer comes back here and in Messages.');
       });
       foot = footBar('The request to Aadha: send or cancel', note, send);
-      blk.append(t, el('p', 'qb-blk__p', 'Requests for anything the steps above do not have.'));
+      const lead = el('p', 'qb-blk__p', 'Requests for anything the steps above do not have.');
+      if (host) {
+        eb.classList.add('vh');
+        if (!ASKED.length) lead.classList.add('vh');
+      }
+      blk.append(t, lead);
       if (ASKED.length) blk.append(askedRows());
       blk.append(eb, q);
       if (where) {
@@ -1736,12 +1819,17 @@
       foot = footBar('Adding a hotel: find one, or cancel', note, find);
       blk.append(t, q, chips, prev, foot);
     }
-    row.after(blk);
+    if (host) {
+      if (kind !== 'ask' || !ASKED.length) t.classList.add('vh');
+      host.el.append(blk, foot);
+    } else row.after(blk);
     const e = startEdit(kind, {
-      card: blk, foot, opener: opts.opener, fallback: kind === 'adding' ? row : $('button', row),
-      teardown: () => { blk.remove(); away(row, false); if (asked && asked.isConnected) asked.hidden = false; },
+      card: blk, box: host ? host.el : blk, host, foot, opener: opts.opener, fallback: kind === 'adding' ? row : $('button', row),
+      reopen: { kind: opts.kind, hotelId: opts.hotelId, leg: opts.leg },
+      teardown: () => { blk.remove(); away(row, false); if (asked && asked.isConnected) asked.hidden = false; if (host) host.close(); },
     });
-    reveal(blk, { instant: !!opts.first || !!opts.fromHash, block: 'nearest' });
+    if (host) host.open(opts.opener);
+    else reveal(blk, { instant: !!opts.first || !!opts.fromHash, block: 'nearest' });
     t.focus({ preventScroll: true });
     if (kind === 'ask' && opts.kind) say(`Ask Aadha: ${KIND_WORD[opts.kind]}`);
     return e;
@@ -2319,6 +2407,7 @@
     wrap.append(main, renderSend());
     checkView.replaceChildren(wrap);
     renderChecks();
+    if (P.on) phoneCheck(true);
   };
   checkView.addEventListener('change', e => {
     const s = e.target instanceof Element && e.target.closest('[data-ck-nat]');
@@ -2401,7 +2490,7 @@
   const stateAsk = (opts = {}) => { blockEdit('ask', opts); return endEdit; };
   const stateBreakdown = (opts = {}) => {
     const a = doc.activeElement;
-    const opener = opts.opener || (a && a !== doc.body ? a : null) || $('[data-go="breakdown"]');
+    const opener = opts.opener || (a && a !== doc.body ? a : null) || (P.on ? $('.qb-pbar__money') : $('[data-go="breakdown"]'));
     renderBreakdown();
     dBody.scrollTop = 0;
     dHead.classList.remove('is-stuck');
@@ -2409,18 +2498,26 @@
       dscrim.classList.add('is-open');
       drawer.classList.add('is-open');
     };
-    if (opts.first) instantly(run);
-    else run();
+    if (!P.on) {
+      if (opts.first) instantly(run);
+      else run();
+    }
     html.style.setProperty('--sbw', `${Math.max(0, innerWidth - html.clientWidth)}px`);
     html.classList.add('is-locked');
     sheet.inert = true;
+    if (P.on) shellApi().sheet.open(drawer, { opener, focus: dTitle, onClose: () => { if (Q.overlay === 'breakdown') endOverlay(); } });
     dTitle.focus({ preventScroll: true });
     return () => {
       drawer.classList.remove('is-open');
       dscrim.classList.remove('is-open');
       html.classList.remove('is-locked');
       sheet.inert = Q.sheet !== 'open';
-      if (opener && opener.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
+      const S = shellApi();
+      if (S && S.sheet.isOpen(drawer)) S.sheet.close(drawer, { returnFocus: false });
+      const can = n => n && n.isConnected && n.getClientRects().length
+        && (!P.on || (getComputedStyle(n).visibility !== 'hidden' && !n.closest('[inert]')));
+      const back = can(opener) ? opener : (P.on ? [$('.qb-pbar__money'), $('#qb-name')].find(can) : null);
+      if (back) back.focus({ preventScroll: true });
     };
   };
   const stateStaff = () => {
@@ -2450,9 +2547,24 @@
       if (had) sendBtn.focus({ preventScroll: true });
     };
   };
+  const statePhoneSheet = key => (opts = {}) => {
+    const s = P.sheets[key];
+    const S = shellApi();
+    if (!P.on || !s || !S) return null;
+    let leaving = false;
+    S.sheet.open(s, { opener: opts.opener || P.openers[key], onClose: () => { if (!leaving && Q.overlay === key) endOverlay(); } });
+    s.scrollTop = 0;
+    if (key === 'trip' && !TRIP.nationality) revealIn(s, nat.closest('.qb-grp'), { instant: true });
+    return () => {
+      leaving = true;
+      if (S.sheet.isOpen(s)) S.sheet.close(s, { returnFocus: false });
+    };
+  };
   const STATES = {
     '': stateBuild,
     panel: statePanel,
+    trip: statePhoneSheet('trip'),
+    price: statePhoneSheet('price'),
     day: stateDay,
     rooms: stateRooms,
     'rooms-list': stateRoomsList,
@@ -2466,25 +2578,29 @@
     staff: stateStaff,
     check: stateCheck,
   };
-  const OVERLAYS = new Set(['breakdown']);
+  const OVERLAYS = new Set(['breakdown', 'trip', 'price']);
+  const UNDER = { breakdown: 'price' };
   let current = null;
   let leaveCurrent = null;
-  let leaveOverlay = null;
+  const overlays = [];        
+  const topOverlay = () => (overlays.length ? overlays[overlays.length - 1].name : null);
   const syncHash = name => {
     const want = name ? `#${name}` : '';
     if (location.hash === want) return;
     history.replaceState(history.state, '', `${location.pathname}${location.search}${want}`);
   };
-  const closeOverlay = next => {
-    if (!Q.overlay) return;
-    const l = leaveOverlay;
-    leaveOverlay = null;
-    Q.overlay = null;
-    if (l) l(next);
+  const popOverlay = next => {
+    const o = overlays.pop();
+    Q.overlay = topOverlay();
+    if (o && o.leave) o.leave(next);
+  };
+  const closeOverlay = (next, keep = null) => {
+    while (overlays.length && topOverlay() !== keep) popOverlay(next);
   };
   const endOverlay = () => {
-    closeOverlay(current);
-    syncHash(current || '');
+    if (!overlays.length) return;
+    popOverlay(overlays.length > 1 ? overlays[overlays.length - 2].name : current);
+    syncHash(Q.overlay || current || '');
   };
   const rename = name => {
     if (!has(STATES, name) || name === current) return;
@@ -2492,8 +2608,13 @@
     Q.state = name;
     if (!Q.overlay) syncHash(name);
   };
+  const PHONE_STATES = new Set(['trip', 'price']);
   const go = (name = '', opts = {}) => {
     if (!has(STATES, name)) return false;
+    if (PHONE_STATES.has(name) && !P.on) {
+      name = '';
+      opts = { ...opts, fromHash: false };
+    }
     if (name === '' && Q.role === 'staff') {
       if (opts.fromHash) { setRole('owner'); syncRv(); }
       else name = 'staff';
@@ -2504,12 +2625,26 @@
     }
     if (OVERLAYS.has(name)) {
       if (Q.overlay === name) return true;
-      closeOverlay(name);
+      if (overlays.some(o => o.name === name)) {
+        closeOverlay(name, name);
+        if (!opts.fromHash) syncHash(name);
+        return true;
+      }
+      closeOverlay(name, UNDER[name] || null);
       if (current === null) go('', { fromHash: true, first: true });
+      else if (PHONE_STATES.has(name) && current === 'panel') go(Q.role === 'staff' ? 'staff' : '', { fromHash: true });
       if (Q.sheet !== 'open') setSheet('open', { instant: true });
+      const o = { name, leave: null };
+      overlays.push(o);
       Q.overlay = name;
       const r = STATES[name](opts);
-      leaveOverlay = typeof r === 'function' ? r : null;
+      o.leave = typeof r === 'function' ? r : null;
+      if (PHONE_STATES.has(name) && !o.leave) {
+        overlays.pop();
+        Q.overlay = topOverlay();
+        if (opts.fromHash) syncHash(Q.overlay || current || '');
+        return false;
+      }
       if (!opts.fromHash) syncHash(name);
       return true;
     }
@@ -2531,11 +2666,11 @@
     return true;
   };
   Q.beforeGo = (name, opts = {}) => {
-    if (Edit.cur && !Edit.closing && !OVERLAYS.has(name)) {
+    if (Edit.cur && !Edit.closing && name !== 'breakdown') {
       const pair = n => (n === 'rooms-list' || n === 'split' ? 'rooms' : n);
       if (pair(name) === pair(current) && (!opts.hotelId || opts.hotelId === Edit.cur.hotel)) {
-        const t = $('.qb-edit__t, .qb-blk__t', Edit.cur.card);
-        reveal(Edit.cur.card);
+        const t = $('.qb-edit__t, .qb-blk__t', Edit.cur.box || Edit.cur.card);
+        if (!Edit.cur.host) reveal(Edit.cur.card);
         if (name === 'split' && Edit.cur.openSplit) Edit.cur.openSplit();
         else if (t) t.focus({ preventScroll: true });
         return false;
@@ -2564,6 +2699,15 @@
     if (h === null || !has(STATES, h) || h === (Q.overlay || current)) return;
     go(h, { fromHash: true });
   });
+  const MENU = matchMedia('(max-width: 1023px)');
+  const dropMenu = () => {
+    if (location.hash !== '#menu' || !MENU.matches) return false;
+    syncHash(Q.overlay || current || '');
+    return true;
+  };
+  dropMenu();
+  addEventListener('hashchange', e => { if (dropMenu()) e.stopImmediatePropagation(); });
+  MENU.addEventListener('change', dropMenu);
   const probe = $('.qb-behind .iconbtn use');
   const painted = () => {
     try { const b = probe.getBBox(); return b.width > 0 && b.height > 0; } catch (e) { return false; }
@@ -2582,8 +2726,256 @@
     u.setAttribute('href', '');
     u.setAttribute('href', h);
   });
+  const phoneSheet = ({ kind, title, sub, id, cls }) => {
+    const s = shellApi().sheet.make({ kind, title, id, cls });
+    if (sub) {
+      const t = $('.sheet__title', s);
+      const wrap = el('div', 'qb-shead');
+      t.replaceWith(wrap);
+      const line = el('p', 'qb-shead__sub', sub);
+      line.id = `${t.id}-sub`;
+      wrap.append(t, line);
+      s.setAttribute('aria-labelledby', `${t.id} ${line.id}`);
+    }
+    return s;
+  };
+  const edgeFade = sc => {
+    const upd = () => {
+      sc.classList.toggle('has-more', sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 2);
+      sc.classList.toggle('has-less', sc.scrollLeft > 2);
+    };
+    sc.addEventListener('scroll', upd, { passive: true });
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(upd) : null;
+    if (ro) { ro.observe(sc); [...sc.children].forEach(c => ro.observe(c)); }
+    upd();
+    return () => { sc.removeEventListener('scroll', upd); if (ro) ro.disconnect(); sc.classList.remove('has-more', 'has-less'); };
+  };
+  const followCurrent = nav => {
+    const tail = () => {
+      const last = nav.lastElementChild;
+      if (last && !nav.hidden) nav.style.paddingRight = `${Math.max(0, nav.clientWidth - 27 - last.offsetWidth)}px`;
+    };
+    const show = () => {
+      if (nav.hidden) return;
+      tail();
+      const a = $('a[aria-current]', nav);
+      if (!a) return;
+      const d = a === nav.firstElementChild ? -nav.scrollLeft
+        : a === nav.lastElementChild ? nav.scrollWidth - nav.clientWidth - nav.scrollLeft
+          : a.getBoundingClientRect().left - nav.getBoundingClientRect().left - 28;
+      if (Math.abs(d) > 1) nav.scrollBy({ left: d, behavior: reduced.matches ? 'auto' : 'smooth' });
+    };
+    const mo = new MutationObserver(show);
+    mo.observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(tail) : null;
+    if (ro) { ro.observe(nav, { box: 'border-box' }); if (nav.lastElementChild) ro.observe(nav.lastElementChild); }
+    show();
+    return () => { mo.disconnect(); if (ro) ro.disconnect(); nav.style.paddingRight = ''; };
+  };
+  const renderTripSum = () => {
+    const c = P.tsum;
+    if (!c) return;
+    c.name.textContent = TRIP.name || 'No name yet';
+    c.name.classList.toggle('is-empty', !TRIP.name);
+    c.dates.textContent = `${TRIP.dates}, ${TRIP.nights} nights`;
+    nwParts(c.who, [...guestParts(), plural(TRIP.rooms, 'room', 'rooms'), ...(TRIP.occasion && TRIP.occasion !== 'None' ? [TRIP.occasion] : [])]);
+    c.nat.classList.toggle('is-late', !TRIP.nationality);
+    c.nat.replaceChildren(...(TRIP.nationality ? [`Nationality: ${TRIP.nationality}`] : [icon('i-alert', 16), 'Nationality not set']));
+  };
+  nameIn.addEventListener('input', renderTripSum);
+  nat.addEventListener('change', renderTripSum);
+  $('[data-occ]').addEventListener('change', renderTripSum);
+  Q.onParty.push(renderTripSum);
+  const phoneCheck = on => {
+    const main = $('.qb-check__main', checkView);
+    const card = $('.qb-sendc', checkView);
+    if (!main || !card) return;
+    const notes = $('.qb-sendn', checkView);
+    if (on && !notes) {
+      const n = el('div', 'qb-sendn');
+      n.append(...$$('.qb-sendc__p, .qb-sendc__st, .qb-sendc__n', card));
+      main.append(n);
+    } else if (!on && notes) {
+      const dl = $('[data-dl]', card);
+      const p = $('.qb-sendc__p', notes);
+      if (p && dl) dl.before(p);
+      card.append(...$$('.qb-sendc__st, .qb-sendc__n', notes));
+      notes.remove();
+    }
+    const when = $('.qb-gets__when', main);
+    if (when) {
+      const parts = [`${TRIP.dates} 2026`, `${TRIP.nights} nights`, ...guestParts()];
+      if (on) nwParts(when, parts);
+      else when.textContent = parts.join(', ');
+    }
+  };
+  const panelSheet = () => shellApi().sheet.open(panel, { focus: panelTitle, onClose: () => { if (panelOpen && !P.tearing) closePanel({ focusTab: true }); } });
+  const holdOpen = () => {
+    const h = { breakdown: Q.overlay === 'breakdown' };
+    if (Edit.cur && current && has(STATES, current)) {
+      h.name = current;
+      h.opts = { ...(Edit.cur.reopen || {}) };
+      if (Edit.cur.kind === 'ask') {
+        const ta = $('#qb-ask-ta');
+        const kind = $('input[name="qb-ask-kind"]:checked');
+        if (ta) h.text = ta.value;
+        if (kind) h.opts.kind = kind.value;
+      }
+    }
+    if (Edit.cur) closeEdit();
+    if (Q.overlay) {
+      closeOverlay(current);
+      syncHash(current || '');
+    }
+    return h;
+  };
+  const openAgain = h => {
+    if (h.name && go(h.name, { ...h.opts, first: true }) && h.text) {
+      const ta = $('#qb-ask-ta');
+      if (ta) { ta.value = h.text; ta.dispatchEvent(new Event('input')); }
+    }
+    if (h.breakdown) go('breakdown');
+  };
+  const buildPhone = () => {
+    const S = shellApi();
+    if (P.on || !PHONE.matches || !S) return;
+    const held = holdOpen();
+    P.on = true;
+    const U = P.undo;
+    html.classList.add('qb-phone');
+    U.push(() => html.classList.remove('qb-phone'));
+    const closeB = $('[data-close]');
+    const closeAt = closeB.parentElement;
+    head.prepend(closeB);
+    const hideUse = $('[data-hide] use');
+    const hideWas = hideUse.getAttribute('href');
+    hideUse.setAttribute('href', `${SPRITE}#i-down`);
+    U.push(() => { closeAt.append(closeB); hideUse.setAttribute('href', hideWas); });
+    const search = $('.qb-behind .search');
+    if (search) {
+      const sum = el('div', 'ssum');
+      const tx = el('span', 'ssum__txt');
+      tx.append(el('span', 'ssum__t', 'Where to?'), el('span', 'ssum__v', 'Anywhere, 17-20 Dec, 2 adults, India'));
+      sum.append(icon('i-search'), tx);
+      search.before(sum);
+      U.push(() => sum.remove());
+    }
+    const dates = el('p', 'qb-when qb-when--ph', `${TRIP.dates}, ${TRIP.nights} nights`);
+    whenOut.after(dates);
+    U.push(() => dates.remove());
+    const bar = el('div', 'qb-pbar');
+    const row = el('div', 'qb-pbar__row');
+    const money = btn('qb-pbar__money');
+    money.dataset.go = 'price';
+    money.setAttribute('aria-haspopup', 'dialog');
+    money.setAttribute('aria-controls', 'qb-price-sheet');
+    const v = el('span', 'qb-pbar__v');
+    const amt = el('span', null, fmt(totals().cust));
+    amt.dataset.m = 'total';
+    v.append(amt, icon('i-down', 16));
+    money.append(el('span', 'qb-pbar__l', 'Customer pays'), v, vh(', open the price'));
+    const sendAt = sendBtn.nextElementSibling;
+    const whyAt = why.parentElement;
+    row.append(money, sendBtn);
+    bar.append(why, row);
+    sheet.append(bar);
+    U.push(() => { whyAt.append(why); sendAt.before(sendBtn); bar.remove(); });
+    const card = el('section', 'qb-tsum');
+    card.setAttribute('aria-labelledby', 'qb-tsum-t');
+    const h2 = el('h2', 'vh', 'The trip');
+    h2.id = 'qb-tsum-t';
+    const edit = btn('qb-btn qb-tsum__edit', 'Edit trip');
+    edit.dataset.go = 'trip';
+    edit.setAttribute('aria-haspopup', 'dialog');
+    edit.setAttribute('aria-controls', 'qb-trip-sheet');
+    P.tsum = { name: el('p', 'qb-tsum__name'), dates: el('p', 'qb-tsum__l'), who: el('p', 'qb-tsum__l'), nat: el('p', 'qb-tsum__nat') };
+    card.append(h2, el('p', 'qb-eyebrow', `Quotation ${TRIP.ref}`), edit, P.tsum.name, P.tsum.dates, P.tsum.who, P.tsum.nat);
+    $('[data-view="build"]').prepend(card);
+    renderTripSum();
+    U.push(() => { card.remove(); P.tsum = null; });
+    const side = $('.qb-side');
+    const trip = $('.qb-trip', side);
+    const tsheet = phoneSheet({ kind: 'bottom', title: 'The trip', id: 'qb-trip-sheet', cls: 'qb-tsheet' });
+    const tbody = el('div', 'sheet__body');
+    tbody.append(trip);
+    const tfoot = el('div', 'sheet__foot');
+    const done = btn('sheet__cta', 'Done');
+    done.setAttribute('data-sheet-close', '');
+    tfoot.append(done);
+    tsheet.append(tbody, tfoot);
+    const pbox = $('.qb-pricebox', side);
+    const price = $('[data-price]', pbox);
+    const psheet = phoneSheet({ kind: 'bottom', title: 'Price', id: 'qb-price-sheet', cls: 'qb-psheet' });
+    const pbody = el('div', 'sheet__body');
+    pbody.append(price);
+    psheet.append(pbody);
+    doc.body.append(tsheet, psheet);
+    P.sheets = { trip: tsheet, price: psheet };
+    P.openers = { trip: edit, price: money };
+    U.push(() => { side.prepend(trip); pbox.append(price); tsheet.remove(); psheet.remove(); P.sheets = {}; P.openers = {}; });
+    const s1 = $('[data-step-link="s1"] .qb-nav__t');
+    const s1Was = s1.textContent;
+    s1.textContent = 'Stays';
+    U.push(() => { s1.textContent = s1Was; });
+    $$('.qb-nav, .qb-filters').forEach(n => U.push(edgeFade(n)));
+    $$('.qb-nav').forEach(n => U.push(followCurrent(n)));
+    $$('.qb-hotel').forEach(c => {
+      const k = c.dataset.hotel;
+      const act = $('.qb-hotel__act', c);
+      const moved = [...act.children].filter(b => b.dataset.go !== 'rooms');
+      const as = phoneSheet({ kind: 'bottom', title: HOTEL_NAME[k], id: `qb-more-${k}`, cls: 'qb-asheet' });
+      const list = el('div', 'qb-asheet__list');
+      moved.forEach(b => { b.setAttribute('data-sheet-close', ''); list.append(b); });
+      as.append(list);
+      doc.body.append(as);
+      const more = btn('qb-btn qb-btn--more');
+      more.setAttribute('aria-label', `More for ${HOTEL_NAME[k]}`);
+      more.setAttribute('aria-haspopup', 'dialog');
+      more.setAttribute('aria-controls', as.id);
+      more.append(S.icon('i-more'));
+      more.addEventListener('click', () => S.sheet.open(as, { opener: more }));
+      act.append(more);
+      as.qbOpener = more;
+      U.push(() => { moved.forEach(b => { b.removeAttribute('data-sheet-close'); act.append(b); }); more.remove(); as.remove(); });
+    });
+    [drawer, panel].forEach(d => d.classList.add('sheet', 'sheet--full'));
+    U.push(() => [drawer, panel].forEach(d => d.classList.remove('sheet', 'sheet--full')));
+    if (panelOpen) panelSheet();
+    if (typeof toastBox.showPopover === 'function') {
+      toastBox.setAttribute('popover', 'manual');
+      U.push(() => {
+        try { if (toastBox.matches(':popover-open')) toastBox.hidePopover(); } catch (err) {  }
+        toastBox.removeAttribute('popover');
+      });
+    }
+    phoneCheck(true);
+    U.push(() => phoneCheck(false));
+    openAgain(held);
+  };
+  const teardownPhone = () => {
+    if (!P.on) return;
+    const S = shellApi();
+    const held = holdOpen();
+    if (S) $$('.qb-asheet').forEach(s => { if (S.sheet.isOpen(s)) S.sheet.close(s, { returnFocus: false }); });
+    const keepPanel = panelOpen;
+    if (S && S.sheet.isOpen(panel)) {
+      P.tearing = true;
+      S.sheet.close(panel, { returnFocus: false });
+      P.tearing = false;
+      try { if (panel.matches(':popover-open')) panel.hidePopover(); } catch (err) {  }
+      panel.removeAttribute('popover');
+      panel.style.zIndex = '';
+    }
+    P.undo.reverse().forEach(f => f());
+    P.undo = [];
+    P.on = false;
+    if (keepPanel && panelOpen) panel.classList.add('is-open');
+    openAgain(held);
+  };
+  PHONE.addEventListener('change', () => (PHONE.matches ? buildPhone() : teardownPhone()));
   const start = async () => {
     if (!(await spriteReady())) repaintIcons();
+    buildPhone();
     const h = readHash();
     go(h && has(STATES, h) ? h : '', { fromHash: true, first: true });
   };
@@ -2597,6 +2989,7 @@
   window.QB = Q;
   renderMoney();
   renderNums();
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', buildPhone, { once: true });
   if (doc.readyState === 'complete') start();
   else addEventListener('load', start, { once: true });
 })();
